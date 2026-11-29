@@ -40,6 +40,8 @@ EN_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven",
             "eight", "nine", "ten", "eleven", "twelve", "thirteen",
             "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
             "nineteen", "twenty"]
+EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+           "eighty", "ninety"]
 ZH_DIGITS = "零一二三四五六七八九"
 
 
@@ -50,7 +52,15 @@ def rnd(x, nd=0):
 
 
 def en_word(n):
-    return EN_WORDS[n] if n < len(EN_WORDS) else str(n)
+    # The file set passes 20 from here on, so the table alone is not enough:
+    # a numeric fallback would put digits in English prose that the Chinese
+    # translation renders as 二十一, and check_i18n.py compares numbers.
+    if n < len(EN_WORDS):
+        return EN_WORDS[n]
+    if n < 100:
+        tens, ones = divmod(n, 10)
+        return EN_TENS[tens] + ("-" + EN_WORDS[ones] if ones else "")
+    return str(n)
 
 
 def zh_word(n):
