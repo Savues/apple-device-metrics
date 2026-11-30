@@ -3,8 +3,8 @@
   "answers": "current daily usage from the charging diary; all capacities in mAh, not only percentages.",
   "generated_from": "scripts/params.py (derived from published CSV/JSON; no hand-entered constants)",
   "base": {
-    "date": "2026-11-29",
-    "cycle": 225,
+    "date": "2026-11-30",
+    "cycle": 226,
     "ncc_mah": 3661,
     "health_pct": 99.16,
     "apple_max_capacity_percent": 101
@@ -12,8 +12,8 @@
   "current_usage": {
     "cycles_per_day": 1.29,
     "mah_per_day_throughput": 4769,
-    "basis": "85-day charging diary (10980% = 405382 mAh total) = 4769 mAh/day; cross-checked by 18 non-stale analytics gauge writes (CycleCount +25 over 19.8 days) = 1.285 cycles/day by regression. Both rely on coulomb counting, so the cross-check is not independent",
-    "gauge_regression_cycles_per_day": 1.285,
+    "basis": "85-day charging diary (10980% = 405382 mAh total) = 4769 mAh/day; cross-checked by 19 non-stale analytics gauge writes (CycleCount +26 over 20.8 days) = 1.271 cycles/day by regression. Both rely on coulomb counting, so the cross-check is not independent",
+    "gauge_regression_cycles_per_day": 1.271,
     "previous_rate_withdrawn": "1.5386 cycles/day (57-day regression on sparse export rows) was biased high by a heavy 30-day stretch; kept only as a sensitivity case",
     "plateau_wear_mah_per_day": 0.176,
     "lockin_mah_per_20mv_node": 15.9
@@ -24,7 +24,7 @@
     "Plateau slope 0.00476 pp/day = 0.176 mAh/day stays constant",
     "Each future 20mV node costs the same -0.43pp = -15.9 mAh as the observed 200 node",
     ">=1000 band 4390 mV extrapolated from iPhone 13 series (low confidence)",
-    "Apple displayed MaximumCapacityPercent NOT modelled: latest value 101 across 21 analytics files"
+    "Apple displayed MaximumCapacityPercent NOT modelled: latest value 101 across 22 analytics files"
   ],
   "not_used": [
     "reference-01 (1420/73%)",
@@ -36,55 +36,55 @@
     {
       "cycle": 250,
       "date": "2026-12-18",
-      "days_from_base": 19.4,
+      "days_from_base": 18.6,
       "vac_voltage_limit_mv": 4460,
-      "ncc_health_pct": 98.638,
-      "ncc_mah": 3641.7,
+      "ncc_health_pct": 98.642,
+      "ncc_mah": 3641.9,
       "node_lockin_mah": 15.9,
-      "chemical_only_pct": 99.068,
-      "chemical_only_mah": 3657.6
+      "chemical_only_pct": 99.072,
+      "chemical_only_mah": 3657.7
     },
     {
       "cycle": 300,
       "date": "2027-01-26",
-      "days_from_base": 58.1,
+      "days_from_base": 57.4,
       "vac_voltage_limit_mv": 4440,
-      "ncc_health_pct": 98.024,
-      "ncc_mah": 3619.0,
+      "ncc_health_pct": 98.027,
+      "ncc_mah": 3619.2,
       "node_lockin_mah": 31.8,
-      "chemical_only_pct": 98.884,
-      "chemical_only_mah": 3650.8
+      "chemical_only_pct": 98.887,
+      "chemical_only_mah": 3650.9
     },
     {
       "cycle": 1000,
-      "date": "2028-07-21",
-      "days_from_base": 600.8,
+      "date": "2028-07-22",
+      "days_from_base": 600.0,
       "vac_voltage_limit_mv": 4390,
-      "ncc_health_pct": 95.011,
-      "ncc_mah": 3507.8,
+      "ncc_health_pct": 95.014,
+      "ncc_mah": 3507.9,
       "node_lockin_mah": 47.6,
-      "chemical_only_pct": 96.301,
-      "chemical_only_mah": 3555.4
+      "chemical_only_pct": 96.304,
+      "chemical_only_mah": 3555.6
     }
   ],
   "at_1000_cycles": {
-    "ncc_health_pct": 95.011,
-    "ncc_mah": 3507.8,
+    "ncc_health_pct": 95.014,
+    "ncc_mah": 3507.9,
     "reversible_lockin_mah": 47.6,
-    "chemical_only_pct": 96.301,
-    "chemical_only_mah": 3555.4,
-    "total_wear_mah": 136.6
+    "chemical_only_pct": 96.304,
+    "chemical_only_mah": 3555.6,
+    "total_wear_mah": 136.4
   },
   "sensitivity_to_usage_rate": [
     {
       "case": "recent 7 days",
       "cycles_per_day": 1.09,
       "mah_per_day": 4024,
-      "date_250": "2026-12-21",
+      "date_250": "2026-12-22",
       "date_300": "2027-02-05",
       "date_1000": "2028-11-09",
-      "health_at_1000_pct": 94.486,
-      "ncc_mah_at_1000": 3488.4
+      "health_at_1000_pct": 94.49,
+      "ncc_mah_at_1000": 3488.6
     },
     {
       "case": "recent 14 days",
@@ -93,18 +93,18 @@
       "date_250": "2026-12-21",
       "date_300": "2027-02-04",
       "date_1000": "2028-10-27",
-      "health_at_1000_pct": 94.547,
-      "ncc_mah_at_1000": 3490.7
+      "health_at_1000_pct": 94.551,
+      "ncc_mah_at_1000": 3490.8
     },
     {
       "case": "independent gauge snapshots (regression)",
-      "cycles_per_day": 1.285,
-      "mah_per_day": 4744,
+      "cycles_per_day": 1.271,
+      "mah_per_day": 4693,
       "date_250": "2026-12-18",
-      "date_300": "2027-01-26",
-      "date_1000": "2028-07-24",
-      "health_at_1000_pct": 95.0,
-      "ncc_mah_at_1000": 3507.4
+      "date_300": "2027-01-27",
+      "date_1000": "2028-07-30",
+      "health_at_1000_pct": 94.972,
+      "ncc_mah_at_1000": 3506.4
     },
     {
       "case": "full 85-day diary (primary)",
@@ -112,29 +112,29 @@
       "mah_per_day": 4769,
       "date_250": "2026-12-18",
       "date_300": "2027-01-26",
-      "date_1000": "2028-07-21",
-      "health_at_1000_pct": 95.011,
-      "ncc_mah_at_1000": 3507.8
+      "date_1000": "2028-07-22",
+      "health_at_1000_pct": 95.014,
+      "ncc_mah_at_1000": 3507.9
     },
     {
       "case": "recent 30 days",
       "cycles_per_day": 1.34,
       "mah_per_day": 4947,
       "date_250": "2026-12-17",
-      "date_300": "2027-01-23",
+      "date_300": "2027-01-24",
       "date_1000": "2028-06-29",
-      "health_at_1000_pct": 95.117,
-      "ncc_mah_at_1000": 3511.7
+      "health_at_1000_pct": 95.121,
+      "ncc_mah_at_1000": 3511.9
     },
     {
       "case": "57-day export regression (old, biased high)",
       "cycles_per_day": 1.5386,
       "mah_per_day": 5681,
       "date_250": "2026-12-15",
-      "date_300": "2027-01-16",
-      "date_1000": "2028-04-15",
-      "health_at_1000_pct": 95.473,
-      "ncc_mah_at_1000": 3524.9
+      "date_300": "2027-01-17",
+      "date_1000": "2028-04-16",
+      "health_at_1000_pct": 95.476,
+      "ncc_mah_at_1000": 3525.0
     }
   ],
   "uncertainty": "Medium to 500 cycles; LOW beyond 1000 (extrapolated voltage band, no ageing acceleration modelled)."
