@@ -73,6 +73,15 @@ not include the voltage-limit aggregate. Its nameplate energy figures are
 internally consistent with `reference-01`: capacity ratio 3110/2815 =
 1.1048× equals the battery-energy ratio 11.91/10.78 = 1.1048×.
 
+A fourth device ([`reference-03`](../devices/reference-03/README.md)) is the
+**same iPhone 17 model as `iphone-01`**, on the same 3.887 V / 3692 mAh /
+4.50 V nameplate. At **201 cycles** — inside the 200–249 band, where
+`iphone-01` also sits — it reads `VacVoltageLimit = 4480 mV`, the same
+millivolt. Its 4496 mV lifetime peak matches `iphone-01`'s. Because the
+hardware is identical, this is the strongest available check that the 4480 mV
+rung is a **cycle-count rule rather than per-unit calibration drift**: two
+independent units, one reading.
+
 ## Variant accounts (important)
 
 The community is **not** consistent:

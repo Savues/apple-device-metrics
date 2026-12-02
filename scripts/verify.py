@@ -305,6 +305,46 @@ check("ref-02: NCC/nameplate gap reverses sign (unexplained)",
       g2["nominal_charge_capacity_mah"] / n2["rated_capacity_mah"] * 100 < 0,
       f"{g2['maximum_capacity_percent_reported'] - g2['nominal_charge_capacity_mah']/n2['rated_capacity_mah']*100:+.2f} pp")
 
+print("\n=== reference-03 (same model, matched cycles) ===")
+r3 = json.load(open(os.path.join(ROOT, "devices/reference-03/reference.json"),
+                    encoding="utf-8"))
+n3 = r3["nameplate"]
+g3 = r3["gauge"]
+check("ref-03: battery energy = nominal V x rated mAh",
+      abs(n3["nominal_voltage_v"] * n3["rated_capacity_mah"] / 1000 -
+          n3["battery_energy_wh"]) < 0.005,
+      f"{n3['nominal_voltage_v']}V x {n3['rated_capacity_mah']}mAh "
+      f"= {n3['nominal_voltage_v']*n3['rated_capacity_mah']/1000:.3f}Wh")
+check("ref-03: same rated capacity as iphone-01 (same model)",
+      n3["rated_capacity_mah"] == RATED, f"{n3['rated_capacity_mah']} mAh")
+band_mv3, band_name3 = band_of(g3["cycle_count"])
+check("ref-03: cycle 201 sits in the 200-249 band",
+      band_name3 == "200-249", band_name3)
+check("ref-03: recorded voltage equals what the ladder predicts for that band",
+      g3["vac_voltage_limit_mv"] == band_mv3, f"{band_mv3} mV")
+check("ref-03: VacVoltageLimit equals the 200-249 rung (4480 mV)",
+      g3["vac_voltage_limit_mv"] == 4480, f"{g3['vac_voltage_limit_mv']} mV")
+check("ref-03: health = NCC / 3692",
+      abs(g3["nominal_charge_capacity_mah"] / n3["rated_capacity_mah"] * 100 -
+          g3["nominal_health_pct"]) < 0.01,
+      f"{g3['nominal_health_pct']}%")
+check("ref-03: NCC within 20 mAh of iphone-01 at matched cycles",
+      abs(g3["nominal_charge_capacity_mah"] - 3658) < 20,
+      f"{g3['nominal_charge_capacity_mah']} vs 3658")
+match = r3["cycle_matched_reference"]
+check("ref-03: recorded FCC span matches its own fields",
+      g3["maximum_fcc_mah"] - g3["minimum_fcc_mah"] ==
+      match["this_device_fcc_span_mah"],
+      f"{g3['maximum_fcc_mah'] - g3['minimum_fcc_mah']} mAh")
+check("ref-03: FCC span equals the matched iphone-01 snapshot's span",
+      match["this_device_fcc_span_mah"] == match["iphone_01_fcc_span_mah"],
+      "263 mAh both — recorded as an open question")
+check("ref-03: same-model cycle throughput differs from iphone-01",
+      abs(g3["total_operating_time_h"] / g3["cycle_count"] -
+          match["iphone_01_operating_h_per_cycle"]) > 1,
+      f"{g3['total_operating_time_h']/g3['cycle_count']:.1f} vs "
+      f"{match['iphone_01_operating_h_per_cycle']} h/cycle")
+
 print("\n=== voltage/capacity A-B experiment ===")
 ab = json.load(open(os.path.join(ROOT, "docs/voltage-capacity-experiment.json"),
                     encoding="utf-8"))
@@ -331,6 +371,7 @@ fc = json.load(open(os.path.join(ROOT, "docs/iphone17-forecast.json"),
 check("forecast: other devices and 80% spec excluded",
       any("reference-01" in x for x in fc["not_used"]) and
       any("reference-02" in x for x in fc["not_used"]) and
+      any("reference-03" in x for x in fc["not_used"]) and
       any("80%" in x for x in fc["not_used"]))
 check("forecast: usage rate equals diary throughput",
       fc["current_usage"]["cycles_per_day"] == P["diary"]["cycles_per_day"] and

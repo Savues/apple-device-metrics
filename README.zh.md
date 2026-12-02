@@ -43,9 +43,11 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
 | [`iphone-01`](devices/iphone-01/) | **iPhone 17**，iOS 26.4.2，3.887V / 3692mAh / 4.50V 上限 | <!--v:snap_n-->24<!--/--> 份 analytics 快照 + 6 行健康导出，<!--v:sessions-->357<!--/--> 次充电会话，1 次电压读数 | 2026-09-01 起的充电日志，<!--v:span_days-->85<!--/--> 天 |
 | [`reference-01`](devices/reference-01/README.zh.md) | iOS 17.6.1，1420 次循环，3.83V / 2815mAh / 4.45V | 单份 analytics 快照，仅作参考 | 2026-11-15 |
 | [`reference-02`](devices/reference-02/README.zh.md) | iOS 15.1，3.83V / 3110mAh / 4.45V | 铭牌 + 一份电量计快照（2919 次循环，67%）；没有 `VacVoltageLimit` | 2026-11-15 |
+| [`reference-03`](devices/reference-03/README.zh.md) | **iPhone 17**，iOS 26.7.1，3.887V / 3692mAh / 4.50V —— 与 `iphone-01` 同铭牌 | 201 次循环时的一份电量计快照，4480 mV | 2026-12-01 |
 
-两台参考机是较旧的机器、使用不规律，仅用来核对降压节点表、两种健康度算法和铭牌能量
-算术。它们不进入 `iphone-01` 的统计，也不进入它的预测。唯一作为数据出现的地方是
+前两台参考机是较旧的机器、使用不规律，仅用来核对降压节点表、两种健康度算法和铭牌能量
+算术。`reference-03` 与 `iphone-01` 同型号，是本仓库唯一硬件一致的对照：硬件差异被消除，
+剩下的只有使用历史 —— 循环数对齐时，两台设备处在同一 4480 mV 档位。它们不进入 `iphone-01` 的统计，也不进入它的预测。唯一作为数据出现的地方是
 [`docs/lifetime-projection.md`](docs/lifetime-projection.zh.md) 里的跨设备锚点，那处
 标注了它们是参考点。
 

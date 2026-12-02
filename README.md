@@ -47,10 +47,13 @@ promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 | [`iphone-01`](devices/iphone-01/) | **iPhone 17**, iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->24<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->357<!--/--> charge sessions, 1 voltage reading | charging diary since 2026-09-01, <!--v:span_days-->85<!--/--> days |
 | [`reference-01`](devices/reference-01/) | iOS 17.6.1, 1420 cycles, 3.83V / 2815mAh / 4.45V | single analytics snapshot, reference only | 2026-11-15 |
 | [`reference-02`](devices/reference-02/) | iOS 15.1, 3.83V / 3110mAh / 4.45V | nameplate + one gauge snapshot (2919 cycles, 67%); no `VacVoltageLimit` | 2026-11-15 |
+| [`reference-03`](devices/reference-03/) | **iPhone 17**, iOS 26.7.1, 3.887V / 3692mAh / 4.50V — same nameplate as `iphone-01` | one gauge snapshot at 201 cycles, 4480 mV | 2026-12-01 |
 
-The two reference phones are older machines with irregular usage. They serve to
+The first two reference phones are older machines with irregular usage. They serve to
 check the voltage-node ladder, the two ways of measuring health, and the
-nameplate energy arithmetic. They never enter `iphone-01`'s statistics or its forecast. The one
+nameplate energy arithmetic. `reference-03` is the same model as `iphone-01`, so it
+is the only comparison here where the hardware cancels out and only device history
+remains — at matching cycles both sit on the same 4480 mV rung. They never enter `iphone-01`'s statistics or its forecast. The one
 place they show up as data is the cross-device anchors in
 [`docs/lifetime-projection.md`](docs/lifetime-projection.md), where they are
 labelled as reference points.

@@ -162,6 +162,7 @@ def main():
             f"Apple displayed MaximumCapacityPercent NOT modelled: latest value {APPLE_DISPLAY} across {P['snapshot_count']} analytics files",
         ],
         "not_used": ["reference-01 (1420/73%)", "reference-02 (2919/67%)",
+                     "reference-03 (201/99.4%)",
                      "Apple 1000-cycle/80% as ageing anchor",
                      "cross-device concave ageing curve"],
         "nodes": node_table,
