@@ -16,7 +16,7 @@ The numbers come from iOS analytics files and the charging log, not from
 marketing material; the scripts that turn those files into the tables below are
 in the repository.
 
-### At a glance (`iphone-17`, latest gauge read <!--v:base_date-->2026-12-03<!--/-->)
+### At a glance (iPhone 17, latest gauge read <!--v:base_date-->2026-12-03<!--/-->)
 
 | Cycles | NCC | NCC ÷ 3692 | Apple displayed | Voltage target | Usage |
 |:-:|:-:|:-:|:-:|:-:|:-:|

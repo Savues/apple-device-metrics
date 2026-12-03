@@ -23,7 +23,7 @@
       rated: fmt(D.rated),
       exportrows: String(D.hx.length),
       bdcrows: String(D.bdc.length),
-      ipadrows: String((D.series.find((d) => d.id === "ipad-mini-a17pro") || { rows: [] }).rows.length),
+      ipadrows: ((D.series.find((d) => d.id === "ipad-mini-a17pro") || { rows: [] }).rows.length).toLocaleString("en-US"),
       diarydays: String(D.sum.span_days),
       snapshots: String(D.tl.length),
       registered: String(D.pred.predictions[0].registered_at_cycle),

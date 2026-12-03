@@ -30,7 +30,7 @@ script changes are required; three files and two table rows.
    comparison, and the fact that the device stays out of `not_used`'s inverse.
    `reference-03` is the model to copy — 10 assertions, all numeric.
 
-Nothing enters `docs/iphone-17/` and no marker changes. This is the tier to use
+Nothing enters `devices/iphone-17/` and no marker changes. This is the tier to use
 for a phone you only have one dump from.
 
 ## Tier 2 — longitudinal device (2 to 4 days)
