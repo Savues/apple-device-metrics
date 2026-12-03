@@ -1,0 +1,52 @@
+# BatteryBDC — 2026-07-05 → 2026-12-03
+
+[English](README.md) · [中文](README.zh.md)
+
+Apple's battery data collector runs inside the device and keeps its archive
+until the phone is flashed. `scripts/pull_bdc.sh` asks for a sysdiagnose with
+`collectFullLogs=false` and extracts `logs/BatteryBDC/` from it — about 320 MB
+and 3 minutes, with the powerlog databases included in the same archive.
+
+## Files
+
+| Path | Rows | Contents |
+|------|-----:|----------|
+| `bdc-daily.csv` | 304 | one row per `BDC_Daily` sample, `TimeStamp` deduplicated |
+| `sbc-hourly.csv` | 3,548 | `BDC_SBC` 5-minute telemetry, last sample of each hour |
+
+`bdc-daily.csv` columns: `TimeStamp`, `CycleCount`, `NominalChargeCapacity`,
+`MaxCapacityPercent`, `Qmax0`, `WeightedRa`, `ChargingVoltage`.
+`sbc-hourly.csv` columns: `TimeStamp`, `Voltage`, `Amperage`,
+`InstantAmperage`, `Temperature`, `StateOfCharge`, `IsCharging`, `PresentDOD0`.
+
+Sampling is twice a day, at about 01:10 and 13:10. The first row of a flashed
+device is a reset placeholder: `CycleCount` 0 on `2026-07-05 01:10`, while the
+same evening already reports 16. Those 16 cycles predate the flash, so the real
+baseline is 16, not 0.
+
+## Three differences from the daily analytics snapshot
+
+1. **Cycle count**: BDC reads the gauge live and runs 1 to 2 cycles ahead of the
+   analytics file, which records the last gauge write rather than the moment it
+   was collected. Same date, different number — not a conflict.
+2. **Capacity percent**: BDC reports `MaxCapacityPercent` 103 then 102, while
+   analytics reports `maximum_capacity_percent_reported` 101 throughout. Two
+   different fields; never overwrite one with the other.
+3. **Coverage**: analytics starts on the day the archive started; BDC starts on
+   the flash date, four and a half months earlier.
+
+## Powerlog
+
+The same archive carries `logs/powerlogs/*.PLSQL` (about 90 MB, 635 tables) with
+per-application energy for a rolling 30-day window. It is not published here:
+the daily totals (11.4 Wh) do not reconcile with the measured discharge from
+`sbc-hourly.csv` (17.0 Wh), and their correlation is weak, so the bucket's
+meaning is still open. See `docs/corrections.md` for the numbers.
+
+## Regenerating
+
+```sh
+sh scripts/pull_bdc.sh                                # capture and rebuild
+sh scripts/pull_bdc.sh --archive /path/sysdiagnose.tar.gz
+python3 scripts/bdc_digest.py /var/minis/shared/battery-cache devices/iphone-01/bdc
+```

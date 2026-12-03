@@ -48,6 +48,29 @@ if ! uout=$(sh scripts/pull_usage.sh 2>&1); then
     printf '%s\n' "$uout" | tail -4
 fi
 
+# BDC history never expires before a flash, so it is refreshed weekly: the only
+# thing that rolls is Powerlog's 30-day window, which rides along in the same
+# sysdiagnose. A ~3 minute capture, skipped when it ran in the last 7 days.
+if python3 - <<'EOF'
+import csv, datetime, sys
+try:
+    with open("devices/iphone-01/bdc/bdc-daily.csv", newline="", encoding="utf-8") as f:
+        last = max(row["TimeStamp"][:10] for row in csv.DictReader(f) if row.get("TimeStamp"))
+except (OSError, ValueError):
+    print("no bdc table yet"); sys.exit(0)
+age = (datetime.date.today() - datetime.date.fromisoformat(last)).days
+print(f"bdc last row {last}, {age} days old")
+sys.exit(0 if age >= 7 else 1)
+EOF
+then
+    if ! bout=$(sh scripts/pull_bdc.sh 2>&1); then
+        echo "bdc pull failed (analytics kept):"
+        printf '%s\n' "$bout" | tail -4
+    else
+        printf '%s\n' "$bout" | tail -2
+    fi
+fi
+
 if [ -z "$(git status --porcelain)" ]; then
     echo "no new data"
     exit 0

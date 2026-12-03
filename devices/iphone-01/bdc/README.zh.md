@@ -1,0 +1,47 @@
+# BatteryBDC — 2026-07-05 → 2026-12-03
+
+[English](README.md) · [中文](README.zh.md)
+
+> 本文为英文原文的中文翻译；数值、字段名与结论以[英文版](README.md)为准。
+
+Apple 的电池数据采集器在设备内部运行，归档一直保留到手机被刷机为止。
+`scripts/pull_bdc.sh` 请求一份 `collectFullLogs=false` 的 sysdiagnose，从中提取
+`logs/BatteryBDC/`——约 320 MB、3 分钟，同一份归档里也含 powerlog 数据库。
+
+## 文件
+
+| 路径 | 行数 | 内容 |
+|------|-----:|------|
+| `bdc-daily.csv` | 304 | 每条 `BDC_Daily` 采样一行，`TimeStamp` 去重 |
+| `sbc-hourly.csv` | 3,548 | `BDC_SBC` 的 5 分钟遥测，每小时取最后一个样本 |
+
+`bdc-daily.csv` 的列：`TimeStamp`、`CycleCount`、`NominalChargeCapacity`、
+`MaxCapacityPercent`、`Qmax0`、`WeightedRa`、`ChargingVoltage`。
+`sbc-hourly.csv` 的列：`TimeStamp`、`Voltage`、`Amperage`、
+`InstantAmperage`、`Temperature`、`StateOfCharge`、`IsCharging`、`PresentDOD0`。
+
+采样每天两次，约在 01:10 与 13:10。刷机后的第一行是清零占位值：
+`2026-07-05 01:10` 的 `CycleCount` 为 0，而当天傍晚已报 16。这 16 次循环发生在
+刷机之前，所以真实基线是 16，不是 0。
+
+## 与每日 analytics 快照的三点差异
+
+1. **循环数**：BDC 直接读电量计，比 analytics 快 1 到 2 个循环；analytics 记录的是
+   上一次 gauge 写入的值，不是采集时刻。同一天不同数字，不是冲突。
+2. **容量百分比**：BDC 报 `MaxCapacityPercent` 103 然后 102，而 analytics 全程报
+   `maximum_capacity_percent_reported` 101。这是两个不同字段，永远不要互相覆盖。
+3. **覆盖范围**：analytics 从归档建立那天开始，BDC 从刷机日开始，早四个半月。
+
+## Powerlog
+
+同一份归档里还有 `logs/powerlogs/*.PLSQL`（约 90 MB，635 张表），带按应用的能耗，
+滚动保留 30 天。这里不发布：它的每日合计（11.4 Wh）与 `sbc-hourly.csv` 实测放电
+（17.0 Wh）对不上，且相关性很弱，桶的含义仍未定。数字见 `docs/corrections.md`。
+
+## 重新生成
+
+```sh
+sh scripts/pull_bdc.sh                                # capture and rebuild
+sh scripts/pull_bdc.sh --archive /path/sysdiagnose.tar.gz
+python3 scripts/bdc_digest.py /var/minis/shared/battery-cache devices/iphone-01/bdc
+```

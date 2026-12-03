@@ -157,6 +157,7 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`docs/corrections.md`](docs/corrections.zh.md) | 分析过程中发现的错误，附当前状态 |
 | [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) | analytics 原始字段与已确认的降压阶跃 |
 | [`devices/iphone-01/usage/README.md`](devices/iphone-01/usage/README.md) | 从设备直接读取的按应用用量报告 |
+| [`devices/iphone-01/bdc/README.md`](devices/iphone-01/bdc/README.md) | 来自 sysdiagnose 的 BatteryBDC 日表/5 分钟历史，可回溯到刷机日 |
 | `devices/iphone-01/analytics/YYYY-MM-DD.json` | 白名单抽取结果，每天一个文件 |
 | [`devices/iphone-01/analytics-timeline.csv`](devices/iphone-01/analytics-timeline.csv) | 日期 / 循环 / 电压 / 健康度，每份快照一行 |
 | [`docs/charging-summary.json`](docs/charging-summary.json) | 汇总统计 |

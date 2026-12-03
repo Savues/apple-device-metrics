@@ -315,6 +315,29 @@ late unplug".
 
 ---
 
+## 14. Powerlog per-app energy — collected, not yet published (2026-12-04)
+
+The sysdiagnose archive carries `logs/powerlogs/powerlog_*.PLSQL` (90 MB, 635
+tables) with the same accounting the Settings app uses. Two things did not
+reconcile, so nothing from it is published:
+
+* **Daily totals**: `PLAccountingOperator_Aggregate_RootNodeEnergy` sums to
+  **11.4 Wh** per day over 30 days, while integrating `BDC_SBC` voltage and
+  current gives **17.0 Wh** of discharge over the same days.
+* **Alignment**: correlating the two series gives r = -0.18 (previous day),
+  -0.05 (same day), 0.36 (next day) — no bucket offset makes them agree.
+
+The buckets are one per day at `23:58Z` with `timeInterval` 86400, so the
+window is a day wide; what the energy covers, and whether `ScreenOnTime` and
+the energy totals are attributable to the same interval, is still open.
+`ScreenOnTime` sums to 23 hours a day, which alone shows the aggregates
+overlap.
+
+Kept in the archive and reproducible with `scripts/pull_bdc.sh`, but
+`app-energy.csv` is not written until this is settled.
+
+---
+
 All final numbers in `README.md`, `docs/findings.md` and
 `docs/charging-summary.json` reflect these corrections and are reproducible
 with `python3 scripts/verify.py`.

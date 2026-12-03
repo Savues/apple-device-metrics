@@ -514,6 +514,48 @@ for readme in ("README.md", "README.zh.md"):
     check(f"{readme}: at-a-glance row is marker-driven",
           all(f"<!--v:{k}-->" in text for k in ("base_cycle", "base_ncc", "base_health_two", "apple", "vac", "rate")))
 
+print("\n=== BatteryBDC (sysdiagnose) ===")
+bdc = load("devices/iphone-01/bdc/bdc-daily.csv")
+sbc = load("devices/iphone-01/bdc/sbc-hourly.csv")
+check("bdc: 304 daily samples", len(bdc) == 304, str(len(bdc)))
+check("bdc: timestamps unique and ascending",
+      [r["TimeStamp"] for r in bdc] == sorted({r["TimeStamp"] for r in bdc}))
+check("bdc: first row is the post-flash placeholder",
+      bdc[0]["TimeStamp"].startswith("2026-07-05 01:10")
+      and int(bdc[0]["CycleCount"]) == 0 and int(bdc[0]["MaxCapacityPercent"]) == 0)
+check("bdc: real cycle baseline is 16, set before the flash",
+      int(bdc[1]["CycleCount"]) == 16, bdc[1]["TimeStamp"])
+bdc_cycles = [int(r["CycleCount"]) for r in bdc]
+check("bdc: cycle count never decreases",
+      all(b >= a for a, b in zip(bdc_cycles, bdc_cycles[1:])))
+check("bdc: latest sample is 2026-12-03, cycle 231, 3661 mAh, 101%",
+      bdc[-1]["TimeStamp"].startswith("2026-12-03")
+      and int(bdc[-1]["CycleCount"]) == 231
+      and int(bdc[-1]["NominalChargeCapacity"]) == 3661
+      and int(bdc[-1]["MaxCapacityPercent"]) == 101,
+      bdc[-1]["TimeStamp"])
+ncc = [int(r["NominalChargeCapacity"]) for r in bdc]
+check("bdc: nominal capacity stays inside 3650-3735 mAh",
+      min(ncc) >= 3650 and max(ncc) <= 3735, f"{min(ncc)}-{max(ncc)}")
+check("bdc: capacity percent only takes the observed values",
+      {int(r["MaxCapacityPercent"]) for r in bdc} <= {0, 101, 102, 103})
+# BDC reads the gauge live; the analytics file records the last gauge write, so
+# the same date differs by a cycle or two. Anything larger is a real conflict.
+pairs = []
+for r in bdc:
+    day = r["TimeStamp"][:10]
+    path = os.path.join(ROOT, "devices/iphone-01/analytics", day + ".json")
+    if os.path.exists(path):
+        snap = json.load(open(path, encoding="utf-8"))
+        pairs.append(abs(int(r["CycleCount"]) - snap["cycle_count"]))
+check("bdc: within 3 cycles of the analytics snapshot on shared dates",
+      pairs and max(pairs) <= 3, f"{len(pairs)} dates, max gap {max(pairs) if pairs else '-'}")
+check("sbc: 3548 hourly rows, unique and ascending",
+      len(sbc) == 3548 and [r["TimeStamp"] for r in sbc] == sorted({r["TimeStamp"] for r in sbc}),
+      str(len(sbc)))
+check("sbc: state of charge stays within 0-100",
+      all(0 <= int(r["StateOfCharge"]) <= 100 for r in sbc))
+
 print("\n=== app usage reports ===")
 USAGE = os.path.join(ROOT, "devices/iphone-01/usage")
 usage_days = sorted(f[:-5] for f in os.listdir(USAGE)
