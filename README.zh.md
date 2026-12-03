@@ -187,7 +187,10 @@ iOS 只保留大约 7–8 天的 analytics，所以 200 次循环之前的快照
 python3 scripts/extract_analytics.py --archive /path/Analytics-A.ips /path/Analytics-B.ips
 ```
 
-`scripts/update.sh` 做同样的事，之后还会重算预测并跑检查。`sync_docs.py` 负责重填
+`scripts/update.sh` 做同样的事，之后还会重算预测并跑检查。如果已经配好
+[`ish-idevice`](https://github.com/Savues/ish-idevice)，可以用 `scripts/pull_device.sh` 直接从设备读取：
+`--list` 列出设备还保留的日期，直接运行则导入归档中缺失的部分。iOS 只在 `/Retired` 里
+保留约一周，因此这条路只能补最近几天，补不了历史。`sync_docs.py` 负责重填
 文档里带标记的数字（基点、速率、节点日期、快照数、时间线表），未标记的文字不动，
 新的发现仍然要手写。
 

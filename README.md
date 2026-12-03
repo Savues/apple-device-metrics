@@ -210,7 +210,10 @@ python3 scripts/extract_analytics.py --archive /path/Analytics-A.ips /path/Analy
 ```
 
 `scripts/update.sh` does the same and then regenerates the forecast and runs
-the checks. `sync_docs.py` refills the marked numbers (base, rates, node dates,
+the checks. With [`ish-idevice`](https://github.com/Savues/ish-idevice) set up,
+`scripts/pull_device.sh` reads the device directly: `--list` prints the dates it
+still holds, and a plain run imports whatever the archive is missing. iOS keeps
+only about a week under `/Retired`, so this fills recent days, never history. `sync_docs.py` refills the marked numbers (base, rates, node dates,
 snapshot counts, timeline tables) and leaves unmarked prose alone, so new
 findings still need writing by hand.
 
