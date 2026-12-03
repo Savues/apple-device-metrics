@@ -292,6 +292,18 @@ name alone; nothing tested it. With the diary now covering 381 sessions through
   continuous envelope. Their unit, day boundary and update rule are
   undocumented.
 
+**What the public record says.** Apple documents none of these keys. Two
+community sources take the pair at face value: a DEV.to write-up hedges
+("`DailyMaxSoc` seems to be highest value of the battery percentage on the
+day"), and the Keywos/rule battery-health app labels it a daily SoC range (日常 SoC 范围) while
+parsing these same iOS records. The names also appear in macOS
+`AppleSmartBattery` / `BatteryData` dumps, where PowerTop uses `DailyMaxSoc` as
+the Optimized-Charging hold value — a pack-side gauge key rather than a
+UI-level daily envelope. The measurements here point the same way: the
+reported range sits *inside* the real one — max 7.6 pp below the diary's peak
+(span −34…+3) and min 3.4 pp above the diary's lowest charge start (10 of 25
+files above).
+
 What changes: `ANALYTICS-EVIDENCE.md` no longer calls the pair "day's range";
 `shallow-charging-accuracy.md` keeps them only as weak corroboration. The
 conclusion they were cited for — no full charge inside the window — stands on
