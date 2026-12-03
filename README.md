@@ -23,10 +23,10 @@ in the repository.
 | **<!--v:base_cycle-->229<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.26<!--/--> cycles/day** |
 
 Next node: 250 cycles → 4460 mV, point estimate ~<!--v:date_next-->2026-12-19<!--/-->, i.e.
-<!--v:date_next_lo-->2026-12-19<!--/--> … <!--v:date_next_hi-->2026-12-25<!--/--> across the usage windows present in the data
+<!--v:date_next_lo-->2026-12-19<!--/--> … <!--v:date_next_hi-->2026-12-21<!--/--> across the usage windows present in the data
 (pre-registered in [`docs/predictions.json`](docs/predictions.json)). The 1000-cycle row is
 <!--v:date_kilo-->2028-08-05<!--/--> by the same arithmetic and spreads just as widely,
-<!--v:date_kilo_lo-->2028-08-05<!--/--> … <!--v:date_kilo_hi-->2029-02-21<!--/-->; treat the single date as a point estimate, not a
+<!--v:date_kilo_lo-->2028-08-01<!--/--> … <!--v:date_kilo_hi-->2028-10-09<!--/-->; treat the single date as a point estimate, not a
 promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 
 <p align="center"><img src="docs/iphone17-forecast.svg" alt="iphone-01 forecast curve" width="760"></p>

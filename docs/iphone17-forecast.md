@@ -37,7 +37,7 @@ every forecast figure up by ~1 mAh / 0.027 pp; see §4 confidence.
 **Rate correction**: an earlier version used **1.5386 cycles/day** from a
 57-day regression on sparse export rows. That is *not* current usage — it
 was pulled up by a heavy 30-day stretch. Measured current usage is
-~<!--v:rate_low-->0.95<!--/-->–<!--v:rate-->1.26<!--/--> cycles/day across the windows in §3.1, cross-checked two
+~<!--v:rate_low-->1.14<!--/-->–<!--v:rate-->1.26<!--/--> cycles/day across the windows in §3.1, cross-checked two
 ways on this device. The old rate
 is kept only as a sensitivity case in §3.1.
 
@@ -108,11 +108,11 @@ health at a given cycle barely changes, but the **dates** move a lot.
 
 | Usage window | cycles/day | mAh/day | 250 node | 1000 node | NCC mAh @1000 |
 |--------------|-----------|---------|----------|-----------|---------------|
-| recent 7 days | 0.95 | 3507 | 2026-12-25 | 2029-02-21 | 3471 |
-| recent 14 days | 0.97 | 3581 | 2026-12-24 | 2029-02-04 | 3474 |
+| recent 7 days | 1.14 | 4209 | 2026-12-21 | 2028-10-09 | 3495 |
+| recent 14 days | 1.14 | 4209 | 2026-12-21 | 2028-10-09 | 3495 |
 | independent gauge snapshots (regression) | 1.23 | 4541 | 2026-12-20 | 2028-08-20 | 3503 |
 | **full 94-day diary (primary)** | **1.26** | **4638** | **2026-12-19** | **2028-08-05** | **3506** |
-| recent 30 days | 1.11 | 4098 | 2026-12-21 | 2028-10-27 | 3491 |
+| recent 30 days | 1.27 | 4689 | 2026-12-19 | 2028-08-01 | 3507 |
 | old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-16 | 2028-04-17 | 3525 |
 
 <!--/b-->
@@ -140,7 +140,7 @@ at current usage it is **~2028-07**, three months later.
 
 | Aspect | Confidence |
 |--------|------------|
-| Current usage rate (<!--v:mah_day-->4638<!--/--> mAh/day) | **Medium** — diary and gauge regression (<!--v:gauge_rate-->1.23<!--/-->/day) agree within <!--v:gauge_agree-->3<!--/-->%, but share the coulomb-count source; an uncalibrated SOC gain error would shift calendar dates, not the curve shape. See [`shallow-charging-accuracy.md`](shallow-charging-accuracy.md) §5 |
+| Current usage rate (<!--v:mah_day-->4638<!--/--> mAh/day) | **Medium** — the primary rate is diary throughput, which records 89% of what the gauge counts over the same 94 days, so it is a lower bound; the BDC windows that replace the short windows in §3.1 read 1.14 to 1.27. Integrating `BDC_SBC` gives 130.4 cycles against the gauge's 133, which confirms the gauge rather than the diary. An uncalibrated SOC gain error would still shift calendar dates, not the curve shape. See [`bdc-findings.md`](bdc-findings.md) §4–§5 |
 | Plateau slope | **High** — measured on this device |
 | Base NCC (<!--v:base_ncc-->3661<!--/--> mAh, <!--v:base_md-->12-03<!--/--> single point) | Medium — daily jitter ±1–2 mAh; a 3-day mean would be steadier |
 | 250 / 300 node dates | Medium — assumes <!--v:rate-->1.26<!--/-->/day continues; see §3.1 sensitivity |

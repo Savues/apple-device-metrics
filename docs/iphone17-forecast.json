@@ -79,23 +79,23 @@
   "sensitivity_to_usage_rate": [
     {
       "case": "recent 7 days",
-      "cycles_per_day": 0.95,
-      "mah_per_day": 3507,
-      "date_250": "2026-12-25",
-      "date_300": "2027-02-15",
-      "date_1000": "2029-02-21",
-      "health_at_1000_pct": 94.007,
-      "ncc_mah_at_1000": 3470.7
+      "cycles_per_day": 1.14,
+      "mah_per_day": 4209,
+      "date_250": "2026-12-21",
+      "date_300": "2027-02-03",
+      "date_1000": "2028-10-09",
+      "health_at_1000_pct": 94.651,
+      "ncc_mah_at_1000": 3494.5
     },
     {
       "case": "recent 14 days",
-      "cycles_per_day": 0.97,
-      "mah_per_day": 3581,
-      "date_250": "2026-12-24",
-      "date_300": "2027-02-14",
-      "date_1000": "2029-02-04",
-      "health_at_1000_pct": 94.087,
-      "ncc_mah_at_1000": 3473.7
+      "cycles_per_day": 1.14,
+      "mah_per_day": 4209,
+      "date_250": "2026-12-21",
+      "date_300": "2027-02-03",
+      "date_1000": "2028-10-09",
+      "health_at_1000_pct": 94.651,
+      "ncc_mah_at_1000": 3494.5
     },
     {
       "case": "independent gauge snapshots (regression)",
@@ -119,13 +119,13 @@
     },
     {
       "case": "recent 30 days",
-      "cycles_per_day": 1.11,
-      "mah_per_day": 4098,
-      "date_250": "2026-12-21",
-      "date_300": "2027-02-04",
-      "date_1000": "2028-10-27",
-      "health_at_1000_pct": 94.564,
-      "ncc_mah_at_1000": 3491.3
+      "cycles_per_day": 1.27,
+      "mah_per_day": 4689,
+      "date_250": "2026-12-19",
+      "date_300": "2027-01-27",
+      "date_1000": "2028-08-01",
+      "health_at_1000_pct": 94.981,
+      "ncc_mah_at_1000": 3506.7
     },
     {
       "case": "57-day export regression (old, biased high)",

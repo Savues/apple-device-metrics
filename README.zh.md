@@ -22,9 +22,9 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
 | **<!--v:base_cycle-->229<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.26<!--/--> 次循环/天** |
 
 下一个节点：250 次循环 → 4460 mV，点估计约 <!--v:date_next-->2026-12-19<!--/-->；按数据里现有的几种用量口径，落在
-<!--v:date_next_lo-->2026-12-19<!--/--> … <!--v:date_next_hi-->2026-12-25<!--/-->（已事前登记在
+<!--v:date_next_lo-->2026-12-19<!--/--> … <!--v:date_next_hi-->2026-12-21<!--/-->（已事前登记在
 [`docs/predictions.json`](docs/predictions.json)）。1000 次循环那一行同样是 <!--v:date_kilo-->2028-08-05<!--/-->，区间也一样宽：
-<!--v:date_kilo_lo-->2028-08-05<!--/--> … <!--v:date_kilo_hi-->2029-02-21<!--/-->。单个日期只是点估计，不是承诺
+<!--v:date_kilo_lo-->2028-08-01<!--/--> … <!--v:date_kilo_hi-->2028-10-09<!--/-->。单个日期只是点估计，不是承诺
 （见 [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md)）。
 
 <p align="center"><img src="docs/iphone17-forecast.svg" alt="iphone-01 预测曲线" width="760"></p>

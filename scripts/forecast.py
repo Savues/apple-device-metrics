@@ -208,10 +208,33 @@ def text_width(s, size=12):
     return w / 1000 * size * 1.06
 
 
+def bdc_history():
+    """The measured NCC curve, twice a day since the flash.
+
+    Drawn ahead of the forecast so the homepage chart shows what actually
+    happened, not only the projection. Downsampled: 304 points is more than the
+    1000 px canvas can resolve.
+    """
+    path = os.path.join(ROOT, "devices", "iphone-01", "bdc", "bdc-daily.csv")
+    if not os.path.exists(path):
+        return [], None, None
+    pts = []
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("CycleCount") and r.get("NominalChargeCapacity"):
+                pts.append((int(r["CycleCount"]), int(r["NominalChargeCapacity"]) / RATED * 100))
+    pts.sort()
+    keep = [pts[i] for i in range(0, len(pts), max(1, len(pts) // 160))]
+    if pts and keep[-1] != pts[-1]:
+        keep.append(pts[-1])
+    return keep, pts[0][0] if pts else None, len(pts)
+
+
 def write_svg(rows, nodes):
     W, H = 1000, 520
     L, R, T, B = 70, 30, 30, 60
-    x0, x1, y0, y1 = BASE_CYCLE, 1500, 88, 102
+    hist, hist_from, hist_n = bdc_history()
+    x0, x1, y0, y1 = 0, 1500, 88, 102
     X = lambda c: L + (c - x0) / (x1 - x0) * (W - L - R)
     Y = lambda v: T + (y1 - v) / (y1 - y0) * (H - T - B)
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
@@ -242,17 +265,24 @@ def write_svg(rows, nodes):
                        for i, r in enumerate(rows))
         d = f' stroke-dasharray="{dash}"' if dash else ""
         return f'<path d="{pts}" fill="none" stroke="{col}" stroke-width="2.5"{d}/>'
+    if hist:
+        hp = " ".join(f"{'M' if i == 0 else 'L'}{X(c):.1f},{Y(v):.1f}"
+                      for i, (c, v) in enumerate(hist))
+        p.append(f'<path d="{hp}" fill="none" stroke="#1f6feb" stroke-width="2" stroke-opacity="0.75"/>')
     p.append(path("chemical_only_pct", "#2a9d55", "5 4"))
     p.append(path("ncc_health_pct", "#1f6feb"))
     p.append(f'<circle cx="{X(BASE_CYCLE):.1f}" cy="{Y(BASE_HEALTH):.1f}" r="5" fill="#1f6feb"/>')
     p.append(f'<text x="{X(BASE_CYCLE)+10:.1f}" y="{Y(BASE_HEALTH)-8:.1f}">now {BASE_CYCLE} cyc / {BASE_HEALTH:.3f}% / {BASE_NCC} mAh</text>')
     # Legend sits in the empty lower-left corner: the curves are far above it,
     # while the top-left belongs to the 250/300 node labels (x starts at the base).
-    lx, ly = L + 20, H - B - 36
+    lx, ly = L + 20, H - B - 60
     p.append(f'<line x1="{lx}" y1="{ly}" x2="{lx+28}" y2="{ly}" stroke="#1f6feb" stroke-width="2.5"/>')
     p.append(f'<text x="{lx+34}" y="{ly+4}">NCC (includes reversible lock-in)</text>')
     p.append(f'<line x1="{lx}" y1="{ly+20}" x2="{lx+28}" y2="{ly+20}" stroke="#2a9d55" stroke-width="2.5" stroke-dasharray="5 4"/>')
     p.append(f'<text x="{lx+34}" y="{ly+24}">Chemical ageing only (mAh on right axis)</text>')
+    if hist:
+        p.append(f'<line x1="{lx}" y1="{ly+40}" x2="{lx+28}" y2="{ly+40}" stroke="#1f6feb" stroke-width="2" stroke-opacity="0.75"/>')
+        p.append(f'<text x="{lx+34}" y="{ly+44}">measured BDC history ({hist_n} samples)</text>')
     p.append(f'<text x="{L}" y="{T-10}" font-size="11" fill="#777">At current usage {CYCLES_PER_DAY:.2f} cycles/day = {round(MAH_PER_DAY)} mAh/day. iphone-01 only.</text>')
     p.append('</svg>')
     with open(os.path.join(ROOT, "docs/iphone17-forecast.svg"), "w", encoding="utf-8") as f:

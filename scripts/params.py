@@ -12,7 +12,7 @@ import csv
 import glob
 import json
 import os
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEV = os.path.join(ROOT, "devices", "iphone-01")
@@ -96,6 +96,27 @@ def derive():
                   if int(r["day_offset"]) > last_day - n)
         return round(pct / 100 / n, 2)
 
+    # --- recent windows from the gauge itself ------------------------------
+    # The diary undercounts throughput (BDC_SBC integration and the gauge both
+    # agree with each other, not with the diary), so a short window taken from
+    # the diary is biased low. bdc-daily.csv samples the gauge twice a day
+    # since the flash, which makes a clean cycles-per-day measurable.
+    bdc_path = os.path.join(DEV, "bdc", "bdc-daily.csv")
+    bdc_rows = list(csv.DictReader(open(bdc_path, newline="", encoding="utf-8")))
+    bdc_rows = [r for r in bdc_rows if r.get("TimeStamp") and r.get("CycleCount")]
+    bdc_last = date.fromisoformat(bdc_rows[-1]["TimeStamp"][:10])
+    bdc_base = int(bdc_rows[-1]["CycleCount"])
+
+    def bdc_cycle_on(day):
+        seen = [int(r["CycleCount"]) for r in bdc_rows if r["TimeStamp"][:10] == day.isoformat()]
+        return seen[-1] if seen else None
+
+    def bdc_window(n):
+        start = bdc_cycle_on(bdc_last - timedelta(days=n))
+        if start is None:
+            return None
+        return round((bdc_base - start) / n, 2)
+
     # --- usage from independent gauge writes ------------------------------
     ns = non_stale(snaps)
     gx = [datetime.fromisoformat(s["gauge_update_time_utc"].replace("Z", "+00:00"))
@@ -144,9 +165,16 @@ def derive():
             "cycles_per_day": round(mah_per_day / RATED, 2),
         },
         "rates": {
-            "recent_7": window(7),
-            "recent_14": window(14),
-            "recent_30": window(30),
+            "recent_7": bdc_window(7),
+            "recent_14": bdc_window(14),
+            "recent_30": bdc_window(30),
+            "diary_recent_7": window(7),
+            "diary_recent_14": window(14),
+            "diary_recent_30": window(30),
+            "bdc_date": bdc_last.isoformat(),
+            "bdc_cycle": bdc_base,
+            "bdc_span_days": (bdc_last - date.fromisoformat(
+                bdc_rows[0]["TimeStamp"][:10])).days,
             "gauge_regression": gauge_rate,
             "gauge_span_days": round(gx[-1] - gx[0], 2),
             "gauge_cycle_delta": ns[-1]["cycle_count"] - ns[0]["cycle_count"],
