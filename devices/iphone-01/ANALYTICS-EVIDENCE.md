@@ -290,7 +290,7 @@ Full machine-readable version:
 [`analytics-timeline.csv`](analytics-timeline.csv). Each import adds a row;
 `verify.py` asserts every row's voltage matches its node band.
 
-### 5.0 The 11-09 snapshot: the step fires exactly at cycle 200
+### 5.0 The 11-09 snapshot: 4480 mV by cycle 200
 
 The 2026-11-09 file reports **`CycleCount = 200`** together with
 `VacVoltageLimit = 4480 mV` and `NCC = 3658` (99.079%). The software target
@@ -357,11 +357,11 @@ two days; only the raw estimate moved.
 `AppleRawMaxCapacity` happened to equal 3692 (the nameplate). The 11-14 file
 shows it was 3683 the day before. It is not a fixed design-capacity field.
 
-**(c) The −0.43 pp cliff is bracketed, not dated.** See §5.0 above: the window
-is cycles 194 → 200, with 4480 mV already active at exactly cycle 200 and the
-11-09 file's `UpdateTime` bounding the step to no later than 2026-11-08 17:08
-local. No file from 11-06 … 11-08 survives the 7-day retention, so the exact
-day cannot be determined.
+**(c) The −0.43 pp cliff is bracketed by analytics, dated by BatteryBDC.** The
+analytics window is cycles 194 → 200, with 4480 mV already active at cycle 200
+and the 11-09 file's `UpdateTime` bounding the step to no later than
+2026-11-08 17:08 local. `BDC_OBC` then dates it to 2026-11-06 19:42 (cycle
+198.5), inside that bracket.
 
 ### 5.2 Aggregation window (why the cross-check is not exactly 1.00)
 
