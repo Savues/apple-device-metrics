@@ -1,6 +1,7 @@
 #!/bin/sh
-# Daily one-shot for a Shortcuts automation: refresh the working copy, pull any
-# new analytics off the device, import them, verify, push.
+# Daily one-shot: refresh the working copy, pull any new analytics off the
+# device, import them, verify, push. Started from a shell (or an agent with
+# one) — Shortcuts on iOS cannot reach this emulated Linux.
 #
 #   sh scripts/daily_pull.sh
 #

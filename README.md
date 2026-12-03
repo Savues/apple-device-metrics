@@ -215,11 +215,13 @@ the checks. With [`ish-idevice`](https://github.com/Savues/ish-idevice) set up,
 still holds, and a plain run imports whatever the archive is missing. iOS keeps
 only about a week under `/Retired`, so this fills recent days, never history.
 
-To make that run on its own, `scripts/daily_pull.sh` does the whole cycle from a
-working copy kept at `/var/minis/shared/apple-device-metrics`: refresh, pull,
-import, verify, push — and print `no new data` when there is nothing to do. A
-Shortcuts automation can call it with a single "Send Prompt" action; see the
-file header for the one-line prompt. `sync_docs.py` refills the marked numbers (base, rates, node dates,
+`scripts/daily_pull.sh` runs the whole cycle from a working copy kept at
+`/var/minis/shared/apple-device-metrics`: refresh, pull, import, verify, push —
+and print `no new data` when there is nothing to do. It is meant to be started
+from a shell (or from an agent that has one). A Shortcuts automation cannot
+reach this shell on iOS: Shortcuts has no action that executes commands inside
+the emulated Linux, and the Minis "Send Prompt" action does not count on as a
+scheduler. `sync_docs.py` refills the marked numbers (base, rates, node dates,
 snapshot counts, timeline tables) and leaves unmarked prose alone, so new
 findings still need writing by hand.
 
