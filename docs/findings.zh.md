@@ -202,10 +202,12 @@ analytics 文件报告 `CycleCountLastQmax = 138`，即最近一次 Qmax（电�
    **已解决**：analytics 恰好在第 200 次循环时报告 `VacVoltageLimit = 4480 mV`
    — 阶跃在节点处触发。见
    [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md)。
-2. ~~**200 次循环之前的快照**~~ **无法获取**：iOS 只保留约 7–8 天的
-   analytics 数据，因此不存在 `CycleCount < 200` 的文件。无法找回 4500 mV 的直接读数。改用全生命周期 `MaximumPackVoltage =
-   4496 mV` 的论证替代（见上文 §3 及 `ANALYTICS-EVIDENCE.md` §1.1）。
-3. ~~**Qmax 假设**~~ 同样无法获取：找不回接近第 138 次循环的快照。`CycleCountLastQmax = 138` 仍是第一次断崖的一个合理但无法检验的解释。
+2. ~~**200 次循环之前的快照**~~ **已取得**：`BDC_OBC` 里 1,154 个样本为 4500 mV，
+   从 2026-07-05 直到 2026-11-06 19:32，之后是 4480 mV。台阶落在循环 198.5，
+   比节点早一个半循环。见 [`bdc-findings.md`](bdc-findings.zh.md) §1。
+3. ~~**Qmax 假设**~~ **已证实**：`BDC_Daily` 的 `Qmax0` 在循环 139 从 3839 降到 3824，
+   `NCC` 随后走出 15 mAh 的阶梯。更早一次循环 87 的重算行为相同（3865 → 3839）。
+   见 [`bdc-findings.md`](bdc-findings.zh.md) §2。
 4. **下一个可观测节点 — 第 250 次循环（按当前使用速率约 <!--v:date_next-->2026-12-19<!--/-->）**：预计
    `VacVoltageLimit = 4460 mV`，并出现又一次约 −0.43 pp / −15.9 mAh 阶跃。这完全在滚动 7 天窗口的可观测范围内。
 5. `hrs_soc` 列（恒为 0）的含义仍然未知 — 在 analytics 文件中未找到对应字段。

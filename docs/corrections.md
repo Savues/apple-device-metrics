@@ -338,6 +338,39 @@ Kept in the archive and reproducible with `scripts/pull_bdc.sh`, but
 
 ---
 
+## 15. Three "unobtainable" gaps — obtained from BatteryBDC (2026-12-04)
+
+The sysdiagnose archive carries `logs/BatteryBDC/`, which reaches back to the
+flash date (2026-07-05). Extracting it retired three open items at once:
+
+| Earlier claim | What the archive shows |
+|---|---|
+| A 4500 mV `VacVoltageLimit` reading "cannot be recovered" | 1,154 `BDC_OBC` samples at 4500 mV, 2026-07-05 → 2026-11-06 19:32 |
+| The step fires "at the node itself" (cycle 200) | It fires at 19:42:51 on 2026-11-06, interpolated cycle **198.5** |
+| "No snapshot near cycle 138", so the Qmax cause is untestable | `Qmax0` 3839 → 3824 at cycle 139, `NCC` follows with a 15 mAh staircase |
+
+The voltage step is bracketed to ten minutes between two `BDC_OBC` rows, which
+is tighter than any daily aggregate could manage. The `MaximumPackVoltage =
+4496 mV` argument that stood in for the missing reading is now a corroboration
+rather than the only evidence, and it was right: the ceiling was 4.50 V.
+
+Two related corrections follow from the same data:
+
+* The first cliff (126 → 152 cycles) is a gauge recalibration, not chemistry.
+  `Qmax0` gives up exactly the 15 mAh that `NCC` loses over the next six days,
+  and a second instance at cycle 87 (−26 mAh, `NCC` −20 mAh over four days)
+  behaves identically. Both arrive as a staircase rather than a step.
+* The charging diary records **118.08** equivalent cycles over its 94 days
+  while the gauge advances **133**, so it captures 89% of throughput. The
+  forecast's 1.26 cycles/day therefore undercounts the same period's true 1.43,
+  but happens to sit between the true 30-day (1.27) and 14-day (1.14) rates.
+  It is left in place as a forward estimate, now with that caveat attached.
+
+Full numbers and the remaining limits are in
+[`bdc-findings.md`](bdc-findings.md).
+
+---
+
 All final numbers in `README.md`, `docs/findings.md` and
 `docs/charging-summary.json` reflect these corrections and are reproducible
 with `python3 scripts/verify.py`.

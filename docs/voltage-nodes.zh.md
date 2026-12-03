@@ -102,13 +102,16 @@ python3 scripts/extract_analytics.py /path/to/Analytics-YYYY-MM-DD.ips
 
 尚待进行的检查：
 
-1. ~~**200 循环之前的快照**~~ **无法获取** —— iOS 只保留约 7–8 天的
-   analytics；现有<!--v:snap_zh-->二十五<!--/-->个文件全部位于 <!--v:cycle_range-->200–229<!--/--> 次循环。直接的
-   4500 mV 读数无法恢复。间接证据：生命周期
-   `MaximumPackVoltage = 4496 mV`，比当前 4480 mV 目标高 16 mV，它必定是在此前约 4.50 V 上限下记录的。
+1. ~~**200 循环之前的快照**~~ **已由 BatteryBDC 取得** —— analytics 窗口够不到（现有
+   <!--v:snap_zh-->二十五<!--/-->个文件全部位于 <!--v:cycle_range-->200–229<!--/--> 次循环），但 `BDC_OBC` 直接记录了
+   `VacVoltageLimit`：1,154 个样本为 **4500 mV**，时间从 2026-07-05 到 2026-11-06 19:32，
+   19:42 起为 4480 mV。台阶被压缩到十分钟以内，落在循环 **198.5**，也就是说它比节点
+   早约一个半循环生效，而不是在节点上才生效。见 [`bdc-findings.md`](bdc-findings.zh.md) §1。
 2. **第 250 循环（按当前使用强度约 <!--v:date_next-->2026-12-19<!--/-->）**：预计 `VacVoltageLimit =
    4460` —— 下一个节点，在滚动窗口内可以完整观测。
-3. ~~**Qmax 假设**~~ 同样无法获取：没有第 138 循环附近的快照。
+3. ~~**Qmax 假设**~~ **已由 `BDC_Daily` 证实**：`Qmax0` 在循环 139 从 3839 降到 3824，
+   `NCC` 随后在六天内走出 15 mAh 的阶梯。更早一次的循环 87 重算行为相同
+   （3865 → 3839，`NCC` 四天掉 −20 mAh）。见 [`bdc-findings.md`](bdc-findings.zh.md) §2。
 4. 关注在 250 和 300（约 <!--v:date_after-->2027-01-28<!--/-->）处是否再出现约 −0.43 pp / −15.9 mAh 的健康度阶跃，其间为平坦的平台期。速率依据见
    [`iphone17-forecast.md`](iphone17-forecast.zh.md)。
 

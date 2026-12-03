@@ -138,14 +138,20 @@ python3 scripts/extract_analytics.py /path/to/Analytics-YYYY-MM-DD.ips
 
 Remaining checks:
 
-1. ~~**Pre-200 snapshot**~~ **Unobtainable** — iOS retains only ~7–8 days of
-   analytics; all <!--v:snap_word-->twenty-five<!--/--> files available sit at <!--v:cycle_range-->200–229<!--/--> cycles. A direct
-   4500 mV reading cannot be recovered. Indirect evidence: lifetime
-   `MaximumPackVoltage = 4496 mV`, 16 mV above the current 4480 mV target,
-   which must have been recorded under the earlier ~4.50 V ceiling.
+1. ~~**Pre-200 snapshot**~~ **Obtained from BatteryBDC** — the analytics window
+   cannot reach it (all <!--v:snap_word-->twenty-five<!--/--> files sit at <!--v:cycle_range-->200–229<!--/--> cycles), but
+   `BDC_OBC` records `VacVoltageLimit` itself: 1,154 samples at **4500 mV** from
+   2026-07-05 to 2026-11-06 19:32, then 4480 mV from 19:42. The step is
+   bracketed to ten minutes and lands at cycle **198.5**, so it fires about a
+   cycle and a half *before* the node rather than at it. See
+   [`bdc-findings.md`](bdc-findings.md) §1.
 2. **Cycle 250 (~<!--v:date_next-->2026-12-19<!--/--> at current usage)**: expect `VacVoltageLimit =
    4460` — the next node, fully observable with the rolling window.
-3. ~~**Qmax hypothesis**~~ Also unobtainable: no snapshot near cycle 138.
+3. ~~**Qmax hypothesis**~~ **Confirmed** from `BDC_Daily`: `Qmax0` drops 3839 →
+   3824 at cycle 139, and `NCC` follows with a 15 mAh staircase over six days.
+   A second, earlier recalibration at cycle 87 behaves the same way
+   (3865 → 3839, `NCC` −20 mAh over four days). See
+   [`bdc-findings.md`](bdc-findings.md) §2.
 4. Watch for another ~−0.43 pp / −15.9 mAh health step at 250 and 300
    (~<!--v:date_after-->2027-01-28<!--/-->), with flat plateaus between. See
    [`iphone17-forecast.md`](iphone17-forecast.md) for the rate basis.

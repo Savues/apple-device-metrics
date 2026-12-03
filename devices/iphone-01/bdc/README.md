@@ -14,6 +14,7 @@ and 3 minutes, with the powerlog databases included in the same archive.
 | `bdc-daily.csv` | 304 | one row per `BDC_Daily` sample, `TimeStamp` deduplicated |
 | `sbc-hourly.csv` | 3,548 | `BDC_SBC` 5-minute telemetry, last sample of each hour |
 | `charging-sessions.csv` | 501 | one row per charging session found in `BDC_SBC` |
+| `vac-voltage-limit.csv` | 1,329 | `BDC_OBC` samples: the charge voltage ceiling, 4500 mV then 4480 mV |
 
 `bdc-daily.csv` columns: `TimeStamp`, `CycleCount`, `NominalChargeCapacity`,
 `MaxCapacityPercent`, `Qmax0`, `WeightedRa`, `ChargingVoltage`.
@@ -24,6 +25,9 @@ Sampling is twice a day, at about 01:10 and 13:10. The first row of a flashed
 device is a reset placeholder: `CycleCount` 0 on `2026-07-05 01:10`, while the
 same evening already reports 16. Those 16 cycles predate the flash, so the real
 baseline is 16, not 0.
+
+The analysis that uses these tables is in
+[`docs/bdc-findings.md`](../../../docs/bdc-findings.md).
 
 ## Charging sessions
 

@@ -8,6 +8,7 @@ time). Output:
   bdc-daily.csv        one row per BDC_Daily sample, deduplicated by TimeStamp
   sbc-hourly.csv       one row per hour, last BDC_SBC sample of that hour
   charging-sessions.csv  one row per charging session found in BDC_SBC
+  vac-voltage-limit.csv  BDC_OBC samples: the charge voltage ceiling over time
 
 Usage:
     python3 scripts/bdc_digest.py <extracted-dir> <out-dir>
@@ -34,6 +35,7 @@ DAILY_COLS = ["TimeStamp", "CycleCount", "NominalChargeCapacity",
               "MaxCapacityPercent", "Qmax0", "WeightedRa", "ChargingVoltage"]
 SBC_COLS = ["TimeStamp", "Voltage", "Amperage", "InstantAmperage", "Temperature",
             "StateOfCharge", "IsCharging", "PresentDOD0"]
+OBC_COLS = ["TimeStamp", "VacVoltageLimit", "ExternalConnected", "NotChargingReason"]
 CHARGE_COLS = ["session_id", "start", "minutes", "soc_start", "soc_end",
                "peak_w", "avg_w", "max_temp_c", "samples"]
 
@@ -139,6 +141,7 @@ def main():
 
     daily_files = sorted(glob.glob(os.path.join(src, "BDC_Daily_*.csv")))
     sbc_files = sorted(glob.glob(os.path.join(src, "BDC_SBC_*.csv")))
+    obc_files = sorted(glob.glob(os.path.join(src, "BDC_OBC_*.csv")))
     if not daily_files:
         print("no BDC_Daily_*.csv in {}".format(src), file=sys.stderr)
         return 1
@@ -160,10 +163,16 @@ def main():
             w.writerows(sessions)
         nc = len(sessions)
 
+    no = 0
+    if obc_files:
+        obc = read_rows(obc_files, OBC_COLS)
+        no = write_csv(os.path.join(out, "vac-voltage-limit.csv"), OBC_COLS, obc)
+
     first, last = min(daily), max(daily)
     print("daily {} rows ({} -> {})".format(nd, first, last))
     print("hourly {} rows from {} SBC files".format(ns, len(sbc_files)))
     print("charging {} sessions".format(nc))
+    print("obc {} samples".format(no))
     print("latest: cycle {} ncc {} max% {}".format(
         daily[last]["CycleCount"], daily[last]["NominalChargeCapacity"],
         daily[last]["MaxCapacityPercent"]))

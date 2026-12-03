@@ -258,13 +258,14 @@ See [`voltage-reading.md`](../devices/iphone-01/voltage-reading.md).
    **Resolved**: analytics report `VacVoltageLimit = 4480 mV` at exactly
    cycle 200 — the step fires at the node. See
    [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md).
-2. ~~**Pre-200 snapshot**~~ **Unobtainable**: iOS keeps only ~7–8 days of
-   analytics, so no `CycleCount < 200` file exists. A direct 4500 mV reading
-   cannot be recovered. Substituted by the lifetime `MaximumPackVoltage =
-   4496 mV` argument (see §3 above and `ANALYTICS-EVIDENCE.md` §1.1).
-3. ~~**Qmax hypothesis**~~ Also unobtainable: no snapshot near cycle 138 can
-   be recovered. `CycleCountLastQmax = 138` remains a plausible but untestable
-   explanation for the first cliff.
+2. ~~**Pre-200 snapshot**~~ **Obtained** from `BDC_OBC`: 1,154 samples at
+   4500 mV from 2026-07-05 to 2026-11-06 19:32, then 4480 mV. The step lands at
+   cycle 198.5, a cycle and a half before the node. See
+   [`bdc-findings.md`](bdc-findings.md) §1.
+3. ~~**Qmax hypothesis**~~ **Confirmed** from `BDC_Daily`: `Qmax0` drops 3839 →
+   3824 at cycle 139 and `NCC` follows with a 15 mAh staircase. An earlier
+   recalibration at cycle 87 does the same (3865 → 3839). See
+   [`bdc-findings.md`](bdc-findings.md) §2.
 4. **Next observable node — cycle 250 (~<!--v:date_next-->2026-12-19<!--/--> at current usage)**: expect
    `VacVoltageLimit = 4460 mV` and another ~−0.43 pp / −15.9 mAh step. This is
    fully within reach of the rolling 7-day window.

@@ -15,6 +15,7 @@ Apple 的电池数据采集器在设备内部运行，归档一直保留到手�
 | `bdc-daily.csv` | 304 | 每条 `BDC_Daily` 采样一行，`TimeStamp` 去重 |
 | `sbc-hourly.csv` | 3,548 | `BDC_SBC` 的 5 分钟遥测，每小时取最后一个样本 |
 | `charging-sessions.csv` | 501 | 从 `BDC_SBC` 里切出的每一次充电会话 |
+| `vac-voltage-limit.csv` | 1,329 | `BDC_OBC` 采样：充电电压上限，先 4500 mV 后 4480 mV |
 
 `bdc-daily.csv` 的列：`TimeStamp`、`CycleCount`、`NominalChargeCapacity`、
 `MaxCapacityPercent`、`Qmax0`、`WeightedRa`、`ChargingVoltage`。
@@ -24,6 +25,8 @@ Apple 的电池数据采集器在设备内部运行，归档一直保留到手�
 采样每天两次，约在 01:10 与 13:10。刷机后的第一行是清零占位值：
 `2026-07-05 01:10` 的 `CycleCount` 为 0，而当天傍晚已报 16。这 16 次循环发生在
 刷机之前，所以真实基线是 16，不是 0。
+
+这几张表支撑的分析见 [`docs/bdc-findings.md`](../../../docs/bdc-findings.zh.md)。
 
 ## 充电会话
 

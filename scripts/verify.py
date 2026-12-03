@@ -571,6 +571,32 @@ check("charging: peak power is 24.74 W",
 check("charging: hottest session reached 49.29 C",
       abs(max(float(r["max_temp_c"]) for r in chg) - 49.29) < 0.01)
 
+# --- BDC findings, as claimed in docs/bdc-findings.md -------------------
+vac = load("devices/iphone-01/bdc/vac-voltage-limit.csv")
+c4500 = [r for r in vac if r["VacVoltageLimit"] == "4500"]
+c4480 = [r for r in vac if r["VacVoltageLimit"] == "4480"]
+check("bdc: VacVoltageLimit is 4500 mV for 1154 samples",
+      len(c4500) == 1154, str(len(c4500)))
+check("bdc: the 4500 mV period ends on 2026-11-06 at 19:32",
+      max(r["TimeStamp"] for r in c4500) == "2026-11-06 19:32:50",
+      max(r["TimeStamp"] for r in c4500))
+check("bdc: the 4480 mV period starts ten minutes later",
+      min(r["TimeStamp"] for r in c4480) == "2026-11-06 19:42:51",
+      min(r["TimeStamp"] for r in c4480))
+check("bdc: VacVoltageLimit only takes the two documented values",
+      {r["VacVoltageLimit"] for r in vac} == {"4500", "4480"})
+check("bdc: Qmax0 only takes the four documented values",
+      {int(r["Qmax0"]) for r in bdc} == {3824, 3839, 3849, 3865})
+qmax_steps = [(bdc[i]["TimeStamp"], bdc[i - 1]["Qmax0"], bdc[i]["Qmax0"])
+              for i in range(1, len(bdc)) if bdc[i]["Qmax0"] != bdc[i - 1]["Qmax0"]]
+check("bdc: three Qmax0 changes, all documented",
+      len(qmax_steps) == 3, "; ".join("%s %s->%s" % q for q in qmax_steps))
+check("bdc: the cycle-139 recalibration drops Qmax0 by exactly 15 mAh",
+      any(q[0].startswith("2026-10-01") and int(q[1]) - int(q[2]) == 15 for q in qmax_steps))
+check("bdc: NCC falls 19 mAh across the cycle-198 to 199 boundary",
+      int([r for r in bdc if r["TimeStamp"].startswith("2026-11-06 13:13")][0]["NominalChargeCapacity"])
+      - int([r for r in bdc if r["TimeStamp"].startswith("2026-11-07 01:13")][0]["NominalChargeCapacity"]) == 19)
+
 print("\n=== app usage reports ===")
 USAGE = os.path.join(ROOT, "devices/iphone-01/usage")
 usage_days = sorted(f[:-5] for f in os.listdir(USAGE)
