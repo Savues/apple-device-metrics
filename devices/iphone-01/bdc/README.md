@@ -13,6 +13,7 @@ and 3 minutes, with the powerlog databases included in the same archive.
 |------|-----:|----------|
 | `bdc-daily.csv` | 304 | one row per `BDC_Daily` sample, `TimeStamp` deduplicated |
 | `sbc-hourly.csv` | 3,548 | `BDC_SBC` 5-minute telemetry, last sample of each hour |
+| `charging-sessions.csv` | 501 | one row per charging session found in `BDC_SBC` |
 
 `bdc-daily.csv` columns: `TimeStamp`, `CycleCount`, `NominalChargeCapacity`,
 `MaxCapacityPercent`, `Qmax0`, `WeightedRa`, `ChargingVoltage`.
@@ -23,6 +24,26 @@ Sampling is twice a day, at about 01:10 and 13:10. The first row of a flashed
 device is a reset placeholder: `CycleCount` 0 on `2026-07-05 01:10`, while the
 same evening already reports 16. Those 16 cycles predate the flash, so the real
 baseline is 16, not 0.
+
+## Charging sessions
+
+`BDC_SBC` carries `IsCharging` plus voltage, current and temperature every five
+minutes, which is enough to cut the whole record into charging sessions: runs
+of charging samples, split when the gap reaches 30 minutes, duration measured
+to the last sample plus one 5-minute step, power taken as `V x I`.
+
+| Measure | Value |
+|---|---|
+| Sessions | 501 over 151 days, 3.3 a day |
+| Average duration | 21.9 minutes; longest 75 |
+| Total time on the charger | 10946 minutes (182.4 hours) |
+| Peak power | 24.74 W |
+| Hottest session | 49.29 °C |
+
+This is an independent record from the screenshot diary in
+`devices/iphone-01/charging-sessions.csv`: the diary covers 382 sessions over 94
+days and has no power or temperature, while the BDC record runs from the flash
+date and is read from the device. The two are kept separate rather than merged.
 
 ## Three differences from the daily analytics snapshot
 

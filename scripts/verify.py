@@ -555,6 +555,21 @@ check("sbc: 3548 hourly rows, unique and ascending",
       str(len(sbc)))
 check("sbc: state of charge stays within 0-100",
       all(0 <= int(r["StateOfCharge"]) <= 100 for r in sbc))
+chg = load("devices/iphone-01/bdc/charging-sessions.csv")
+check("charging: 501 sessions from BDC_SBC", len(chg) == 501, str(len(chg)))
+check("charging: sessions are ordered and never overlap",
+      all(a["start"] < b["start"] for a, b in zip(chg, chg[1:])))
+check("charging: every session gains charge",
+      all(int(r["soc_end"]) >= int(r["soc_start"]) for r in chg))
+check("charging: durations stay between 5 and 120 minutes",
+      5 <= min(int(r["minutes"]) for r in chg) and max(int(r["minutes"]) for r in chg) <= 120,
+      f"{min(int(r['minutes']) for r in chg)}-{max(int(r['minutes']) for r in chg)} min")
+check("charging: 10946 minutes in total",
+      sum(int(r["minutes"]) for r in chg) == 10946)
+check("charging: peak power is 24.74 W",
+      abs(max(float(r["peak_w"]) for r in chg) - 24.74) < 0.01)
+check("charging: hottest session reached 49.29 C",
+      abs(max(float(r["max_temp_c"]) for r in chg) - 49.29) < 0.01)
 
 print("\n=== app usage reports ===")
 USAGE = os.path.join(ROOT, "devices/iphone-01/usage")
