@@ -160,6 +160,7 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`devices/iphone-01/usage/README.md`](devices/iphone-01/usage/README.md) | 从设备直接读取的按应用用量报告 |
 | [`devices/iphone-01/bdc/README.md`](devices/iphone-01/bdc/README.md) | 来自 sysdiagnose 的 BatteryBDC 日表/5 分钟历史，可回溯到刷机日 |
 | [`docs/bdc-findings.md`](docs/bdc-findings.md) | BatteryBDC 归档解决了什么：4500 mV 上限、Qmax 重算、真实使用速率 |
+| [`docs/adding-a-device.md`](docs/adding-a-device.md) | 新增设备的两层方案，以及哪些代码必须改成按设备取值 |
 | `devices/iphone-01/analytics/YYYY-MM-DD.json` | 白名单抽取结果，每天一个文件 |
 | [`devices/iphone-01/analytics-timeline.csv`](devices/iphone-01/analytics-timeline.csv) | 日期 / 循环 / 电压 / 健康度，每份快照一行 |
 | [`docs/charging-summary.json`](docs/charging-summary.json) | 汇总统计 |

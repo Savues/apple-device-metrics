@@ -179,6 +179,7 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`devices/iphone-01/usage/README.md`](devices/iphone-01/usage/README.md) | per-application usage reports read off the device |
 | [`devices/iphone-01/bdc/README.md`](devices/iphone-01/bdc/README.md) | BatteryBDC daily/5-minute history from a sysdiagnose, back to the flash date |
 | [`docs/bdc-findings.md`](docs/bdc-findings.md) | what the BatteryBDC archive settles: the 4500 mV ceiling, the Qmax recalibrations, the true usage rate |
+| [`docs/adding-a-device.md`](docs/adding-a-device.md) | the two tiers for adding a device, and which code has to become device-aware |
 | `devices/iphone-01/analytics/YYYY-MM-DD.json` | whitelisted extraction, one file per date |
 | [`devices/iphone-01/analytics-timeline.csv`](devices/iphone-01/analytics-timeline.csv) | date / cycle / voltage / health, one row per snapshot |
 | [`docs/charging-summary.json`](docs/charging-summary.json) | computed aggregates |
