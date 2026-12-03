@@ -47,6 +47,30 @@ D 标注，而充电日志使用自然日。
 
 原始日志**不在仓库里**。其首行包含设备标识符，并带有秒级精度的挂钟时间戳，会暴露睡眠、起床和出行规律。
 
+### BatteryBDC 归档
+
+`devices/iphone-01/bdc/*.csv` —— 从 sysdiagnose 的 `logs/BatteryBDC/` 提取。它不受
+analytics 那 7 天保留期限制：起点是刷机日（2026-07-05），每次采集都按 `TimeStamp` 去重、
+从整个提取目录重建。
+
+| 文件 | 行数 | 字段 |
+|------|-----:|------|
+| `bdc-daily.csv` | 304 | `TimeStamp`、`CycleCount`、`NominalChargeCapacity`、`MaxCapacityPercent`、`Qmax0`、`WeightedRa`、`ChargingVoltage` |
+| `sbc-hourly.csv` | 3,548 | `TimeStamp`、`Voltage`、`Amperage`、`InstantAmperage`、`Temperature`、`StateOfCharge`、`IsCharging`、`PresentDOD0` |
+| `charging-sessions.csv` | 501 | 由 `IsCharging` 切出的会话边界，30 分钟间隔规则 |
+| `vac-voltage-limit.csv` | 1,329 | `BDC_OBC` 采样：`VacVoltageLimit`、`ExternalConnected`、`NotChargingReason` |
+
+三个字段层面的坑，表里都看得见：
+
+* 这里的 `CycleCount` 每天两次直接读电量计，比 analytics 快照里的 `cycle_count`
+  快 1 到 2 个循环；后者记录的是上一次 gauge 写入，不是采集时刻。
+* `MaxCapacityPercent` 与 analytics 的 `maximum_capacity_percent_reported` 是不同字段：
+  它依次读 103、102、101，而 analytics 那边全程是 101。
+* `Temperature` 以百分之一摄氏度存储（2809 = 28.09 °C），原始 `BDC_Daily` 里的
+  `TimeAtHighSoc` 是无文档说明的 blob，本仓库不发布。
+
+原始 CSV 不入库：它们带着 ChemID、电量计固件串与应用容器路径。
+
 ### 每日 analytics 文件（`.ips.ca.synced`）
 
 `devices/iphone-01/analytics/2026-11-15.json` —— 由

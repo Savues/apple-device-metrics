@@ -21,14 +21,19 @@ DATA = [
     "devices/iphone-01/health-samples.csv",
     "devices/iphone-01/charging-sessions.csv",
     "devices/iphone-01/bdc/bdc-daily.csv",
+    # Two files share a basename; rename the BDC one so it does not overwrite
+    # the diary copy in data/.
+    ("devices/iphone-01/bdc/charging-sessions.csv", "bdc-charging-sessions.csv"),
 ]
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 shutil.copytree(os.path.join(ROOT, "site"), OUT)
 os.makedirs(os.path.join(OUT, "data"))
-for p in DATA:
-    shutil.copy(os.path.join(ROOT, p), os.path.join(OUT, "data"))
+for item in DATA:
+    src, dest = item if isinstance(item, tuple) else (item, None)
+    name = dest or os.path.basename(src)
+    shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, "data", name))
 # The voltage ladder and the nameplate are derived, not typed into the page:
 # BANDS[i][0] is a band's lower bound, and the ladder step at that node takes
 # the next band's limit (250 -> 4460 mV).

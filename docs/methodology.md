@@ -51,6 +51,35 @@ The raw diary is **not in this repository**. It carries a
 device identifier in its header line and second-resolution wall-clock
 timestamps that would reveal sleep, wake and travel patterns.
 
+### BatteryBDC archive
+
+`devices/iphone-01/bdc/*.csv` — extracted from a sysdiagnose's
+`logs/BatteryBDC/`, which is not subject to the 7-day analytics retention: it
+starts at the flash date (2026-07-05) and is rebuilt from the whole extracted
+directory on every capture, deduplicated by `TimeStamp`.
+
+| File | Rows | Fields |
+|------|-----:|--------|
+| `bdc-daily.csv` | 304 | `TimeStamp`, `CycleCount`, `NominalChargeCapacity`, `MaxCapacityPercent`, `Qmax0`, `WeightedRa`, `ChargingVoltage` |
+| `sbc-hourly.csv` | 3,548 | `TimeStamp`, `Voltage`, `Amperage`, `InstantAmperage`, `Temperature`, `StateOfCharge`, `IsCharging`, `PresentDOD0` |
+| `charging-sessions.csv` | 501 | session boundaries derived from `IsCharging`, 30-minute gap rule |
+| `vac-voltage-limit.csv` | 1,329 | `BDC_OBC` samples: `VacVoltageLimit`, `ExternalConnected`, `NotChargingReason` |
+
+Three field-level traps, all visible in the tables:
+
+* `CycleCount` here is read from the gauge twice a day and runs 1 to 2 cycles
+  ahead of `cycle_count` in the analytics snapshot, which records the last
+  gauge write rather than the collection time.
+* `MaxCapacityPercent` is a different field from the analytics
+  `maximum_capacity_percent_reported`: it reads 103 then 102 then 101, while
+  the analytics value has stayed 101 throughout.
+* `Temperature` is stored as hundredths of a degree Celsius (2809 = 28.09 °C),
+  and `TimeAtHighSoc` in the raw `BDC_Daily` file is an undocumented blob that
+  is not published here.
+
+The raw CSVs stay outside the repository: they carry the ChemID, the
+gas-gauge firmware string and app container paths.
+
 ### Daily analytics file (`.ips.ca.synced`)
 
 `devices/iphone-01/analytics/2026-11-15.json` — a whitelisted extraction from

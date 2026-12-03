@@ -3,6 +3,10 @@
   "label": "Primary iPhone",
   "model": "iPhone 17",
   "model_note": "Model family as reported; specific variant (Pro / Pro Max / etc.) is not identified and is not inferred from the nameplate capacity.",
+  "flash_date": "2026-07-05",
+  "flash_note": "BatteryBDC starts here; the first BDC_Daily row is a post-flash reset (CycleCount 0, MaxCapacityPercent 0) while the same evening already reports 16 cycles accumulated before the flash.",
+  "operating_hours_at_flash": 1772,
+  "operating_hours_note": "TotalOperatingTime reported by the gauge at the flash date, against 16 cycles. Lifetime hours per cycle (23.6) is therefore mostly inventory time; the marginal rate is 16 to 19 h/cycle.",
   "nominal_voltage_v": 3.887,
   "rated_capacity_mah": 3692,
   "charge_limit_voltage_v": 4.5,
@@ -26,8 +30,9 @@
     "ios_charge_limit_pct": 80,
     "ios_charge_limit_role": "safety net; unplugged before 80% on almost every session",
     "source": "reported 2026-11-16; not present in analytics fields",
-    "enabled_since": null,
-    "observed": "76-day diary max soc_end 81%, 4 of 325 sessions at >=80%; DailyMaxSoc max 74% across every archived analytics file"
+    "enabled_since": "between 2026-08-23 and 2026-09-01",
+    "observed": "94-day diary: 381 sessions, soc_end max 82%, 5 sessions at or above 80%. BatteryBDC, 151 days: 501 sessions, 5 at or above 80%, and the three above 85% are all 2026-07-26 to 2026-08-23; BDC_SBC state of charge never exceeds 97%.",
+    "enabled_evidence": "BatteryBDC sessions: 2026-08-23 00:30 ended at 96%, and no session from 2026-09-01 onwards exceeds 79% until 2026-11-26 04:09, which ends at exactly 80%."
   },
   "behavioural_fields_published": {
     "note": "Listed explicitly because the diary timestamps above are NOT published while these are.",

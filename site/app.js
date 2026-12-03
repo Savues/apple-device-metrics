@@ -58,7 +58,7 @@
   }
   async function load() {
     const get = (f) => fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f); return r; });
-    const [fc, pred, sum, tl, hx, ss, lad, bdc] = await Promise.all([
+    const [fc, pred, sum, tl, hx, ss, lad, bdc, bdcSs] = await Promise.all([
       get("iphone17-forecast.json").then((r) => r.json()),
       get("predictions.json").then((r) => r.json()),
       get("charging-summary.json").then((r) => r.json()),
@@ -67,9 +67,10 @@
       get("charging-sessions.csv").then((r) => r.text()).then(csv),
       get("voltage-ladder.json").then((r) => r.json()),
       get("bdc-daily.csv").then((r) => r.text()).then(csv),
+      get("bdc-charging-sessions.csv").then((r) => r.text()).then(csv),
     ]);
     const fcRows = await get("iphone17-forecast.csv").then((r) => r.text()).then(csv);
-    D = { fc, pred, sum, tl, hx, ss, fcRows, bdc,
+    D = { fc, pred, sum, tl, hx, ss, fcRows, bdc, bdcSs,
       ladder: lad.bands.map((b) => [b.from, b.mv]), rated: lad.rated_mah };
   }
 
@@ -256,10 +257,19 @@
   }
 
   function charging() {
-    const bins = Array(10).fill(0);
-    D.ss.forEach((r) => { bins[Math.min(9, Math.floor(+r.soc_end / 10))]++; });
+    // Two independent records: the diary transcribed from screenshots (381
+    // sessions) and the device's own BDC_SBC runs (501). They agree that
+    // sessions stop short of full; the BDC record is the one that also knows
+    // power and temperature.
+    const bin = (rows, key) => {
+      const b = Array(10).fill(0);
+      rows.forEach((r) => { if (r[key] !== "") b[Math.min(9, Math.floor(+r[key] / 10))]++; });
+      return b;
+    };
+    const bins = bin(D.ss, "soc_end");
+    const bdcBins = bin(D.bdcSs, "soc_end");
     const [W, H] = size($("#endsoc")), m = { l: 36, r: 10, t: 14, b: 26 };
-    const max = Math.max(...bins), top = Math.ceil(max / 40) * 40;
+    const max = Math.max(...bins, ...bdcBins), top = Math.ceil(max / 40) * 40;
     const bw = (W - m.l - m.r) / 10;
     const Y = (v) => m.t + (top - v) / top * (H - m.t - m.b);
     const s = svg($("#endsoc"), W, H);
@@ -269,9 +279,13 @@
     }
     bins.forEach((n, i) => {
       const x = m.l + i * bw;
-      add(s, "rect", { x: x + 3, y: Y(n), width: bw - 6, height: Y(0) - Y(n), rx: 4,
+      const half = (bw - 8) / 2;
+      add(s, "rect", { x: x + 3, y: Y(n), width: half, height: Y(0) - Y(n), rx: 2,
         fill: i >= 8 ? css("--amber") : css("--green") });
-      if (n) add(s, "text", { x: x + bw / 2, y: Y(n) - 4, "text-anchor": "middle", class: "lbl" }, n);
+      const nb = bdcBins[i];
+      add(s, "rect", { x: x + 3 + half + 2, y: Y(nb), width: half, height: Y(0) - Y(nb), rx: 2,
+        fill: css("--blue"), "fill-opacity": 0.55 });
+      if (nb) add(s, "text", { x: x + 3 + half + 2 + half / 2, y: Y(nb) - 4, "text-anchor": "middle", class: "lbl" }, nb);
       add(s, "text", { x: x + bw / 2, y: H - m.b + 16, "text-anchor": "middle" }, `${i * 10}`);
     });
     const S = D.sum;
@@ -282,6 +296,9 @@
       ["s.efc", fmt(S.equivalent_full_cycles, 2)], ["s.mah", fmt(D.fc.current_usage.mah_per_day_throughput) + " mAh"],
       ["s.rate", fmt(S.avg_rate_pct_per_min, 2) + " %/min"], ["s.dur", fmt(S.avg_duration_min, 1) + " min"],
       ["s.max", maxEnd + "%"], ["s.anom", `${anom} (${fmt(anom / S.sessions * 100, 1)}%)`],
+      ["s.bdc", fmt(D.bdcSs.length)],
+      ["s.peakw", Math.max(...D.bdcSs.map((r) => +r.peak_w || 0)).toFixed(2) + " W"],
+      ["s.maxt", Math.max(...D.bdcSs.map((r) => +r.max_temp_c || 0)).toFixed(2) + " °C"],
     ];
     $("#chstats").innerHTML = st.map(([k, v]) => `<dt>${t(k)}</dt><dd>${v}</dd>`).join("");
   }
