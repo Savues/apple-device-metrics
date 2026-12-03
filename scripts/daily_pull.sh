@@ -41,6 +41,13 @@ if ! out=$(sh scripts/pull_device.sh 2>&1); then
 fi
 printf '%s\n' "$out" | tail -3
 
+# The usage reports expire on the device after about a week, so they are pulled
+# on the same pass; a failure here must not lose the analytics import.
+if ! uout=$(sh scripts/pull_usage.sh 2>&1); then
+    echo "usage pull failed (analytics kept):"
+    printf '%s\n' "$uout" | tail -4
+fi
+
 if [ -z "$(git status --porcelain)" ]; then
     echo "no new data"
     exit 0
