@@ -200,19 +200,31 @@
       if (jump > 0) rows.push({ c: cur.c, n: cur.n + jump, k: cur.k });
       rows.push(cur);
     });
+    // The measured BDC series goes on the same axes, so the projection starts
+    // where the data ends instead of appearing out of nowhere.
+    const hist = (D.bdc || [])
+      .filter((r) => r.CycleCount && r.NominalChargeCapacity)
+      .map((r) => [+r.CycleCount, +r.NominalChargeCapacity])
+      .sort((a, b) => a[0] - b[0]);
     const [W, H] = size($("#fc")), m = { l: 52, r: 16, t: 34, b: 26 };
-    const x0 = rows[0].c, x1 = rows[rows.length - 1].c;
-    const lo = Math.min(...rows.map((r) => r.n));
-    const y0 = Math.floor((lo - 10) / 50) * 50, y1 = Math.ceil((rows[0].n + 10) / 50) * 50;
+    const x0 = 0, x1 = rows[rows.length - 1].c;
+    const lo = Math.min(...rows.map((r) => r.n), ...(hist.length ? hist.map((h) => h[1]) : []));
+    const hi = Math.max(...rows.map((r) => r.n), ...(hist.length ? hist.map((h) => h[1]) : []));
+    const y0 = Math.floor((lo - 10) / 50) * 50, y1 = Math.ceil((hi + 10) / 50) * 50;
     const yt = []; for (let v = y0; v <= y1; v += 50) yt.push(v);
     const X = (c) => m.l + (c - x0) / (x1 - x0) * (W - m.l - m.r);
     const Y = (v) => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
     const s = svg($("#fc"), W, H);
-    axes(s, W, H, m, yt, (v) => v + "", [250, 400, 600, 800, 1000, 1200, 1400], (v) => v, X, Y);
+    axes(s, W, H, m, yt, (v) => v + "", [0, 200, 400, 600, 800, 1000, 1200, 1400], (v) => v, X, Y);
     D.fc.nodes.forEach((n, i) => {
       add(s, "line", { x1: X(n.cycle), x2: X(n.cycle), y1: m.t - 18 + (i % 2) * 14, y2: H - m.b, stroke: css("--muted"), "stroke-opacity": 0.4, "stroke-dasharray": "4 4" });
       add(s, "text", { x: X(n.cycle) + 4, y: m.t - 22 + (i % 2) * 14 + 10 }, `${n.cycle} · ${n.vac_voltage_limit_mv} mV`);
     });
+    if (hist.length) {
+      add(s, "path", { d: hist.map(([c, v], i) => `${i ? "L" : "M"}${X(c)},${Y(v)}`).join(""),
+        fill: "none", stroke: css("--blue"), "stroke-width": 1.6, "stroke-opacity": 0.7 });
+      add(s, "text", { x: m.l + 4, y: m.t - 6, class: "lbl" }, `${hist.length} ${t("fc.measured")}`);
+    }
     const path = (k, col, dash) => add(s, "path", {
       d: rows.map((r, i) => `${i ? "L" : "M"}${X(r.c)},${Y(r[k])}`).join(""), fill: "none", stroke: col,
       "stroke-width": 2.5, "stroke-dasharray": dash || "" });
