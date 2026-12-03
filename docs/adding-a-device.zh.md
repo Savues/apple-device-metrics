@@ -83,8 +83,11 @@ devices/<id>/
 如果第二台设备要跟踪，但不需要独立的预测，就改成这样：
 
 1. 第 1 层，把叙述和快照做完。
-2. 只再加 `devices/<id>/bdc/bdc-daily.csv`。
-3. 让站点的历史图按 `devices/` 里的设备各画一条线。
+2. 只再加 `devices/<id>/bdc/bdc-daily.csv`。`scripts/pull_bdc.sh` 支持
+   `--out`、`--pairing`、`--host`、`--port`，同一个脚本既能刷回环连接上的手机，
+   也能刷局域网上的平板。
+3. 在 `scripts/build_site.py` 的清单里加一项；历史图已经会按设备各画一条线，
+   并各自除以自己 `device.json` 里的设计容量。`ipad-01` 就是现成的例子。
 4. 完全跳过 `params.py`、`forecast.py`、`sync_docs.py` 与标记命名空间。
 
 这样就能并排看到实测曲线——比较两台手机时，这才是真正有意思的部分——而不必维护第二套预测文档。

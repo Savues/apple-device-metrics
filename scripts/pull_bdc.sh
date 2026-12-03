@@ -1,8 +1,11 @@
 #!/bin/sh
 # Refresh the BatteryBDC tables (optional path).
 #
-#   scripts/pull_bdc.sh                     # capture, extract, rebuild tables
-#   scripts/pull_bdc.sh --archive FILE      # reuse a sysdiagnose tar.gz
+#   scripts/pull_bdc.sh                          # iphone-01, rebuilt from a new capture
+#   scripts/pull_bdc.sh --archive FILE           # reuse a sysdiagnose tar.gz
+#   scripts/pull_bdc.sh --out devices/ipad-01/bdc \
+#       --pairing pairing/ipad.plist --host 192.168.31.149 --port 49152
+#                                                # any other device, over the LAN
 #
 # Needs the ish-idevice CLI and an unlocked device on the pairing connection.
 # The capture asks for collectFullLogs=false: about 320 MB and 3 minutes instead
@@ -16,14 +19,28 @@ cd "$(dirname "$0")/.."
 
 CACHE="${ADM_BDC_CACHE:-/var/minis/shared/battery-cache}"
 TIMEOUT="${ADM_BDC_TIMEOUT:-900}"
+OUT="devices/iphone-01/bdc"
 ARCHIVE=""
+PAIRING=""
+HOST=""
+PORT=""
 
 while [ $# -gt 0 ]; do
     case "$1" in
         --archive) ARCHIVE="$2"; shift 2 ;;
+        --out) OUT="$2"; shift 2 ;;
+        --cache) CACHE="$2"; shift 2 ;;
+        --pairing) PAIRING="$2"; shift 2 ;;
+        --host) HOST="$2"; shift 2 ;;
+        --port) PORT="$2"; shift 2 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
 done
+
+set --
+if [ -n "$PAIRING" ]; then set -- "$@" --pairing "$PAIRING"; fi
+if [ -n "$HOST" ]; then set -- "$@" --host "$HOST"; fi
+if [ -n "$PORT" ]; then set -- "$@" --port "$PORT"; fi
 
 command -v ish-idevice >/dev/null 2>&1 || {
     echo "ish-idevice not on PATH; see https://github.com/Savues/ish-idevice" >&2
@@ -34,9 +51,9 @@ mkdir -p "$CACHE"
 
 if [ -n "$ARCHIVE" ]; then
     [ -f "$ARCHIVE" ] || { echo "no such archive: $ARCHIVE" >&2; exit 1; }
-    ish-idevice battery-archive --archive "$ARCHIVE" "$CACHE"
+    ish-idevice "$@" battery-archive --archive "$ARCHIVE" "$CACHE"
 else
-    ish-idevice battery-archive --no-full-logs --timeout "$TIMEOUT" "$CACHE"
+    ish-idevice "$@" battery-archive --no-full-logs --timeout "$TIMEOUT" "$CACHE"
 fi
 
-python3 scripts/bdc_digest.py "$CACHE" devices/iphone-01/bdc
+python3 scripts/bdc_digest.py "$CACHE" "$OUT"

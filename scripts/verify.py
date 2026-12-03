@@ -631,6 +631,20 @@ check("ipad: peak power is 13.34 W and the hottest session 40.5 C",
       abs(max(float(r["peak_w"]) for r in ipad_ch) - 13.34) < 0.01
       and abs(max(float(r["max_temp_c"]) for r in ipad_ch) - 40.5) < 0.01)
 
+raw_hits = []
+for dirpath, _, files in os.walk(os.path.join(ROOT, "devices")):
+    for fn in files:
+        if fn.endswith((".ips", ".ips.gz", ".PLSQL", ".plsql")) or fn.startswith("._"):
+            raw_hits.append(os.path.relpath(os.path.join(dirpath, fn), ROOT))
+check("devices: no raw .ips, powerlog or AppleDouble file anywhere under devices/",
+      not raw_hits, ", ".join(raw_hits[:3]))
+dev_dirs = sorted(d for d in os.listdir(os.path.join(ROOT, "devices"))
+                  if os.path.isdir(os.path.join(ROOT, "devices", d)))
+check("devices: every device directory carries a device.json or reference.json",
+      all(os.path.exists(os.path.join(ROOT, "devices", d, "device.json")) or
+          os.path.exists(os.path.join(ROOT, "devices", d, "reference.json"))
+          for d in dev_dirs), ", ".join(dev_dirs))
+
 print("\n=== app usage reports ===")
 USAGE = os.path.join(ROOT, "devices/iphone-01/usage")
 usage_days = sorted(f[:-5] for f in os.listdir(USAGE)

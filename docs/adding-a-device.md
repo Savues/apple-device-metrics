@@ -98,8 +98,12 @@ If the second device will be tracked but does not need its own forecast, do
 this instead:
 
 1. Tier 1 for the narrative and the snapshot.
-2. Add `devices/<id>/bdc/bdc-daily.csv` and nothing else.
-3. Teach the site's history chart to draw one line per device in `devices/`.
+2. Add `devices/<id>/bdc/bdc-daily.csv` and nothing else. `scripts/pull_bdc.sh`
+   takes `--out`, `--pairing`, `--host` and `--port`, so the same script
+   refreshes a phone on the loopback connection and a tablet over the LAN.
+3. Add one entry to the manifest in `scripts/build_site.py`; the history chart
+   already draws one line per device, each against its own `device.json`
+   design capacity. `ipad-01` is the worked example.
 4. Skip `params.py`, `forecast.py`, `sync_docs.py` and the marker namespace
    entirely.
 

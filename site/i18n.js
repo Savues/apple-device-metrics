@@ -2,9 +2,9 @@
 window.I18N = {
   en: {
     "nav.findings": "Findings", "nav.forecast": "Forecast", "nav.charging": "Charging", "nav.docs": "Docs",
-    "hero.eyebrow": "Open battery data · iPhone 17",
+    "hero.eyebrow": "Open battery data · iPhone 17 + iPad mini",
     "hero.title": "How an iPhone battery's health number actually moves",
-    "hero.lead": "De-identified iOS analytics snapshots and a {diarydays}-day charging diary from one iPhone 17, with every number reproducible from the repository's scripts.",
+    "hero.lead": "De-identified iOS analytics snapshots and a {diarydays}-day charging diary from one iPhone 17, plus two years of BatteryBDC history from an iPad mini. Every number reproducible from the repository's scripts.",
     "kpi.cycles": "cycle count", "kpi.ncc": "nominal charge capacity", "kpi.health": "NCC / {rated} nameplate",
     "kpi.apple": "Apple displayed health", "kpi.voltage": "charge-voltage target", "kpi.rate": "cycles per day",
     "cond.title": "Data-collection condition",
@@ -56,9 +56,9 @@ window.I18N = {
   },
   zh: {
     "nav.findings": "发现", "nav.forecast": "预测", "nav.charging": "充电", "nav.docs": "文档",
-    "hero.eyebrow": "开放电池数据 · iPhone 17",
+    "hero.eyebrow": "开放电池数据 · iPhone 17 + iPad mini",
     "hero.title": "iPhone 电池健康度到底是怎么变化的",
-    "hero.lead": "来自一台 iPhone 17 的去标识化 iOS analytics 快照与 {diarydays} 天充电日志；每个数字都能用仓库里的脚本复现。",
+    "hero.lead": "来自一台 iPhone 17 的去标识化 iOS analytics 快照与 {diarydays} 天充电日志，外加一台 iPad mini 两年的 BatteryBDC 历史；每个数字都能用仓库里的脚本复现。",
     "kpi.cycles": "循环次数", "kpi.ncc": "标称满充容量（NCC）", "kpi.health": "NCC ÷ {rated} 铭牌",
     "kpi.apple": "苹果显示的健康度", "kpi.voltage": "充电电压上限", "kpi.rate": "每天循环",
     "cond.title": "数据采集条件",

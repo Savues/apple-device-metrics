@@ -38,9 +38,13 @@ for item in DATA:
 # Devices the history chart draws, each against its own design capacity so the
 # two curves share one axis.
 devices = []
-for dev_id, design, fname, colour in (
-        ("iphone-01", RATED, "bdc-daily.csv", "--blue"),
-        ("ipad-01", 5015, "ipad-01-bdc-daily.csv", "--green")):
+for dev_id, fname, colour in (
+        ("iphone-01", "bdc-daily.csv", "--blue"),
+        ("ipad-01", "ipad-01-bdc-daily.csv", "--green")):
+    meta = json.load(open(os.path.join(ROOT, "devices", dev_id, "device.json"),
+                          encoding="utf-8"))
+    design = (meta.get("gauge_design_capacity_mah")
+              or meta.get("rated_capacity_mah"))
     devices.append({"id": dev_id, "design_mah": design, "file": fname, "colour": colour})
 with open(os.path.join(OUT, "data", "devices.json"), "w", encoding="utf-8") as f:
     json.dump(devices, f, indent=2)
