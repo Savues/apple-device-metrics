@@ -1,9 +1,9 @@
 #!/bin/sh
 # Refresh the BatteryBDC tables (optional path).
 #
-#   scripts/pull_bdc.sh                          # iphone-01, rebuilt from a new capture
+#   scripts/pull_bdc.sh                          # iphone-17, rebuilt from a new capture
 #   scripts/pull_bdc.sh --archive FILE           # reuse a sysdiagnose tar.gz
-#   scripts/pull_bdc.sh --out devices/ipad-01/bdc \
+#   scripts/pull_bdc.sh --out devices/ipad-mini-a17pro/bdc \
 #       --pairing pairing/ipad.plist --host 192.168.31.149 --port 49152
 #                                                # any other device, over the LAN
 #
@@ -19,7 +19,7 @@ cd "$(dirname "$0")/.."
 
 CACHE="${ADM_BDC_CACHE:-/var/minis/shared/battery-cache}"
 TIMEOUT="${ADM_BDC_TIMEOUT:-900}"
-OUT="devices/iphone-01/bdc"
+OUT="devices/iphone-17/bdc"
 ARCHIVE=""
 PAIRING=""
 HOST=""

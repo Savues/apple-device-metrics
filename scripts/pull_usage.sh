@@ -6,7 +6,7 @@
 #
 # Needs the ish-idevice CLI (https://github.com/Savues/ish-idevice), a pairing
 # file, and LocalDevVPN up. Nothing here is required to use the repo: the same
-# reports can be dropped into devices/iphone-01/usage/raw/ by hand.
+# reports can be dropped into devices/iphone-17/usage/raw/ by hand.
 #
 # Three report families land here, all of them from /Retired:
 #   xp_amp_app_usage_dnu-*.ips    App Store telemetry: installs and launches,
@@ -22,7 +22,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-USAGE="devices/iphone-01/usage"
+USAGE="devices/iphone-17/usage"
 RAW="${ADM_USAGE_RAW:-/var/minis/shared/usage-cache}"
 RETIRED="/Retired"
 PATTERN='xp_amp_app_usage_dnu\|cpu_resource\|diskwrites_resource'

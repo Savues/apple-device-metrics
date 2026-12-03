@@ -28,7 +28,7 @@ import sys
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSV_PATH = os.path.join(ROOT, "devices/iphone-01/health-samples.csv")
+CSV_PATH = os.path.join(ROOT, "devices/iphone-17/health-samples.csv")
 RATED = 3692
 COLS = ["date", "cycle_count", "raw_capacity_mah", "nominal_capacity_mah",
         "nominal_health_pct", "ios_version", "hrs_soc", "min_soc_pct"]

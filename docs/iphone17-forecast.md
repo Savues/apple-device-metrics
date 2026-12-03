@@ -1,4 +1,4 @@
-# iphone-01 (iPhone 17) — battery curve forecast
+# iphone-17 (iPhone 17) — battery curve forecast
 
 **Scope**: compute the main device's future curve from its own
 data only. The two reference devices are **excluded** from this forecast
@@ -19,7 +19,7 @@ Reproduce: `python3 scripts/forecast.py` →
 
 ## 1. Every parameter comes from this device
 
-| Parameter | Value | Source on `iphone-01` |
+| Parameter | Value | Source on `iphone-17` |
 |-----------|-------|------------------------|
 | Base date / cycle | <!--v:base_date-->2026-12-03<!--/--> / <!--v:base_cycle-->231<!--/--> | BDC sample at 13:13 (analytics snapshot same day at 229) |
 | Base NCC / health | <!--v:base_ncc-->3661<!--/--> mAh / **<!--v:base_health-->99.160<!--/-->%** | <!--v:base_md-->12-03<!--/--> analytics, `NCC/3692` |

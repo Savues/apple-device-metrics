@@ -8,7 +8,7 @@ sysdiagnose 里的 `BatteryBDC` 文件可回溯到刷机日（2026-07-05），�
 analytics 快照早四个半月。它把 [`findings.md`](findings.md) 里的若干推断变成了直接观测，
 也暴露出截图日记测不到的一件事。
 
-数据在 [`../devices/iphone-01/bdc/`](../devices/iphone-01/bdc/)，304 条日采样，
+数据在 [`../devices/iphone-17/bdc/`](../devices/iphone-17/bdc/)，304 条日采样，
 约在 01:10 与 13:10，另有 5 分钟遥测。
 
 ## 1. 4500 mV 上限是直接观测到的
@@ -100,7 +100,7 @@ BDC 统计出 3.3 次/天，而日记是 4.05 次/天，也说明两者对“一
 
 刷机时电池已报告 **1772 h** 运行时间，而当时只有 16 个循环，所以 23.6 h/循环的终身
 平均值主要在衡量这颗电芯在仓库里通电存放了多久。整个记录里的边际速率是
-**16 到 19 h/循环**。[`voltage-nodes.md`](voltage-nodes.md) 里 `iphone-01`（23.9 h/循环）
+**16 到 19 h/循环**。[`voltage-nodes.md`](voltage-nodes.md) 里 `iphone-17`（23.9 h/循环）
 与 `reference-03`（19.1 h/循环）的对比，因此多半是库存时长之差，而不是使用强度之差。
 
 ## 8. 仓库可以只靠 BDC 吗？

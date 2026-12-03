@@ -1,5 +1,5 @@
 {
-  "device_id": "ipad-01",
+  "device_id": "ipad-mini-a17pro",
   "label": "iPad mini (A17 Pro)",
   "model": "iPad16,1",
   "model_note": "RSD product type. The marketing name is inferred from iPad16,1; no serial number is published.",
@@ -15,7 +15,7 @@
     "max_capacity_percent": 86,
     "qmax0_mah": 4747
   },
-  "capacity_percent_caveat": "MaxCapacityPercent divides by a denominator that is not the reported DesignCapacity: NCC / MaxCapacityPercent spans 4873 to 5148 mAh across the record, median 4998, against a DesignCapacity of 5015. On this device the field does move with NCC (104 to 86), unlike iphone-01 where the analytics equivalent stayed at 101.",
+  "capacity_percent_caveat": "MaxCapacityPercent divides by a denominator that is not the reported DesignCapacity: NCC / MaxCapacityPercent spans 4873 to 5148 mAh across the record, median 4998, against a DesignCapacity of 5015. On this device the field does move with NCC (104 to 86), unlike iphone-17 where the analytics equivalent stayed at 101.",
   "voltage_platform": {
     "vac_voltage_limit_mv": 4340,
     "samples": 2724,

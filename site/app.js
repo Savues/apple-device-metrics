@@ -7,7 +7,7 @@
     "findings": "docs/findings", "iphone17-forecast": "docs/iphone17-forecast",
     "voltage-nodes": "docs/voltage-nodes", "shallow-charging-accuracy": "docs/shallow-charging-accuracy",
     "lifetime-projection": "docs/lifetime-projection", "methodology": "docs/methodology",
-    "corrections": "docs/corrections", "ANALYTICS-EVIDENCE": "devices/iphone-01/ANALYTICS-EVIDENCE",
+    "corrections": "docs/corrections", "ANALYTICS-EVIDENCE": "devices/iphone-17/ANALYTICS-EVIDENCE",
   };
   let lang = localStorage.getItem("adm-lang") ||
     ((navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en");
@@ -23,7 +23,7 @@
       rated: fmt(D.rated),
       exportrows: String(D.hx.length),
       bdcrows: String(D.bdc.length),
-      ipadrows: String((D.series.find((d) => d.id === "ipad-01") || { rows: [] }).rows.length),
+      ipadrows: String((D.series.find((d) => d.id === "ipad-mini-a17pro") || { rows: [] }).rows.length),
       diarydays: String(D.sum.span_days),
       snapshots: String(D.tl.length),
       registered: String(D.pred.predictions[0].registered_at_cycle),
@@ -159,8 +159,8 @@
     const [W, H] = size($("#hist")), m = { l: 46, r: 14, t: 14, b: 26 };
     // Domains follow the data: a fixed 3650-3700 window silently clipped the
     // newest points once a voltage step pushed NCC below it.
-    // Domains must span every device, not just the first: ipad-01 runs two
-    // years further along the cycle axis than iphone-01.
+    // Domains must span every device, not just the first: ipad-mini-a17pro runs two
+    // years further along the cycle axis than iphone-17.
     const all = series.length ? series.flatMap((d) => d.rows) : data;
     const cs = all.map((d) => d[0]), vs = all.map((d) => d[1]);
     const x0 = Math.min(...cs) - 4, x1 = Math.max(...cs) + 4;

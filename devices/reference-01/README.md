@@ -2,9 +2,9 @@
 
 A second device's analytics file was supplied **for reference**. It is kept
 in a separate directory and is **not** merged into the
-`iphone-01` timeline, health CSV, or any of the findings' statistics.
+`iphone-17` timeline, health CSV, or any of the findings' statistics.
 
-| | `iphone-01` (main) | `reference-01` (this device) |
+| | `iphone-17` (main) | `reference-01` (this device) |
 |---|---|---|
 | iOS | 26.4.2 | **17.6.1** |
 | **Rated capacity (nameplate)** | **3692 mAh** | **2815 mAh** |
@@ -52,7 +52,7 @@ exactly**. And 4450 mV also equals this device's lifetime
 validated in **both directions** from a known nameplate, not merely
 back-projected.
 
-On `iphone-01` the same arithmetic holds with its 4.50 V nameplate:
+On `iphone-17` the same arithmetic holds with its 4.50 V nameplate:
 4.50 → 4.48 V at cycle 198.5 — the transition the BatteryBDC archive brackets
 to ten minutes — with 4480 mV already read at `CycleCount = 200`, and a
 4496 mV lifetime peak just below 4500 mV.
@@ -69,9 +69,9 @@ reverse-engineering that happens to fit both devices exactly.
 
 `reference-01` makes the distinction impossible to miss. With its
 manufacturer nameplate (2815 mAh / 3.83 V / 4.45 V), the comparison against
-`iphone-01` (3692 mAh / 3.887 V / 4.50 V) is now apples-to-apples:
+`iphone-17` (3692 mAh / 3.887 V / 4.50 V) is now apples-to-apples:
 
-| Quantity | `reference-01` | `iphone-01` |
+| Quantity | `reference-01` | `iphone-17` |
 |----------|----------------|-------------|
 | `NCC / rated capacity` | 1623/2815 = **57.66%** | 3659/3692 = **99.11%** |
 | `MaximumCapacityPercent` (Apple) | **73** | **101** |
@@ -91,9 +91,9 @@ not the current capacity; using either as a health denominator would be
 wrong. An `AppleRawMaxCapacity`-derived "design capacity" of ~2223 mAh
 (1623/0.73) has no counterpart among the published nameplate fields.
 
-## 3. Ageing signals that `iphone-01` does not yet show
+## 3. Ageing signals that `iphone-17` does not yet show
 
-| Signal | `reference-01` | `iphone-01` |
+| Signal | `reference-01` | `iphone-17` |
 |--------|----------------|-------------|
 | `WeightedRa` (internal resistance) | **468** | 75–77 |
 | `MinimumFCC` (lifetime low) | **64 mAh** | 3543 mAh |
@@ -101,7 +101,7 @@ wrong. An `AppleRawMaxCapacity`-derived "design capacity" of ~2223 mAh
 
 `WeightedRa` ~6× higher and the extreme `MinimumFCC` are consistent with a
 1420-cycle / 73%-health battery. These are the quantities that would
-eventually change on `iphone-01` as it ages; tracking them in future
+eventually change on `iphone-17` as it ages; tracking them in future
 analytics files is worthwhile.
 
 ---

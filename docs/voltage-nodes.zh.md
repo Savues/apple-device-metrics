@@ -45,7 +45,7 @@
 `MaximumPackVoltage = 4450 mV` 也与 4.45 V 的最高一级相符。见
 [`devices/reference-01/README.md`](../devices/reference-01/README.zh.md)。
 
-`iphone-01` 从其自身 4.50 V 铭牌出发验证了第一级：第 200 循环时已读到 4.48 V，而 BDC 归档把切换本身定在循环 198.5，
+`iphone-17` 从其自身 4.50 V 铭牌出发验证了第一级：第 200 循环时已读到 4.48 V，而 BDC 归档把切换本身定在循环 198.5，
 生命周期峰值 4496 mV 略低于 4.50 V。两种铭牌、两个 iOS 版本、两个电芯平台，同一套一致的阶梯 —— 双向均已验证。
 
 **绝对**电压不同（4.50 V 对 4.45 V），因此该表是相对于平台的，必须按设备分别套用。这显著加强了 −0.02 V / −0.05 V 阶跃幅度的可信度，但节点边界仍是第三方逆向分析的结果，而非 Apple 文档。
@@ -56,10 +56,10 @@
 使用较旧的汇总集（`BatteryConfigValueHistogram_Final`），其中不包含电压上限汇总。其铭牌能量数据与 `reference-01` 内部一致：容量比 3110/2815 =
 1.1048×，等于电池能量比 11.91/10.78 = 1.1048×。
 
-第四台设备（[`reference-03`](../devices/reference-03/README.zh.md)）是**与 `iphone-01` 同型号的 iPhone 17**，
-铭牌同为 3.887 V / 3692 mAh / 4.50 V。它在 **201 次循环**时（正处于 `iphone-01` 所在的 200–249 档）
-读数 `VacVoltageLimit = 4480 mV`，与 `iphone-01` 完全相同；其 4496 mV 的生命周期峰值也一致。
-`iphone-01` 的切换时刻由 BatteryBDC 定在**循环 198.5**（2026-11-06 19:42），而 201 次循环时
+第四台设备（[`reference-03`](../devices/reference-03/README.zh.md)）是**与 `iphone-17` 同型号的 iPhone 17**，
+铭牌同为 3.887 V / 3692 mAh / 4.50 V。它在 **201 次循环**时（正处于 `iphone-17` 所在的 200–249 档）
+读数 `VacVoltageLimit = 4480 mV`，与 `iphone-17` 完全相同；其 4496 mV 的生命周期峰值也一致。
+`iphone-17` 的切换时刻由 BatteryBDC 定在**循环 198.5**（2026-11-06 19:42），而 201 次循环时
 读到的 4480 与之相符。
 由于硬件完全相同，这是目前最强的证据，说明 4480 mV 这个档位是**按循环数生效的规则，
 而非单机校准漂移**：两个独立单元，一个读数。
@@ -78,7 +78,7 @@
 
 ## 与本数据集的关系
 
-`iphone-01` 是一台 **iPhone 17**（机型系列已确认，具体变体未知），因此适用的是上面的 **iPhone 17 系列**表，而不只是一张恰好同为 4.50 V 上限的表。其 1–199 行（4.50 V）与铭牌相符，200–249 行（4.48 V）正是 2026-11-09 analytics
+`iphone-17` 是一台 **iPhone 17**（机型系列已确认，具体变体未知），因此适用的是上面的 **iPhone 17 系列**表，而不只是一张恰好同为 4.50 V 上限的表。其 1–199 行（4.50 V）与铭牌相符，200–249 行（4.48 V）正是 2026-11-09 analytics
 文件在 **`CycleCount = 200` 时恰好**报告的值 —— 阶跃在节点本身即生效，而不是在节点之后。另外<!--v:further_zh-->二十四<!--/-->个快照（<!--v:further_range-->202–229<!--/--> 次循环）全程证实为 4480 mV。这是对适用表和 −0.02 V 幅度的直接设备级证实。
 
 250 / 300 / ≥1000 行（4.46 / 4.44 / ~4.39 V）仍是**针对该机型的预测** —— 第三方帖子没有给出 iPhone 17
@@ -93,8 +93,8 @@
 
 ## 如何验证
 
-**已在 `iphone-01` 上证实。** 每日 analytics 的 `VacVoltageLimit` 汇总在 `CycleCount = 200` 时给出 `last_value_VacVoltageLimit = 4480`（mV），恰好是 200–249 行预测的 −0.02 V 阶跃。无需进行 100% 充电测试。
-见 [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md)。
+**已在 `iphone-17` 上证实。** 每日 analytics 的 `VacVoltageLimit` 汇总在 `CycleCount = 200` 时给出 `last_value_VacVoltageLimit = 4480`（mV），恰好是 200–249 行预测的 −0.02 V 阶跃。无需进行 100% 充电测试。
+见 [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md)。
 
 可从任何其他每日 analytics 文件中提取同一字段：
 

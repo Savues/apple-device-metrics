@@ -42,12 +42,12 @@
 <circle cx="208.6" cy="139.5" r="5" fill="#2f6fde"/>
 <text x="218.6" y="131.5">now 231 cyc / 99.160% / 3661 mAh</text>
 <line x1="90" y1="364" x2="118" y2="364" stroke="#2f6fde" stroke-width="2" stroke-opacity="0.75"/>
-<text x="124" y="368">measured iphone-01 (304 samples)</text>
+<text x="124" y="368">measured iPhone 17 (304 samples)</text>
 <line x1="90" y1="382" x2="118" y2="382" stroke="#7b3fe4" stroke-width="2" stroke-opacity="0.75"/>
-<text x="124" y="386">measured ipad-01 (1501 samples)</text>
+<text x="124" y="386">measured iPad mini (A17 Pro) (1501 samples)</text>
 <line x1="90" y1="400" x2="118" y2="400" stroke="#2f6fde" stroke-width="2.5"/>
-<text x="124" y="404">iphone-01 NCC forecast (includes reversible lock-in)</text>
+<text x="124" y="404">iPhone 17 NCC forecast (includes reversible lock-in)</text>
 <line x1="90" y1="418" x2="118" y2="418" stroke="#2a9d55" stroke-width="2.5" stroke-dasharray="5 4"/>
 <text x="124" y="422">Chemical ageing only</text>
-<text x="70" y="20" font-size="11" fill="#777">At current usage 1.26 cycles/day = 4638 mAh/day. iphone-01 only.</text>
+<text x="70" y="20" font-size="11" fill="#777">At current usage 1.26 cycles/day = 4638 mAh/day. iphone-17 only.</text>
 </svg>

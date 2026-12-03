@@ -1,8 +1,8 @@
-# Findings — iphone-01
+# Findings — iPhone 17
 
 All computations are reproducible with `python3 scripts/verify.py`.
-Datasets: [`health-samples.csv`](../devices/iphone-01/health-samples.csv),
-[`charging-sessions.csv`](../devices/iphone-01/charging-sessions.csv).
+Datasets: [`health-samples.csv`](../devices/iphone-17/health-samples.csv),
+[`charging-sessions.csv`](../devices/iphone-17/charging-sessions.csv).
 
 ---
 
@@ -34,7 +34,7 @@ Consequences:
   **Confirmed directly by consecutive analytics snapshots**: 11-14 → 11-15
   shows `AppleRawMaxCapacity` 3683 → 3692 (+9 mAh) while
   `NominalChargeCapacity` stays 3659 and health stays 99.106% — see
-  [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md).
+  [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md).
   The convergence on the 3692 nameplate was coincidental. The 11-16 file
   reinforces it: `AppleRawMaxCapacity` 3692 → 3708 (+16 mAh) while NCC moves
   only 3659 → 3660 (+1 mAh, a rebound) — the two gauges are independent.
@@ -66,7 +66,7 @@ Nameplate energy: 3.887 V × 3.692 Ah = **14.351 Wh**; current nominal
 > Every percentage in this section is the **export tool's
 > NCC-derived ratio**. Apple's `MaximumCapacityPercent` remained 101 on all
 > <!--v:snap_word-->twenty-five<!--/--> analytics files and shows no step. See
-> [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md) §6.
+> [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md) §6.
 
 | Interval | Days | +Cycles | Δ health | %/day | %/cycle |
 |----------|------|---------|----------|-------|---------|
@@ -92,7 +92,7 @@ charge-voltage target at 200 / 250 / 300 / 1000 cycles by 0.02 V each
 (0.05 V at ≥1000), which reduces the chargeable capacity and is reflected in
 the reported health figure.
 
-**Confirmed on this device**: `iphone-01` is an **iPhone 17** (model family
+**Confirmed on this device**: `iphone-17` is an **iPhone 17** (model family
 confirmed, exact variant unknown), so the iPhone 17 series table is the applicable
 one rather than a coincidental voltage match. The 2026-11-09 analytics
 file reports `last_value_VacVoltageLimit = 4480 mV` at
@@ -101,7 +101,7 @@ after it. The 4.50 V nameplate is the hardware ceiling, so the software
 target is exactly 0.02 V below it, matching the 200–249 row. <!--v:further_word_cap-->Twenty-four<!--/--> further
 snapshots (<!--v:further_range-->202–229<!--/--> cycles) all show 4480 mV. The earliest independent gauge
 write is 2026-11-08 17:08 local; the latest is <!--v:gauge_last_local-->2026-12-02 13:51<!--/--> local.
-See [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md)
+See [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md)
 and [`voltage-nodes.md`](voltage-nodes.md).
 
 The health cliff is now bracketed to cycles 194 → 200 (6 cycles / 4 days),
@@ -118,7 +118,7 @@ the lifetime `MaximumPackVoltage = 4496 mV` sits 16 mV under it as expected. The
 up at 69/79%: sessions end before the 80% Charge Limit), so the peak must come from a full
 charge **before 09-01**, at ≈101 cycles or fewer — well inside the 1–199
 band. See
-[`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md) §1.1.
+[`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md) §1.1.
 
 ### The first cliff — Qmax recalibration candidate
 
@@ -216,7 +216,7 @@ charge during the <!--v:span_days-->94<!--/-->-day window. Consequence: the life
 `MaximumPackVoltage = 4496 mV` cannot have been produced inside this window —
 it is a fossil from a full charge before 09-01, when the 4.50 V target was
 still in effect (see
-[`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md) §1.1).
+[`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md) §1.1).
 
 **Integrity checks on the source log**: 0 parse errors, 0 SOC-delta
 mismatches, 0 rate mismatches >0.06 %/min. The declared durations, SOC deltas
@@ -248,7 +248,7 @@ collapse or abnormal internal resistance is indicated.
 
 Caveat: this is a **loaded terminal voltage**, not resting OCV, and a single
 mid-SOC point cannot distinguish a 4.50 V from a 4.48 V full-charge target.
-See [`voltage-reading.md`](../devices/iphone-01/voltage-reading.md).
+See [`voltage-reading.md`](../devices/iphone-17/voltage-reading.md).
 
 ---
 
@@ -257,7 +257,7 @@ See [`voltage-reading.md`](../devices/iphone-01/voltage-reading.md).
 1. ~~**Decisive test**: charge to 100%, rest 10–20 min, read terminal voltage.~~
    **Resolved**: analytics report `VacVoltageLimit = 4480 mV` by cycle 200,
    and `BDC_OBC` dates the switch to cycle 198.5 (2026-11-06 19:42). See
-   [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md).
+   [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md).
 2. ~~**Pre-200 snapshot**~~ **Obtained** from `BDC_OBC`: 1,154 samples at
    4500 mV from 2026-07-05 to 2026-11-06 19:32, then 4480 mV. The step lands at
    cycle 198.5, a cycle and a half before the node. See
@@ -275,7 +275,7 @@ See [`voltage-reading.md`](../devices/iphone-01/voltage-reading.md).
    99.11% — different baselines; the former is Apple's displayed health and
    stayed constant across the 200-cycle step. All decay analysis here uses
    the NCC-derived ratio. See
-   [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md) §6.
+   [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md) §6.
 
 ---
 

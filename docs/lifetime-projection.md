@@ -7,7 +7,7 @@ easy to conflate: **displayed health**, **usable capacity per charge**, and
 
 > ⚠️ **For the main device's future curve, use
 > [`iphone17-forecast.md`](iphone17-forecast.md) instead.** My two reference
-> phones had irregular usage and must not be used to fit `iphone-01`'s
+> phones had irregular usage and must not be used to fit `iphone-17`'s
 > trajectory. The cross-device anchors in §1A below are kept
 > as general context only, **not** as a prediction for this device.
 >
@@ -44,7 +44,7 @@ screenshots; it appears to be the battery's current level/voltage and is
 irrelevant to the comparison (the independent variable is the configured
 voltage limit: 4500 vs 4390 mV).
 
-Critically, 4500 mV → 4390 mV is exactly the span from `iphone-01`'s top
+Critically, 4500 mV → 4390 mV is exactly the span from `iphone-17`'s top
 band to the extrapolated ≥1000 band. So this is a directly relevant
 empirical calibration, not a generic guess.
 
@@ -76,7 +76,7 @@ Measured anchors (different platforms, different usage — indicative only,
 
 | Cycles | Apple health | Device |
 |--------|--------------|--------|
-| 208 | 101 | `iphone-01` (measured) |
+| 208 | 101 | `iphone-17` (measured) |
 | 1420 | 73 | `reference-01` (measured) |
 | 2919 | 67 | `reference-02` (measured) |
 
@@ -98,7 +98,7 @@ withdrawn — but the "concavity" must not be interpreted as a pure ageing
 law either.
 
 At **<!--v:rate-->1.26<!--/--> cycles/day** from <!--v:base_cycle-->231<!--/--> cycles on <!--v:base_date-->2026-12-03<!--/--> (this document is
-general context, not the iphone-01 forecast — see
+general context, not the iPhone 17 forecast — see
 [`iphone17-forecast.md`](iphone17-forecast.md) for that):
 
 | Node | Expected date | Note |
@@ -123,7 +123,7 @@ on the same 4.50 V platform, replacing the earlier generic range:
 
 BU-808's guideline is for conventional 4.20 V cobalt-based cells, so its
 −15.7 pp is not applicable; the measured value lands between the two
-earlier estimates, closer to the rough one. Applied to `iphone-01`:
+earlier estimates, closer to the rough one. Applied to `iphone-17`:
 
 | Node | Cumulative derating | Lock-in cost |
 |------|---------------------|--------------|
@@ -175,7 +175,7 @@ by 300 cycles; per-charge runtime drops only a few percent. Nothing the
 user will notice.
 
 **Medium term (500–1000 cycles, ~2027–2028).** Note this section draws on
-cross-device context only. The iphone-01-only forecast
+cross-device context only. The iphone-17-only forecast
 ([`iphone17-forecast.md`](iphone17-forecast.md)) puts NCC health at ~94.9%
 (<!--v:ncc_kilo-->3506<!--/--> mAh) at 1000 cycles and does **not** reach 80% in the modelled window.
 Where a displayed 80% does occur, per §0 a large part of it is reversible

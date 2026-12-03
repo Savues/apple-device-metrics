@@ -1,18 +1,18 @@
 {
   "device_id": "reference-03",
-  "purpose": "Same-model cross-device reference. NOT part of the iphone-01 longitudinal dataset.",
+  "purpose": "Same-model cross-device reference. NOT part of the iphone-17 longitudinal dataset.",
   "source_date": "2026-12-01",
   "os_version": "26.7.1",
-  "model": "iPhone 17 (same model and nameplate as iphone-01)",
+  "model": "iPhone 17 (same model and nameplate as iphone-17)",
   "nameplate": {
-    "source": "manufacturer specifications for the iPhone 17 (shared with iphone-01)",
+    "source": "manufacturer specifications for the iPhone 17 (shared with iphone-17)",
     "cell_energy_wh": 14.499,
     "battery_energy_wh": 14.351,
     "nominal_voltage_v": 3.887,
     "rated_capacity_mah": 3692,
     "charge_limit_voltage_v": 4.5
   },
-  "energy_consistency": "3.887V x 3692mAh = 14.351 Wh, exactly the pack energy. This is the same nameplate iphone-01 uses, so NCC/3692 is directly comparable across the two devices.",
+  "energy_consistency": "3.887V x 3692mAh = 14.351 Wh, exactly the pack energy. This is the same nameplate iphone-17 uses, so NCC/3692 is directly comparable across the two devices.",
   "gauge": {
     "source_record": "BatteryConfigValueHistogramFinal_V2 (from Analytics-2026-12-01-080034.0005.ips.ca.synced)",
     "cycle_count": 201,
@@ -40,20 +40,20 @@
     "gauge_update_time_utc": "2026-11-30T16:22:33Z"
   },
   "cycle_matched_reference": {
-    "iphone_01_snapshot": "devices/iphone-01/analytics/2026-11-10.json",
+    "iphone_01_snapshot": "devices/iphone-17/analytics/2026-11-10.json",
     "iphone_01_cycle_count": 202,
     "iphone_01_nominal_charge_capacity_mah": 3658,
     "iphone_01_apple_raw_max_capacity_mah": 3708,
     "iphone_01_fcc_span_mah": 263,
     "iphone_01_operating_h_per_cycle": 23.9,
     "this_device_fcc_span_mah": 263,
-    "note": "Nearest iphone-01 snapshot below/above 201 cycles is 200 (11-09) then 202 (11-10); 202 is used. Both devices report the same 263 mAh spread between MaximumFCC and MinimumFCC at matching cycles, though at different absolute levels."
+    "note": "Nearest iphone-17 snapshot below/above 201 cycles is 200 (11-09) then 202 (11-10); 202 is used. Both devices report the same 263 mAh spread between MaximumFCC and MinimumFCC at matching cycles, though at different absolute levels."
   },
   "caveats": [
     "One analytics file only: this device supplies a single point, so nothing here can separate device-to-device variation from usage variation.",
-    "MaximumFCC and MinimumFCC differ by exactly 263 mAh on both devices at matching cycles (3733-3470 and 3837-3574). That is more consistent with a fixed-width window anchored on a per-device baseline than with two independent samples, but iphone-01's span later widened to 321 mAh, so it is not a constant. Recorded as an open question, not a finding.",
-    "BatteryHealthMetric (85 here, 77 on iphone-01) does not track WeightedRa (83 vs 75): the higher-resistance device scores higher. The two fields are not on one scale; their semantics are unconfirmed.",
-    "TotalOperatingTime 3831 h over 201 cycles (19.1 h/cycle) vs iphone-01's 4808 h over 202 cycles (23.9 h/cycle): this device turns cycles over ~20% faster per powered hour.",
+    "MaximumFCC and MinimumFCC differ by exactly 263 mAh on both devices at matching cycles (3733-3470 and 3837-3574). That is more consistent with a fixed-width window anchored on a per-device baseline than with two independent samples, but iphone-17's span later widened to 321 mAh, so it is not a constant. Recorded as an open question, not a finding.",
+    "BatteryHealthMetric (85 here, 77 on iphone-17) does not track WeightedRa (83 vs 75): the higher-resistance device scores higher. The two fields are not on one scale; their semantics are unconfirmed.",
+    "TotalOperatingTime 3831 h over 201 cycles (19.1 h/cycle) vs iphone-17's 4808 h over 202 cycles (23.9 h/cycle): this device turns cycles over ~20% faster per powered hour.",
     "Raw .ips file is not published (contains incident_id, UUIDs and other identifiers)."
   ]
 }

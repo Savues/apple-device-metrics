@@ -16,7 +16,7 @@ The numbers come from iOS analytics files and the charging log, not from
 marketing material; the scripts that turn those files into the tables below are
 in the repository.
 
-### At a glance (`iphone-01`, latest gauge read <!--v:base_date-->2026-12-03<!--/-->)
+### At a glance (`iphone-17`, latest gauge read <!--v:base_date-->2026-12-03<!--/-->)
 
 | Cycles | NCC | NCC ÷ 3692 | Apple displayed | Voltage target | Usage |
 |:-:|:-:|:-:|:-:|:-:|:-:|
@@ -29,10 +29,10 @@ Next node: 250 cycles → 4460 mV, point estimate ~<!--v:date_next-->2026-12-18<
 <!--v:date_kilo_lo-->2028-07-30<!--/--> … <!--v:date_kilo_hi-->2028-10-07<!--/-->; treat the single date as a point estimate, not a
 promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 
-<p align="center"><img src="docs/iphone17-forecast.svg" alt="Measured iphone-01 and ipad-01 curves, plus the iphone-01 forecast" width="760"></p>
+<p align="center"><img src="docs/iphone17-forecast.svg" alt="Measured iPhone 17 and iPad mini curves, plus the iPhone 17 forecast" width="760"></p>
 
 *Both measured curves, each as a share of its own design capacity; the forecast
-is `iphone-01` only. `ipad-01` has no forecast — it is BDC-only.*
+is iPhone 17 only. `ipad-mini-a17pro` has no forecast — it is BDC-only.*
 
 > Charge Limit on this phone is set to 80% as a fallback, but sessions end
 > before 80% almost every time, so the calibration full charge iOS occasionally runs
@@ -45,19 +45,19 @@ is `iphone-01` only. `ipad-01` has no forecast — it is BDC-only.*
 
 ## Devices
 
-| ID | Platform | Data | Coverage |
-|----|----------|------|----------|
-| [`iphone-01`](devices/iphone-01/) | **iPhone 17**, iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->25<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->381<!--/--> charge sessions, 1 voltage reading | charging diary since 2026-09-01, <!--v:span_days-->94<!--/--> days |
-| [`reference-01`](devices/reference-01/) | iOS 17.6.1, 1420 cycles, 3.83V / 2815mAh / 4.45V | single analytics snapshot, reference only | 2026-11-15 |
-| [`reference-02`](devices/reference-02/) | iOS 15.1, 3.83V / 3110mAh / 4.45V | nameplate + one gauge snapshot (2919 cycles, 67%); no `VacVoltageLimit` | 2026-11-15 |
-| [`reference-03`](devices/reference-03/) | **iPhone 17**, iOS 26.7.1, 3.887V / 3692mAh / 4.50V — same nameplate as `iphone-01` | one gauge snapshot at 201 cycles, 4480 mV | 2026-12-01 |
-| [`ipad-01`](devices/ipad-01/) | **iPad mini (A17 Pro)**, iPadOS 18.7.3, 5015 mAh design, 4.34 V target | 1,501 BDC daily samples + 1,109 charging sessions, no analytics import | 2024-11-13 → 2026-12-03 |
+| Device | Platform | Data | Coverage |
+|--------|----------|------|----------|
+| [**iPhone 17**](devices/iphone-17/) | iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->25<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->381<!--/--> charge sessions, 1 voltage reading | charging diary since 2026-09-01, <!--v:span_days-->94<!--/--> days |
+| [**iPad mini (A17 Pro)**](devices/ipad-mini-a17pro/) | iPadOS 18.7.3, 5015 mAh design, 4.34 V target | 1,501 BDC daily samples + 1,109 charging sessions, no analytics import | 2024-11-13 → 2026-12-03 |
+| [reference-01](devices/reference-01/) | model not identified, iOS 17.6.1, 1420 cycles, 3.83V / 2815mAh / 4.45V | single analytics snapshot, reference only | 2026-11-15 |
+| [reference-02](devices/reference-02/) | model not identified, iOS 15.1, 3.83V / 3110mAh / 4.45V | nameplate + one gauge snapshot (2919 cycles, 67%); no `VacVoltageLimit` | 2026-11-15 |
+| [reference-03](devices/reference-03/) | another **iPhone 17**, iOS 26.7.1, 3.887V / 3692mAh / 4.50V — same nameplate as the primary | one gauge snapshot at 201 cycles, 4480 mV | 2026-12-01 |
 
 The first two reference phones are older machines with irregular usage. They serve to
 check the voltage-node ladder, the two ways of measuring health, and the
-nameplate energy arithmetic. `reference-03` is the same model as `iphone-01`, so it
+nameplate energy arithmetic. `reference-03` is the same model as `iphone-17`, so it
 is the only comparison here where the hardware cancels out and only device history
-remains — at matching cycles both sit on the same 4480 mV rung. They never enter `iphone-01`'s statistics or its forecast. The one
+remains — at matching cycles both sit on the same 4480 mV rung. They never enter `iphone-17`'s statistics or its forecast. The one
 place they show up as data is the cross-device anchors in
 [`docs/lifetime-projection.md`](docs/lifetime-projection.md), where they are
 labelled as reference points.
@@ -73,7 +73,7 @@ More devices can be added as sibling directories under `devices/`.
    against the fixed nameplate. Apple's own `MaximumCapacityPercent` reads 101
    and did not move across the 200-cycle step. Every decay figure below is the
    NCC ratio, not what iOS displays. See
-   [`ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.md) §6.
+   [`ANALYTICS-EVIDENCE.md`](devices/iphone-17/ANALYTICS-EVIDENCE.md) §6.
 
 2. Degradation is stepwise, not linear. Flat stretches of ~0.004%/day, which is
    real chemical ageing, with two one-off drops: ~−0.41pp at 126→152 cycles and
@@ -154,21 +154,21 @@ python3 scripts/check_links.py
 # Re-parse a private raw diary into the de-identified CSV
 # (the raw diary is not in this repository)
 python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
-    devices/iphone-01/charging-sessions.csv docs/charging-summary.json
+    devices/iphone-17/charging-sessions.csv docs/charging-summary.json
 ```
 
 | Path | Contents |
 |------|----------|
-| [`devices/iphone-01/health-samples.csv`](devices/iphone-01/health-samples.csv) | <!--v:export_n-->6<!--/-->-row third-party health export, separate from the analytics snapshots |
-| [`devices/iphone-01/charging-sessions.csv`](devices/iphone-01/charging-sessions.csv) | <!--v:sessions-->381<!--/--> de-identified sessions |
-| [`devices/iphone-01/device.json`](devices/iphone-01/device.json) | nameplate parameters |
-| [`devices/iphone-01/voltage-reading.md`](devices/iphone-01/voltage-reading.md) | one 4.04V @ 70% reading with the OCV check |
+| [`devices/iphone-17/health-samples.csv`](devices/iphone-17/health-samples.csv) | <!--v:export_n-->6<!--/-->-row third-party health export, separate from the analytics snapshots |
+| [`devices/iphone-17/charging-sessions.csv`](devices/iphone-17/charging-sessions.csv) | <!--v:sessions-->381<!--/--> de-identified sessions |
+| [`devices/iphone-17/device.json`](devices/iphone-17/device.json) | nameplate parameters |
+| [`devices/iphone-17/voltage-reading.md`](devices/iphone-17/voltage-reading.md) | one 4.04V @ 70% reading with the OCV check |
 | [`docs/findings.md`](docs/findings.md) | full analysis |
-| [`docs/lifetime-projection.md`](docs/lifetime-projection.md) | lifetime reasoning across devices; not the iphone-01 forecast |
-| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.md) | iphone-01-only curve at current usage (<!--v:rate-->1.26<!--/--> cycles/day = <!--v:mah_day-->4638<!--/--> mAh/day) |
+| [`docs/lifetime-projection.md`](docs/lifetime-projection.md) | lifetime reasoning across devices; not the iPhone 17 forecast |
+| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.md) | iPhone 17-only curve at current usage (<!--v:rate-->1.26<!--/--> cycles/day = <!--v:mah_day-->4638<!--/--> mAh/day) |
 | `docs/iphone17-forecast.csv` / `.json` / `.svg` | forecast data and chart |
 | [`docs/voltage-capacity-experiment.json`](docs/voltage-capacity-experiment.json) | A/B measurement: voltage limit vs reported capacity |
-| [`scripts/forecast.py`](scripts/forecast.py) | regenerates the iphone-01-only forecast |
+| [`scripts/forecast.py`](scripts/forecast.py) | regenerates the iphone-17-only forecast |
 | [`scripts/params.py`](scripts/params.py) | derives every forecast parameter from the published data |
 | [`scripts/update.sh`](scripts/update.sh) | import → timeline → forecast → doc sync → verify |
 | [`scripts/sync_docs.py`](scripts/sync_docs.py) | refills the marked numbers in the docs (`<!--v:KEY-->…<!--/-->`, `<!--b:KEY-->…<!--/b-->`); `--check` runs inside `verify.py` |
@@ -179,13 +179,13 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`docs/methodology.md`](docs/methodology.md) | field definitions, units, known limitations |
 | [`docs/shallow-charging-accuracy.md`](docs/shallow-charging-accuracy.md) | why the calibration full charge never runs, and what that affects |
 | [`docs/corrections.md`](docs/corrections.md) | errors found during the analysis, with their current status |
-| [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.md) | raw analytics fields and the confirmed voltage step |
-| [`devices/iphone-01/usage/README.md`](devices/iphone-01/usage/README.md) | per-application usage reports read off the device |
-| [`devices/iphone-01/bdc/README.md`](devices/iphone-01/bdc/README.md) | BatteryBDC daily/5-minute history from a sysdiagnose, back to the flash date |
+| [`devices/iphone-17/ANALYTICS-EVIDENCE.md`](devices/iphone-17/ANALYTICS-EVIDENCE.md) | raw analytics fields and the confirmed voltage step |
+| [`devices/iphone-17/usage/README.md`](devices/iphone-17/usage/README.md) | per-application usage reports read off the device |
+| [`devices/iphone-17/bdc/README.md`](devices/iphone-17/bdc/README.md) | BatteryBDC daily/5-minute history from a sysdiagnose, back to the flash date |
 | [`docs/bdc-findings.md`](docs/bdc-findings.md) | what the BatteryBDC archive settles: the 4500 mV ceiling, the Qmax recalibrations, the true usage rate |
 | [`docs/adding-a-device.md`](docs/adding-a-device.md) | the two tiers for adding a device, and which code has to become device-aware |
-| `devices/iphone-01/analytics/YYYY-MM-DD.json` | whitelisted extraction, one file per date |
-| [`devices/iphone-01/analytics-timeline.csv`](devices/iphone-01/analytics-timeline.csv) | date / cycle / voltage / health, one row per snapshot |
+| `devices/iphone-17/analytics/YYYY-MM-DD.json` | whitelisted extraction, one file per date |
+| [`devices/iphone-17/analytics-timeline.csv`](devices/iphone-17/analytics-timeline.csv) | date / cycle / voltage / health, one row per snapshot |
 | [`docs/charging-summary.json`](docs/charging-summary.json) | computed aggregates |
 | [`scripts/verify.py`](scripts/verify.py) | consistency checks |
 | [`scripts/parse_charging_log.py`](scripts/parse_charging_log.py) | charging diary parser / de-identifier |
@@ -202,7 +202,7 @@ step-down ladder, so every derived claim here is labelled as inference.
 The 200-cycle step is confirmed on this phone: `VacVoltageLimit = 4480 mV` at
 exactly `CycleCount = 200` in the 2026-11-09 analytics, and <!--v:further_word-->twenty-four<!--/--> more
 snapshots between <!--v:further_range-->202–229<!--/--> cycles all read 4480 mV. See
-[`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.md).
+[`devices/iphone-17/ANALYTICS-EVIDENCE.md`](devices/iphone-17/ANALYTICS-EVIDENCE.md).
 iOS keeps only about 7–8 days of analytics, so the analytics window cannot
 reach a 4500 mV snapshot. `BDC_OBC` can: it holds 1,154 samples at 4500 mV from
 2026-07-05 to 2026-11-06 19:32, then 4480 mV from 19:42 — the switch itself,
@@ -237,14 +237,14 @@ scheduler.
 
 `scripts/pull_usage.sh` does the same for the per-application reports: App Store
 launch and foreground telemetry, plus the two microstackshot families, copied
-into `devices/iphone-01/usage/`. Same 7-day device limit; that directory's
+into `devices/iphone-17/usage/`. Same 7-day device limit; that directory's
 README says what the fields do and do not mean.
 
 `sync_docs.py` refills the marked numbers (base, rates, node dates,
 snapshot counts, timeline tables) and leaves unmarked prose alone, so new
 findings still need writing by hand.
 
-Each file is written to `devices/iphone-01/analytics/<header-date>.json`,
+Each file is written to `devices/iphone-17/analytics/<header-date>.json`,
 `analytics-timeline.csv` is rebuilt, and every snapshot is checked against the
 node table (4500 / 4480 / 4460 / 4440 / 4390 mV); a mismatch prints `??`
 instead of passing silently. Re-importing the same date updates it in place.

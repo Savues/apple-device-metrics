@@ -4,7 +4,7 @@
 
 ### Health snapshots
 
-`devices/iphone-01/health-samples.csv` — 6 rows extracted from **iOS
+`devices/iphone-17/health-samples.csv` — 6 rows extracted from **iOS
 analytics snapshots generated at 08:00 local time** on each sample date.
 These are system-generated daily aggregates, not manual readings and not
 live gauge queries. Column names in the source export:
@@ -37,7 +37,7 @@ D, while the charging diary uses calendar days.
 
 ### Charging diary
 
-`devices/iphone-01/charging-sessions.csv` — <!--v:sessions-->381<!--/--> sessions since
+`devices/iphone-17/charging-sessions.csv` — <!--v:sessions-->381<!--/--> sessions since
 2026-09-01 (<!--v:span_days-->94<!--/--> days). Source is a plain-text diary with three lines per
 session:
 
@@ -53,7 +53,7 @@ timestamps that would reveal sleep, wake and travel patterns.
 
 ### BatteryBDC archive
 
-`devices/iphone-01/bdc/*.csv` — extracted from a sysdiagnose's
+`devices/iphone-17/bdc/*.csv` — extracted from a sysdiagnose's
 `logs/BatteryBDC/`, which is not subject to the 7-day analytics retention: it
 starts at the flash date (2026-07-05) and is rebuilt from the whole extracted
 directory on every capture, deduplicated by `TimeStamp`.
@@ -82,7 +82,7 @@ gas-gauge firmware string and app container paths.
 
 ### Daily analytics file (`.ips.ca.synced`)
 
-`devices/iphone-01/analytics/2026-11-15.json` — a whitelisted extraction from
+`devices/iphone-17/analytics/2026-11-15.json` — a whitelisted extraction from
 the 2026-11-15 daily file (NDJSON, `bug_type 211`, 863 records) by
 `scripts/extract_analytics.py`. The raw file is **not published**: it
 contains `deviceId`, UUIDs, `incident_id`, carrier/country, SKU and other
@@ -104,13 +104,13 @@ This file confirms the exact source of each health-table column:
 
 Note `MaximumCapacityPercent` in the analytics is **101**, not <!--v:base_health_two-->99.16<!--/--> — the
 export tool's `Nominal Health` is its own ratio, not that system field.
-See [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md) §6:
+See [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md) §6:
 all stepwise-decay conclusions in this repo describe the NCC-derived ratio,
 whereas Apple's own health field stayed at 101 across the 200-cycle step.
 
 ### Single voltage reading
 
-`devices/iphone-01/voltage-reading.md` — one manual reading of terminal
+`devices/iphone-17/voltage-reading.md` — one manual reading of terminal
 voltage at a stated SOC. Loaded terminal voltage, not resting OCV.
 
 ---

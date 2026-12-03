@@ -27,7 +27,7 @@
 4. 在 `verify.py` 里加断言：铭牌算式、同循环对比、以及它确实不在 `not_used` 的反向列表里。
    `reference-03` 就是范本——10 条断言，全是数值。
 
-不碰 `docs/iphone-01/`，也不改任何标记。只有一份 dump 的手机，走这一层。
+不碰 `docs/iphone-17/`，也不改任何标记。只有一份 dump 的手机，走这一层。
 
 ## 第 2 层 —— 纵向设备（2 到 4 天）
 
@@ -35,10 +35,10 @@
 
 | 阻塞点 | 位置 | 它假设了什么 |
 |---------|-------|-----------------|
-| 设备根目录 | `scripts/params.py` 的 `DEV` | 写死一个 `devices/iphone-01` |
-| 预测作用域 | `scripts/forecast.py` | 只写 `iphone-01` 的文案、固定输出文件名、从 `params` 导入的 `base`/`rates` 全局量 |
+| 设备根目录 | `scripts/params.py` 的 `DEV` | 写死一个 `devices/iphone-17` |
+| 预测作用域 | `scripts/forecast.py` | 只写 `iphone-17` 的文案、固定输出文件名、从 `params` 导入的 `base`/`rates` 全局量 |
 | 标记命名空间 | `scripts/sync_docs.py` 的 `values()` | 每个 `<!--v:key-->` 都是全局的，第二台设备无法拥有自己的 `base_cycle` |
-| 校验 | `scripts/verify.py` | 19 处写死的 `devices/iphone-01` 路径，加上设备专属断言 |
+| 校验 | `scripts/verify.py` | 19 处写死的 `devices/iphone-17` 路径，加上设备专属断言 |
 | 站点 | `scripts/build_site.py`、`site/app.js` | 固定一份 `DATA` 列表，以及全局的 `D.tl` / `D.bdc` |
 
 ### 可行的结构
@@ -55,7 +55,7 @@ devices/<id>/
 
 然后：
 
-1. **注册表。** 加 `params.DEVICES = {"iphone-01": {...}, "<id>": {...}}`，把 `derive()`
+1. **注册表。** 加 `params.DEVICES = {"iphone-17": {...}, "<id>": {...}}`，把 `derive()`
    改成 `derive(device_id)`。`forecast.py` 里所有全局量（`BASE_CYCLE`、`RATED`、
    `CYCLES_PER_DAY` 等）都变成参数。这是纯机械改动，风险最低。
 2. **输出。** `forecast.py --device <id>` 写 `docs/<id>-forecast.{json,csv,svg}`。散文文档
@@ -65,9 +65,9 @@ devices/<id>/
    取值表，用各自的值重写各自的文档。跳过这步，第二台设备会在全部 17 份文档里
    静默覆盖第一台的数字。
 4. **校验。** `verify.py` 增加对 `DEVICES` 的循环；设备专属断言（铭牌、断崖、参考设备对比）
-   改写成以设备为参数的函数。单设备那套检查保留为 `iphone-01` 的实例。
+   改写成以设备为参数的函数。单设备那套检查保留为 `iphone-17` 的实例。
 5. **站点。** 加设备选择器；`D.tl`、`D.bdc`、`D.ss` 变成 `D[device].tl` 之类；
-   `build_site.py` 复制 `data/<id>/…`。叙述性的“数据显示了什么”属于 `iphone-01` 的散文，
+   `build_site.py` 复制 `data/<id>/…`。叙述性的“数据显示了什么”属于 `iphone-17` 的散文，
    应当挂在那台设备上，而不是复制一份。
 
 ### 不需要改的
@@ -88,7 +88,7 @@ devices/<id>/
    也能刷局域网上的平板。
 3. 在 `scripts/build_site.py` 的清单里加一项；历史图已经会按设备各画一条线，
    并各自除以自己 `device.json` 里的设计容量。`scripts/forecast.py` 会遍历同样的两个设备
-   目录来画 README 那张图，所以两张图会一起收录新设备。`ipad-01` 就是现成的例子。
+   目录来画 README 那张图，所以两张图会一起收录新设备。`ipad-mini-a17pro` 就是现成的例子。
 4. 完全跳过 `params.py`、`forecast.py`、`sync_docs.py` 与标记命名空间。
 
 这样就能并排看到实测曲线——比较两台手机时，这才是真正有意思的部分——而不必维护第二套预测文档。

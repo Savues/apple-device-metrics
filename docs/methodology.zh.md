@@ -8,7 +8,7 @@
 
 ### 健康度快照
 
-`devices/iphone-01/health-samples.csv` —— <!--v:export_n-->6<!--/--> 行数据，提取自每个采样日期**本地时间 08:00 生成的 iOS
+`devices/iphone-17/health-samples.csv` —— <!--v:export_n-->6<!--/--> 行数据，提取自每个采样日期**本地时间 08:00 生成的 iOS
 analytics 快照**。这些是系统生成的每日汇总，既不是手工读数，也不是实时电量计查询。源导出中的列名：
 
 ```
@@ -36,7 +36,7 @@ D 标注，而充电日志使用自然日。
 
 ### 充电日志
 
-`devices/iphone-01/charging-sessions.csv` —— <!--v:sessions-->381<!--/--> 个充电会话，自
+`devices/iphone-17/charging-sessions.csv` —— <!--v:sessions-->381<!--/--> 个充电会话，自
 2026-09-01 起（<!--v:span_days-->94<!--/--> 天）。来源是纯文本日志，每个充电会话三行：
 
 ```
@@ -49,7 +49,7 @@ D 标注，而充电日志使用自然日。
 
 ### BatteryBDC 归档
 
-`devices/iphone-01/bdc/*.csv` —— 从 sysdiagnose 的 `logs/BatteryBDC/` 提取。它不受
+`devices/iphone-17/bdc/*.csv` —— 从 sysdiagnose 的 `logs/BatteryBDC/` 提取。它不受
 analytics 那 7 天保留期限制：起点是刷机日（2026-07-05），每次采集都按 `TimeStamp` 去重、
 从整个提取目录重建。
 
@@ -73,7 +73,7 @@ analytics 那 7 天保留期限制：起点是刷机日（2026-07-05），每次
 
 ### 每日 analytics 文件（`.ips.ca.synced`）
 
-`devices/iphone-01/analytics/2026-11-15.json` —— 由
+`devices/iphone-17/analytics/2026-11-15.json` —— 由
 `scripts/extract_analytics.py` 从 2026-11-15 的每日文件（NDJSON，`bug_type 211`，863 条记录）按白名单提取。原始文件**不公开**：其中含有 `deviceId`、UUID、`incident_id`、运营商/国家、SKU 及其他标识符。脚本只输出
 `BatteryConfigValueHistogramFinal_V2` 和 `VacVoltageLimit` 中的数值型电池字段，并且一旦出现任何类似标识符的键就拒绝写出。
 
@@ -90,12 +90,12 @@ analytics 那 7 天保留期限制：起点是刷机日（2026-07-05），每次
 | `Hrs Soc` | 未找到对应字段 |
 
 注意 analytics 中的 `MaximumCapacityPercent` 为 **101**，而不是 <!--v:base_health_two-->99.16<!--/--> —— 导出工具的 `Nominal Health` 是它自己计算的比值，并非该系统字段。
-见 [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) §6：
+见 [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md) §6：
 本仓库中所有阶跃式衰减的结论描述的都是基于 NCC 推导的比值，而 Apple 自己的健康度字段在跨越 200 循环阶跃时始终保持 101。
 
 ### 单次电压读数
 
-`devices/iphone-01/voltage-reading.md` —— 在给定 SOC 下对端电压的一次手工读数。这是带载端电压，不是静置 OCV。
+`devices/iphone-17/voltage-reading.md` —— 在给定 SOC 下对端电压的一次手工读数。这是带载端电压，不是静置 OCV。
 
 ---
 

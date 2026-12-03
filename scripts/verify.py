@@ -30,10 +30,10 @@ def load(path):
         return list(csv.DictReader(f))
 
 
-health = load("devices/iphone-01/health-samples.csv")
-sess = load("devices/iphone-01/charging-sessions.csv")
+health = load("devices/iphone-17/health-samples.csv")
+sess = load("devices/iphone-17/charging-sessions.csv")
 summary = json.load(open(os.path.join(ROOT, "docs/charging-summary.json"), encoding="utf-8"))
-dev = json.load(open(os.path.join(ROOT, "devices/iphone-01/device.json"), encoding="utf-8"))
+dev = json.load(open(os.path.join(ROOT, "devices/iphone-17/device.json"), encoding="utf-8"))
 
 print("=== nameplate ===")
 check("rated capacity matches health denominator", dev["rated_capacity_mah"] == RATED)
@@ -117,7 +117,7 @@ check("soc-dropped sessions match summary", n_drop == summary["soc_dropped_sessi
       f"{n_drop} session(s)")
 
 print("\n=== de-identification ===")
-blob = open(os.path.join(ROOT, "devices/iphone-01/charging-sessions.csv"),
+blob = open(os.path.join(ROOT, "devices/iphone-17/charging-sessions.csv"),
             encoding="utf-8").read()
 check("no absolute calendar dates", not re.search(r"\d{4}[-/年]\d{1,2}", blob))
 check("no clock times", not re.search(r"\d{1,2}:\d{2}", blob))
@@ -128,7 +128,7 @@ check("no source device identifier token",
       not re.search(r"\b[A-Z0-9]{8,}\b", blob))
 allowed = {"session_id", "day_offset", "duration_sec", "soc_start", "soc_end",
            "charged_pct", "rate_pct_per_min", "anomaly"}
-hdr = set(open(os.path.join(ROOT, "devices/iphone-01/charging-sessions.csv"),
+hdr = set(open(os.path.join(ROOT, "devices/iphone-17/charging-sessions.csv"),
                encoding="utf-8").readline().strip().split(","))
 check("only whitelisted columns", hdr == allowed, str(sorted(hdr)))
 
@@ -141,7 +141,7 @@ check("mean rate excl anomalies",
       f"{sum(clean)/len(clean):.3f} %/min")
 
 print("\n=== analytics archive ===")
-ana_dir = os.path.join(ROOT, "devices", "iphone-01", "analytics")
+ana_dir = os.path.join(ROOT, "devices", "iphone-17", "analytics")
 ana_files = sorted(f for f in os.listdir(ana_dir) if f.endswith(".json")) \
     if os.path.isdir(ana_dir) else []
 check("at least one analytics snapshot", len(ana_files) > 0, f"{len(ana_files)} file(s)")
@@ -187,7 +187,7 @@ check("gauge_update_time_utc present on all snapshots",
       all(r.get("gauge_update_time_utc") for r in snaps))
 
 # Timeline CSV must be exactly the projection of the archive.
-tl = load("devices/iphone-01/analytics-timeline.csv")
+tl = load("devices/iphone-17/analytics-timeline.csv")
 check("timeline row count matches archive", len(tl) == len(snaps),
       f"{len(tl)} vs {len(snaps)}")
 check("timeline dates match archive",
@@ -326,7 +326,7 @@ check("ref-03: battery energy = nominal V x rated mAh",
           n3["battery_energy_wh"]) < 0.005,
       f"{n3['nominal_voltage_v']}V x {n3['rated_capacity_mah']}mAh "
       f"= {n3['nominal_voltage_v']*n3['rated_capacity_mah']/1000:.3f}Wh")
-check("ref-03: same rated capacity as iphone-01 (same model)",
+check("ref-03: same rated capacity as iphone-17 (same model)",
       n3["rated_capacity_mah"] == RATED, f"{n3['rated_capacity_mah']} mAh")
 band_mv3, band_name3 = band_of(g3["cycle_count"])
 check("ref-03: cycle 201 sits in the 200-249 band",
@@ -339,7 +339,7 @@ check("ref-03: health = NCC / 3692",
       abs(g3["nominal_charge_capacity_mah"] / n3["rated_capacity_mah"] * 100 -
           g3["nominal_health_pct"]) < 0.01,
       f"{g3['nominal_health_pct']}%")
-check("ref-03: NCC within 20 mAh of iphone-01 at matched cycles",
+check("ref-03: NCC within 20 mAh of iphone-17 at matched cycles",
       abs(g3["nominal_charge_capacity_mah"] - 3658) < 20,
       f"{g3['nominal_charge_capacity_mah']} vs 3658")
 match = r3["cycle_matched_reference"]
@@ -347,10 +347,10 @@ check("ref-03: recorded FCC span matches its own fields",
       g3["maximum_fcc_mah"] - g3["minimum_fcc_mah"] ==
       match["this_device_fcc_span_mah"],
       f"{g3['maximum_fcc_mah'] - g3['minimum_fcc_mah']} mAh")
-check("ref-03: FCC span equals the matched iphone-01 snapshot's span",
+check("ref-03: FCC span equals the matched iphone-17 snapshot's span",
       match["this_device_fcc_span_mah"] == match["iphone_01_fcc_span_mah"],
       "263 mAh both — recorded as an open question")
-check("ref-03: same-model cycle throughput differs from iphone-01",
+check("ref-03: same-model cycle throughput differs from iphone-17",
       abs(g3["total_operating_time_h"] / g3["cycle_count"] -
           match["iphone_01_operating_h_per_cycle"]) > 1,
       f"{g3['total_operating_time_h']/g3['cycle_count']:.1f} vs "
@@ -373,10 +373,10 @@ check("A-B: 1.46 pp per 20 mV node",
       abs(slope * 20 / ab["device_under_test"]["design_capacity_mah"] * 100
           - 1.46) < 0.01,
       f"{slope*20/ab['device_under_test']['design_capacity_mah']*100:.3f} pp")
-check("A-B: span matches iphone-01 top to >=1000 band",
+check("A-B: span matches iphone-17 top to >=1000 band",
       ca["voltage_limit_mv"] == 4500 and cb["voltage_limit_mv"] == 4390)
 
-print("\n=== iphone-01-only forecast ===")
+print("\n=== iphone-17-only forecast ===")
 fc = json.load(open(os.path.join(ROOT, "docs/iphone17-forecast.json"),
                     encoding="utf-8"))
 check("forecast: other devices and 80% spec excluded",
@@ -489,7 +489,7 @@ clashes = [f"{a[4]!r} x {b[4]!r}"
            if a[0] < b[0] + b[2] - 1 and b[0] < a[0] + a[2] - 1
            and a[1] < b[1] + b[3] - 1 and b[1] < a[1] + a[3] - 1]
 check("forecast: the chart draws both measured devices",
-      "measured iphone-01 (304 samples)" in svg and "measured ipad-01 (1501 samples)" in svg)
+      "measured iPhone 17 (304 samples)" in svg and "measured iPad mini (A17 Pro) (1501 samples)" in svg)
 check("forecast: chart labels do not overlap",
       not clashes, "; ".join(clashes) if clashes else f"{len(labels)} labels")
 frows = load("docs/iphone17-forecast.csv")
@@ -521,8 +521,8 @@ for readme in ("README.md", "README.zh.md"):
           all(f"<!--v:{k}-->" in text for k in ("base_cycle", "base_ncc", "base_health_two", "apple", "vac", "rate")))
 
 print("\n=== BatteryBDC (sysdiagnose) ===")
-bdc = load("devices/iphone-01/bdc/bdc-daily.csv")
-sbc = load("devices/iphone-01/bdc/sbc-hourly.csv")
+bdc = load("devices/iphone-17/bdc/bdc-daily.csv")
+sbc = load("devices/iphone-17/bdc/sbc-hourly.csv")
 check("bdc: 304 daily samples", len(bdc) == 304, str(len(bdc)))
 check("bdc: timestamps unique and ascending",
       [r["TimeStamp"] for r in bdc] == sorted({r["TimeStamp"] for r in bdc}))
@@ -550,7 +550,7 @@ check("bdc: capacity percent only takes the observed values",
 pairs = []
 for r in bdc:
     day = r["TimeStamp"][:10]
-    path = os.path.join(ROOT, "devices/iphone-01/analytics", day + ".json")
+    path = os.path.join(ROOT, "devices/iphone-17/analytics", day + ".json")
     if os.path.exists(path):
         snap = json.load(open(path, encoding="utf-8"))
         pairs.append(abs(int(r["CycleCount"]) - snap["cycle_count"]))
@@ -561,7 +561,7 @@ check("sbc: 3548 hourly rows, unique and ascending",
       str(len(sbc)))
 check("sbc: state of charge stays within 0-100",
       all(0 <= int(r["StateOfCharge"]) <= 100 for r in sbc))
-chg = load("devices/iphone-01/bdc/charging-sessions.csv")
+chg = load("devices/iphone-17/bdc/charging-sessions.csv")
 check("charging: 501 sessions from BDC_SBC", len(chg) == 501, str(len(chg)))
 check("charging: sessions are ordered and never overlap",
       all(a["start"] < b["start"] for a, b in zip(chg, chg[1:])))
@@ -578,7 +578,7 @@ check("charging: hottest session reached 49.29 C",
       abs(max(float(r["max_temp_c"]) for r in chg) - 49.29) < 0.01)
 
 # --- BDC findings, as claimed in docs/bdc-findings.md -------------------
-vac = load("devices/iphone-01/bdc/vac-voltage-limit.csv")
+vac = load("devices/iphone-17/bdc/vac-voltage-limit.csv")
 c4500 = [r for r in vac if r["VacVoltageLimit"] == "4500"]
 c4480 = [r for r in vac if r["VacVoltageLimit"] == "4480"]
 check("bdc: VacVoltageLimit is 4500 mV for 1154 samples",
@@ -603,9 +603,9 @@ check("bdc: NCC falls 19 mAh across the cycle-198 to 199 boundary",
       int([r for r in bdc if r["TimeStamp"].startswith("2026-11-06 13:13")][0]["NominalChargeCapacity"])
       - int([r for r in bdc if r["TimeStamp"].startswith("2026-11-07 01:13")][0]["NominalChargeCapacity"]) == 19)
 
-print("\n=== ipad-01 (BDC only) ===")
-ipad = load("devices/ipad-01/bdc/bdc-daily.csv")
-ipad_dev = json.load(open(os.path.join(ROOT, "devices/ipad-01/device.json"), encoding="utf-8"))
+print("\n=== ipad-mini-a17pro (BDC only) ===")
+ipad = load("devices/ipad-mini-a17pro/bdc/bdc-daily.csv")
+ipad_dev = json.load(open(os.path.join(ROOT, "devices/ipad-mini-a17pro/device.json"), encoding="utf-8"))
 check("ipad: 1501 daily samples", len(ipad) == 1501, str(len(ipad)))
 check("ipad: timestamps unique and ascending",
       [r["TimeStamp"] for r in ipad] == sorted({r["TimeStamp"] for r in ipad}))
@@ -624,10 +624,10 @@ check("ipad: latest sample is 2026-12-03, cycle 878, 4401 mAh, 86%",
 check("ipad: device.json latest matches the table",
       ipad_dev["latest"]["cycle_count"] == 878
       and ipad_dev["latest"]["nominal_charge_capacity_mah"] == 4401)
-ipad_vac = load("devices/ipad-01/bdc/vac-voltage-limit.csv")
+ipad_vac = load("devices/ipad-mini-a17pro/bdc/vac-voltage-limit.csv")
 check("ipad: every BDC_OBC sample reads 4340 mV",
       {r["VacVoltageLimit"] for r in ipad_vac} == {"4340"}, str(len(ipad_vac)))
-ipad_ch = load("devices/ipad-01/bdc/charging-sessions.csv")
+ipad_ch = load("devices/ipad-mini-a17pro/bdc/charging-sessions.csv")
 check("ipad: 1109 charging sessions", len(ipad_ch) == 1109, str(len(ipad_ch)))
 check("ipad: peak power is 13.34 W and the hottest session 40.5 C",
       abs(max(float(r["peak_w"]) for r in ipad_ch) - 13.34) < 0.01
@@ -648,7 +648,7 @@ check("devices: every device directory carries a device.json or reference.json",
           for d in dev_dirs), ", ".join(dev_dirs))
 
 print("\n=== app usage reports ===")
-USAGE = os.path.join(ROOT, "devices/iphone-01/usage")
+USAGE = os.path.join(ROOT, "devices/iphone-17/usage")
 usage_days = sorted(f[:-5] for f in os.listdir(USAGE)
                     if f.endswith(".json") and f != "catalog.json")
 check("usage: 7 dates archived", usage_days == [f"2026-11-{d}" for d in range(27, 31)]

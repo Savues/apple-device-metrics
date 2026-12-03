@@ -1,5 +1,5 @@
 {
-  "scope": "iphone-01 ONLY. Other reference devices excluded from fitting.",
+  "scope": "iphone-17 ONLY. Other reference devices excluded from fitting.",
   "answers": "current daily usage from the charging diary; all capacities in mAh, not only percentages.",
   "generated_from": "scripts/params.py (derived from published CSV/JSON; no hand-entered constants)",
   "base": {
@@ -33,7 +33,7 @@
     "reference-01 (1420/73%)",
     "reference-02 (2919/67%)",
     "reference-03 (201/99.4%)",
-    "ipad-01 (878/86%)",
+    "ipad-mini-a17pro (878/86%)",
     "Apple 1000-cycle/80% as ageing anchor",
     "cross-device concave ageing curve"
   ],

@@ -4,7 +4,7 @@ A third device was supplied with its manufacturer nameplate and two
 analytics files. One (`Analytics-Daily-*`) has no gauge records; a second
 (`Analytics-Never-*`) contains a full `BatteryConfigValueHistogram_Final`
 snapshot. This device is kept separate and is **not** merged into
-`iphone-01` or any statistics.
+`iphone-17` or any statistics.
 
 > ⚠️ `OriginalBattery = 0` appears in the gauge record. Public references
 > only document `null` / `1` for this field, so **`0` has no confirmed
@@ -73,7 +73,7 @@ and not a configured target.
 ### 1. A 4.45 V platform at very high cycle count
 
 `MaximumPackVoltage = 4449 mV` ≈ 4450 mV matches the 4.45 V nameplate top
-rung, just as `reference-01` (4450 mV) and `iphone-01` (4496 mV ≈ 4500 mV)
+rung, just as `reference-01` (4450 mV) and `iphone-17` (4496 mV ≈ 4500 mV)
 do. Three devices, three nameplates, three matching peak pack voltages.
 
 At 2919 cycles this device is deep in the ≥1000 band, so the step table
@@ -85,7 +85,7 @@ aggregate set entirely.
 
 | Device | Cycles | `NCC / nameplate` | Apple `MaximumCapacityPercent` | Gap |
 |--------|--------|-------------------|--------------------------------|-----|
-| `iphone-01` | 208 | 99.11% | 101 | +1.89 pp |
+| `iphone-17` | 208 | 99.11% | 101 | +1.89 pp |
 | `reference-01` | 1420 | 57.66% | 73 | +15.34 pp |
 | **`reference-02`** | **2919** | **71.13%** | **67** | **−4.13 pp** |
 
@@ -99,7 +99,7 @@ What can be computed is the baseline implied by Apple's figure
 
 | Device | Nameplate | Implied baseline | Baseline / nameplate |
 |--------|-----------|------------------|----------------------|
-| `iphone-01` | 3692 mAh | 3623 mAh | 0.981 |
+| `iphone-17` | 3692 mAh | 3623 mAh | 0.981 |
 | `reference-01` | 2815 mAh | 2223 mAh | 0.790 |
 | **`reference-02`** | **3110 mAh** | **3301 mAh** | **1.062** |
 
@@ -123,7 +123,7 @@ health denominator.
 
 | Device | Nominal V | Cell energy / mAh | Offset |
 |--------|-----------|-------------------|--------|
-| `iphone-01` | 3.887 | 3.9271 V | +0.0401 V |
+| `iphone-17` | 3.887 | 3.9271 V | +0.0401 V |
 | `reference-01` | 3.83 | 3.8721 V | +0.0421 V |
 | **`reference-02`** | **3.83** | **3.8650 V** | **+0.0350 V** |
 

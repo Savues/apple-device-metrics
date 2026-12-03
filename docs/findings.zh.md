@@ -1,12 +1,12 @@
-# 发现 — iphone-01
+# 发现 — iphone-17
 
 [English](findings.md) · **中文**
 
 > 本文为英文原文的中文翻译；数值、字段名与结论以[英文版](findings.md)为准。
 
 所有计算均可用 `python3 scripts/verify.py` 复现。
-数据集：[`health-samples.csv`](../devices/iphone-01/health-samples.csv)、
-[`charging-sessions.csv`](../devices/iphone-01/charging-sessions.csv)。
+数据集：[`health-samples.csv`](../devices/iphone-17/health-samples.csv)、
+[`charging-sessions.csv`](../devices/iphone-17/charging-sessions.csv)。
 
 ---
 
@@ -35,7 +35,7 @@ nominal_health_pct = nominal_capacity_mah / 3692 × 100
   **已由连续的 analytics 快照直接证实**：11-14 → 11-15
   `AppleRawMaxCapacity` 从 3683 → 3692（+9 mAh），而
   `NominalChargeCapacity` 保持 3659，健康度保持 99.106% — 见
-  [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md)。
+  [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md)。
   收敛到 3692 铭牌值纯属巧合。11-16 的文件进一步印证了这一点：`AppleRawMaxCapacity` 3692 → 3708（+16 mAh），而 NCC
   仅 3659 → 3660（+1 mAh，属于回弹）— 两个电量计数值相互独立。
 - 因此 −0.43 pp 的下降是报告的标称容量真实减少了 **−16 mAh**（3675→3659），而不是分母移动或舍入噪声造成的假象。连续 <!--v:snap_n-->25<!--/--> 个 analytics 快照（<!--v:first_md-->11-09<!--/-->…<!--v:base_md-->12-03<!--/-->，
@@ -59,7 +59,7 @@ nominal_health_pct = nominal_capacity_mah / 3692 × 100
 
 > 本节中所有百分比均为**导出工具基于 NCC 计算的比值**。Apple 的 `MaximumCapacityPercent` 在全部
 > <!--v:snap_n-->25<!--/--> 个 analytics 文件中都保持 101，没有出现阶跃。见
-> [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) §6。
+> [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md) §6。
 
 | 区间 | 天数 | +循环 | Δ 健康度 | %/day | %/cycle |
 |----------|------|---------|----------|-------|---------|
@@ -79,9 +79,9 @@ nominal_health_pct = nominal_capacity_mah / 3692 × 100
 
 一份广为流传的第三方说法称，iOS 会在 200 / 250 / 300 / 1000 次循环时各将软件充电电压上限降低 0.02 V（≥1000 时降 0.05 V），从而减少可充入的容量，并体现在报告的健康度数字中。
 
-**已在本设备上证实**：`iphone-01` 是一台 **iPhone 17**（机型系列已确认，具体变体未知），因此适用的是 iPhone 17 系列的对照表，而不是碰巧电压吻合。2026-11-09 的 analytics
+**已在本设备上证实**：`iphone-17` 是一台 **iPhone 17**（机型系列已确认，具体变体未知），因此适用的是 iPhone 17 系列的对照表，而不是碰巧电压吻合。2026-11-09 的 analytics
 文件在 **`CycleCount = 200`** 时报告 `last_value_VacVoltageLimit = 4480 mV` — 阶跃在节点处即已生效，而非在节点之后。4.50 V 铭牌值是硬件上限，因此软件目标值恰好比它低 0.02 V，与 200–249 一行吻合。之后另外 <!--v:further_n-->24<!--/--> 个快照（<!--v:further_range-->202–229<!--/--> 次循环）均显示 4480 mV。最早的独立电量计写入为 2026-11-08 17:08 本地时间；最晚为 <!--v:gauge_last_local-->2026-12-02 13:51<!--/--> 本地时间。
-见 [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md)
+见 [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md)
 和 [`voltage-nodes.md`](voltage-nodes.zh.md)。
 
 健康度断崖现被限定在循环 194 → 200 之间（6 次循环 / 4 天），与电压阶跃同时发生。用典型的
@@ -91,7 +91,7 @@ nominal_health_pct = nominal_capacity_mah / 3692 × 100
 **数据边界**：iOS 只保留约 7–8 天的 analytics 数据，因此不存在 200 次循环之前的 analytics 快照。BatteryBDC 归档补上了这个空缺：`BDC_OBC` 记录了 1,154 个 4500 mV 样本，直到 2026-11-06 19:32，19:42 起为 4480 mV，所以更高的上限（约 4.50 V）是实测而非推断，全生命周期
 `MaximumPackVoltage = 4496 mV` 比当前 4480 mV 的目标高出 16 mV，因此它必然是在更高的上限（约 4.50 V）下记录的。充电日志中 SOC 从未超过 <!--v:soc_end_max-->82<!--/-->%（结束点集中在 69/79%：实际在 80% 充电上限（Charge Limit）之前拔掉插头），所以该峰值必然来自 **09-01 之前**的一次满充，当时循环次数 ≈101 或更少 — 完全处于 1–199
 区间内。见
-[`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) §1.1。
+[`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md) §1.1。
 
 ### 第一次断崖 — 疑似 Qmax 重新校准
 
@@ -170,7 +170,7 @@ analytics 文件报告 `CycleCountLastQmax = 138`，即最近一次 Qmax（电�
 结束 SOC 高度集中：**<!--v:top_a-->69<!--/-->%（<!--v:top_a_n-->46<!--/--> 次）**和 **<!--v:top_b-->75<!--/-->%
 （<!--v:top_b_n-->38<!--/--> 次）**是最常见的两个结束点，<!--v:sessions-->381<!--/--> 次中有 <!--v:end_mid_n-->247<!--/--> 次结束于 65–81%。这是**在 80% 充电上限（Charge Limit）之前拔掉插头**的特征（该上限作为安全兜底处于开启状态），也解释了为什么设备在 <!--v:span_days-->94<!--/--> 天窗口内从未满充。推论：全生命周期
 `MaximumPackVoltage = 4496 mV` 不可能产生于此窗口内 — 它是 09-01 之前一次满充留下的"化石"，当时 4.50 V 目标仍然有效（见
-[`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) §1.1）。
+[`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md) §1.1）。
 
 **源日志完整性检查**：0 个解析错误，0 个 SOC 差值不一致，0 个 >0.06 %/min 的速率不一致。声明的时长、SOC 差值与每分钟速率全程相互一致。
 
@@ -194,7 +194,7 @@ analytics 文件报告 `CycleCountLastQmax = 138`，即最近一次 Qmax（电�
 高压 OCV 曲线上，这对应 ≈68.8% — 与预期的约 4.05 V 相差在 0.01 V 以内，小幅负偏差属于正常的带载压降。没有迹象表明存在电压崩塌或内阻异常。
 
 注意：这是**带载端电压**，不是静置 OCV，且单个中段 SOC 点无法区分 4.50 V 与 4.48 V 的满充目标电压。
-见 [`voltage-reading.md`](../devices/iphone-01/voltage-reading.zh.md)。
+见 [`voltage-reading.md`](../devices/iphone-17/voltage-reading.zh.md)。
 
 ---
 
@@ -203,7 +203,7 @@ analytics 文件报告 `CycleCountLastQmax = 138`，即最近一次 Qmax（电�
 1. ~~**决定性测试**：充至 100%，静置 10–20 min，读取端电压。~~
    **已解决**：analytics 到第 200 次循环时报告 `VacVoltageLimit = 4480 mV`，
    `BDC_OBC` 把切换定在循环 198.5（2026-11-06 19:42）。见
-   [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md)。
+   [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md)。
 2. ~~**200 次循环之前的快照**~~ **已取得**：`BDC_OBC` 里 1,154 个样本为 4500 mV，
    从 2026-07-05 直到 2026-11-06 19:32，之后是 4480 mV。台阶落在循环 198.5，
    比节点早一个半循环。见 [`bdc-findings.md`](bdc-findings.zh.md) §1。
@@ -215,7 +215,7 @@ analytics 文件报告 `CycleCountLastQmax = 138`，即最近一次 Qmax（电�
 5. `hrs_soc` 列（恒为 0）的含义仍然未知 — 在 analytics 文件中未找到对应字段。
 6. analytics 中的 `MaximumCapacityPercent = 101` 与导出的 `Nominal Health`
    99.11% — 基准不同；前者是 Apple 显示的健康度，在 200 次循环阶跃前后保持不变。本文所有衰减分析均使用基于 NCC 的比值。见
-   [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) §6。
+   [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md) §6。
 
 ---
 

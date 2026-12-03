@@ -42,7 +42,7 @@ Apple 的电池数据采集器在设备内部运行，归档一直保留到手�
 | 峰值功率 | 24.74 W |
 | 最热的一次 | 49.29 °C |
 
-这份记录与 `devices/iphone-01/charging-sessions.csv` 里的截图日记相互独立：日记覆盖
+这份记录与 `devices/iphone-17/charging-sessions.csv` 里的截图日记相互独立：日记覆盖
 94 天 382 次，没有功率与温度；BDC 从刷机日开始，由设备直接读出。两者分开放，不合并。
 
 ## 与每日 analytics 快照的三点差异
@@ -64,5 +64,5 @@ Apple 的电池数据采集器在设备内部运行，归档一直保留到手�
 ```sh
 sh scripts/pull_bdc.sh                                # capture and rebuild
 sh scripts/pull_bdc.sh --archive /path/sysdiagnose.tar.gz
-python3 scripts/bdc_digest.py /var/minis/shared/battery-cache devices/iphone-01/bdc
+python3 scripts/bdc_digest.py /var/minis/shared/battery-cache devices/iphone-17/bdc
 ```

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single source for every number derived from iphone-01's published data.
+"""Single source for every number derived from iphone-17's published data.
 
 forecast.py and verify.py both import this module, so a new analytics
 snapshot or a re-parsed charging diary changes the forecast without editing
@@ -15,7 +15,7 @@ import os
 from datetime import date, datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEV = os.path.join(ROOT, "devices", "iphone-01")
+DEV = os.path.join(ROOT, "devices", "iphone-17")
 RATED = 3692
 
 # Third-party cycle-node table for the iPhone 17 series

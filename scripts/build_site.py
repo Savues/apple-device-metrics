@@ -17,14 +17,14 @@ OUT = os.path.join(ROOT, "_site")
 DATA = [
     "docs/iphone17-forecast.json", "docs/iphone17-forecast.csv",
     "docs/predictions.json", "docs/charging-summary.json",
-    "devices/iphone-01/analytics-timeline.csv",
-    "devices/iphone-01/health-samples.csv",
-    "devices/iphone-01/charging-sessions.csv",
-    "devices/iphone-01/bdc/bdc-daily.csv",
+    "devices/iphone-17/analytics-timeline.csv",
+    "devices/iphone-17/health-samples.csv",
+    "devices/iphone-17/charging-sessions.csv",
+    "devices/iphone-17/bdc/bdc-daily.csv",
     # Two files share a basename; rename the BDC one so it does not overwrite
     # the diary copy in data/.
-    ("devices/iphone-01/bdc/charging-sessions.csv", "bdc-charging-sessions.csv"),
-    ("devices/ipad-01/bdc/bdc-daily.csv", "ipad-01-bdc-daily.csv"),
+    ("devices/iphone-17/bdc/charging-sessions.csv", "bdc-charging-sessions.csv"),
+    ("devices/ipad-mini-a17pro/bdc/bdc-daily.csv", "ipad-mini-a17pro-bdc-daily.csv"),
 ]
 
 if os.path.isdir(OUT):
@@ -39,8 +39,8 @@ for item in DATA:
 # two curves share one axis.
 devices = []
 for dev_id, fname, colour in (
-        ("iphone-01", "bdc-daily.csv", "--blue"),
-        ("ipad-01", "ipad-01-bdc-daily.csv", "--purple")):
+        ("iphone-17", "bdc-daily.csv", "--blue"),
+        ("ipad-mini-a17pro", "ipad-mini-a17pro-bdc-daily.csv", "--purple")):
     meta = json.load(open(os.path.join(ROOT, "devices", dev_id, "device.json"),
                           encoding="utf-8"))
     design = (meta.get("gauge_design_capacity_mah")

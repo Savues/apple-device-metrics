@@ -129,7 +129,7 @@ BatteryBDC 归档不受这个窗口限制：`BDC_OBC` 保存了 1,154 个 **4500
 
 第二台 1420 循环的设备让这一点毫无疑问。其铭牌为 2815 mAh：
 `NCC / rated = 57.66%`，而 Apple 报告 **73**——相差 **15.34 pp**，
-而 `iphone-01` 上仅相差 1.89 pp。两台设备表明，这一差值不是
+而 `iphone-17` 上仅相差 1.89 pp。两台设备表明，这一差值不是
 固定偏移或舍入误差；Apple 使用的是自己的校准基准。见
 [`devices/reference-01/README.md`](../reference-01/README.zh.md)。
 **第三台设备——符号反转，原因不明。** `reference-02`（2919

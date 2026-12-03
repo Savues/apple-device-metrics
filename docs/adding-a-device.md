@@ -30,7 +30,7 @@ script changes are required; three files and two table rows.
    comparison, and the fact that the device stays out of `not_used`'s inverse.
    `reference-03` is the model to copy — 10 assertions, all numeric.
 
-Nothing enters `docs/iphone-01/` and no marker changes. This is the tier to use
+Nothing enters `docs/iphone-17/` and no marker changes. This is the tier to use
 for a phone you only have one dump from.
 
 ## Tier 2 — longitudinal device (2 to 4 days)
@@ -40,10 +40,10 @@ single-device in five places, and each one has to become device-aware.
 
 | Blocker | Where | What it assumes |
 |---------|-------|-----------------|
-| Device root | `scripts/params.py` `DEV` | one hard-coded `devices/iphone-01` |
-| Forecast scope | `scripts/forecast.py` | `iphone-01`-only text, fixed output filenames, `base`/`rates` globals imported from `params` |
+| Device root | `scripts/params.py` `DEV` | one hard-coded `devices/iphone-17` |
+| Forecast scope | `scripts/forecast.py` | `iphone-17`-only text, fixed output filenames, `base`/`rates` globals imported from `params` |
 | Marker namespace | `scripts/sync_docs.py` `values()` | every `<!--v:key-->` is global, so a second device cannot have its own `base_cycle` |
-| Checks | `scripts/verify.py` | 19 hard-coded `devices/iphone-01` paths plus device-specific assertions |
+| Checks | `scripts/verify.py` | 19 hard-coded `devices/iphone-17` paths plus device-specific assertions |
 | Site | `scripts/build_site.py`, `site/app.js` | one fixed `DATA` list and one global `D.tl` / `D.bdc` |
 
 ### The shape that works
@@ -60,7 +60,7 @@ devices/<id>/
 
 Then:
 
-1. **Registry.** Add `params.DEVICES = {"iphone-01": {...}, "<id>": {...}}` and
+1. **Registry.** Add `params.DEVICES = {"iphone-17": {...}, "<id>": {...}}` and
    turn `derive()` into `derive(device_id)`. Every global in `forecast.py`
    (`BASE_CYCLE`, `RATED`, `CYCLES_PER_DAY`, …) becomes an argument. This is the
    mechanical part and the least risky.
@@ -75,10 +75,10 @@ Then:
    numbers across all 17 documents.
 4. **Checks.** `verify.py` grows a loop over `DEVICES`; the device-specific
    assertions (nameplate, cliff, reference comparisons) become functions of the
-   device. Keep the single-device checks as the `iphone-01` instance.
+   device. Keep the single-device checks as the `iphone-17` instance.
 5. **Site.** A device selector; `D.tl`, `D.bdc`, `D.ss` become `D[device].tl`
    and friends; `build_site.py` copies `data/<id>/…`. The narrative sections
-   ("what the data shows") are `iphone-01` prose and should stay attached to
+   ("what the data shows") are `iphone-17` prose and should stay attached to
    that device rather than being duplicated.
 
 ### What does not need changing
@@ -105,7 +105,7 @@ this instead:
    already draws one line per device, each against its own `device.json`
    design capacity. `scripts/forecast.py` walks the same two device
    directories for the README chart, so both images pick the device up
-   together. `ipad-01` is the worked example.
+   together. `ipad-mini-a17pro` is the worked example.
 4. Skip `params.py`, `forecast.py`, `sync_docs.py` and the marker namespace
    entirely.
 

@@ -15,7 +15,7 @@
 analytics 文件和充电日志，不来自宣传材料；把这些文件变成下面这些表格的脚本也
 在仓库里。
 
-### 速览（`iphone-01`，最新电量计读数 <!--v:base_date-->2026-12-03<!--/-->）
+### 速览（`iphone-17`，最新电量计读数 <!--v:base_date-->2026-12-03<!--/-->）
 
 | 循环 | NCC | NCC ÷ 3692 | 苹果显示值 | 充电电压上限 | 用量 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
@@ -27,9 +27,9 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
 <!--v:date_kilo_lo-->2028-07-30<!--/--> … <!--v:date_kilo_hi-->2028-10-07<!--/-->。单个日期只是点估计，不是承诺
 （见 [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md)）。
 
-<p align="center"><img src="docs/iphone17-forecast.svg" alt="iphone-01 与 ipad-01 的实测曲线，以及 iphone-01 的预测" width="760"></p>
+<p align="center"><img src="docs/iphone17-forecast.svg" alt="iPhone 17 与 iPad mini 的实测曲线，以及 iPhone 17 的预测" width="760"></p>
 
-*两条实测曲线各自按本机设计容量归一；预测只有 `iphone-01`。`ipad-01` 没有预测——它只有 BDC。*
+*两条实测曲线各自按本机设计容量归一；预测只有 `iphone-17`。`ipad-mini-a17pro` 没有预测——它只有 BDC。*
 
 > 这台机器的充电上限（Charge Limit）设在 80% 兜底，但几乎每次充电都在 80% 之前结束，
 > 所以苹果偶尔进行的满充校准，在这 <!--v:span_days-->94<!--/--> 天里一次也没轮到。依赖循环次数的结论（降压节点、预测）
@@ -40,17 +40,17 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
 
 ## 设备
 
-| ID | 平台 | 数据 | 覆盖 |
-|----|------|------|------|
-| [`iphone-01`](devices/iphone-01/) | **iPhone 17**，iOS 26.4.2，3.887V / 3692mAh / 4.50V 上限 | <!--v:snap_n-->25<!--/--> 份 analytics 快照 + 6 行健康导出，<!--v:sessions-->381<!--/--> 次充电会话，1 次电压读数 | 2026-09-01 起的充电日志，<!--v:span_days-->94<!--/--> 天 |
-| [`reference-01`](devices/reference-01/README.zh.md) | iOS 17.6.1，1420 次循环，3.83V / 2815mAh / 4.45V | 单份 analytics 快照，仅作参考 | 2026-11-15 |
-| [`reference-02`](devices/reference-02/README.zh.md) | iOS 15.1，3.83V / 3110mAh / 4.45V | 铭牌 + 一份电量计快照（2919 次循环，67%）；没有 `VacVoltageLimit` | 2026-11-15 |
-| [`reference-03`](devices/reference-03/README.zh.md) | **iPhone 17**，iOS 26.7.1，3.887V / 3692mAh / 4.50V —— 与 `iphone-01` 同铭牌 | 201 次循环时的一份电量计快照，4480 mV | 2026-12-01 |
-| [`ipad-01`](devices/ipad-01/README.zh.md) | **iPad mini (A17 Pro)**，iPadOS 18.7.3，设计容量 5015 mAh，目标 4.34 V | 1,501 条 BDC 日采样 + 1,109 次充电会话，无 analytics 导入 | 2024-11-13 → 2026-12-03 |
+| 设备 | 平台 | 数据 | 覆盖 |
+|----|----------|------|------|
+| [**iPhone 17**](devices/iphone-17/) | iOS 26.4.2，3.887V / 3692mAh / 4.50V 上限 | <!--v:snap_n-->25<!--/--> 份 analytics 快照 + <!--v:export_n-->6<!--/--> 行健康导出、<!--v:sessions-->381<!--/--> 次充电会话、1 次电压读数 | 充电日记自 2026-09-01 起 <!--v:span_days-->94<!--/--> 天 |
+| [**iPad mini (A17 Pro)**](devices/ipad-mini-a17pro/) | iPadOS 18.7.3，设计容量 5015 mAh，目标 4.34 V | 1,501 条 BDC 日采样 + 1,109 次充电会话，无 analytics 导入 | 2024-11-13 → 2026-12-03 |
+| [reference-01](devices/reference-01/README.zh.md) | 型号未识别，iOS 17.6.1，1420 循环，3.83V / 2815mAh / 4.45V | 单份 analytics 快照，仅作参考 | 2026-11-15 |
+| [reference-02](devices/reference-02/README.zh.md) | 型号未识别，iOS 15.1，3.83V / 3110mAh / 4.45V | 铭牌 + 一份电量计快照（2919 循环，67%）；无 `VacVoltageLimit` | 2026-11-15 |
+| [reference-03](devices/reference-03/README.zh.md) | 另一台 **iPhone 17**，iOS 26.7.1，3.887V / 3692mAh / 4.50V —— 与主设备同铭牌 | 201 次循环时的一份电量计快照，4480 mV | 2026-12-01 |
 
 前两台参考机是较旧的机器、使用不规律，仅用来核对降压节点表、两种健康度算法和铭牌能量
-算术。`reference-03` 与 `iphone-01` 同型号，是本仓库唯一硬件一致的对照：硬件差异被消除，
-剩下的只有使用历史 —— 循环数对齐时，两台设备处在同一 4480 mV 档位。它们不进入 `iphone-01` 的统计，也不进入它的预测。唯一作为数据出现的地方是
+算术。`reference-03` 与 `iphone-17` 同型号，是本仓库唯一硬件一致的对照：硬件差异被消除，
+剩下的只有使用历史 —— 循环数对齐时，两台设备处在同一 4480 mV 档位。它们不进入 `iphone-17` 的统计，也不进入它的预测。唯一作为数据出现的地方是
 [`docs/lifetime-projection.md`](docs/lifetime-projection.zh.md) 里的跨设备锚点，那处
 标注了它们是参考点。
 
@@ -64,7 +64,7 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
    `NominalChargeCapacity / 3692`，导出工具按固定铭牌算出的比值；苹果自己的
    `MaximumCapacityPercent` 读数是 101，而且跨过 200 次循环的阶跃时没有动。下面
    所有衰减数字说的都是 NCC 比值，不是 iOS 显示的值。见
-   [`ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) §6。
+   [`ANALYTICS-EVIDENCE.md`](devices/iphone-17/ANALYTICS-EVIDENCE.zh.md) §6。
 
 2. 衰减是阶梯式的。中间是 ~0.004%/天的平台期，属于真实的化学老化；另有两次一次性
    下降：126→152 次循环约 −0.41pp，194→208 次循环约 −0.43pp。
@@ -134,21 +134,21 @@ python3 scripts/check_links.py
 # Re-parse a private raw diary into the de-identified CSV
 # (the raw diary is not in this repository)
 python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
-    devices/iphone-01/charging-sessions.csv docs/charging-summary.json
+    devices/iphone-17/charging-sessions.csv docs/charging-summary.json
 ```
 
 | 路径 | 内容 |
 |------|------|
-| [`devices/iphone-01/health-samples.csv`](devices/iphone-01/health-samples.csv) | <!--v:export_n-->6<!--/--> 行第三方健康导出，与 analytics 快照是两回事 |
-| [`devices/iphone-01/charging-sessions.csv`](devices/iphone-01/charging-sessions.csv) | <!--v:sessions-->381<!--/--> 次去标识化会话 |
-| [`devices/iphone-01/device.json`](devices/iphone-01/device.json) | 铭牌参数 |
-| [`devices/iphone-01/voltage-reading.md`](devices/iphone-01/voltage-reading.zh.md) | 一次 4.04V @ 70% 读数与 OCV 核对 |
+| [`devices/iphone-17/health-samples.csv`](devices/iphone-17/health-samples.csv) | <!--v:export_n-->6<!--/--> 行第三方健康导出，与 analytics 快照是两回事 |
+| [`devices/iphone-17/charging-sessions.csv`](devices/iphone-17/charging-sessions.csv) | <!--v:sessions-->381<!--/--> 次去标识化会话 |
+| [`devices/iphone-17/device.json`](devices/iphone-17/device.json) | 铭牌参数 |
+| [`devices/iphone-17/voltage-reading.md`](devices/iphone-17/voltage-reading.zh.md) | 一次 4.04V @ 70% 读数与 OCV 核对 |
 | [`docs/findings.md`](docs/findings.zh.md) | 完整分析 |
-| [`docs/lifetime-projection.md`](docs/lifetime-projection.zh.md) | 跨设备的寿命推理，不是 iphone-01 的预测 |
-| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md) | 仅用 iphone-01 数据的曲线，按当前用量（<!--v:rate-->1.26<!--/--> 次循环/天 = <!--v:mah_day-->4638<!--/--> mAh/天） |
+| [`docs/lifetime-projection.md`](docs/lifetime-projection.zh.md) | 跨设备的寿命推理，不是 iPhone 17 的预测 |
+| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md) | 仅用 iPhone 17 数据的曲线，按当前用量（<!--v:rate-->1.26<!--/--> 次循环/天 = <!--v:mah_day-->4638<!--/--> mAh/天） |
 | `docs/iphone17-forecast.csv` / `.json` / `.svg` | 预测数据与图表 |
 | [`docs/voltage-capacity-experiment.json`](docs/voltage-capacity-experiment.json) | A/B 测量：电压上限与报告容量 |
-| [`scripts/forecast.py`](scripts/forecast.py) | 重新生成 iphone-01 的预测 |
+| [`scripts/forecast.py`](scripts/forecast.py) | 重新生成 iPhone 17 的预测 |
 | [`scripts/params.py`](scripts/params.py) | 从公开数据推导每一个预测参数 |
 | [`scripts/update.sh`](scripts/update.sh) | 导入 → 时间线 → 预测 → 文档同步 → 校验 |
 | [`scripts/sync_docs.py`](scripts/sync_docs.py) | 重填文档里带标记的数字（`<!--v:KEY-->…<!--/-->`、`<!--b:KEY-->…<!--/b-->`）；`--check` 在 `verify.py` 里跑 |
@@ -159,13 +159,13 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`docs/methodology.md`](docs/methodology.zh.md) | 字段定义、单位、已知局限 |
 | [`docs/shallow-charging-accuracy.md`](docs/shallow-charging-accuracy.zh.md) | 满充校准为什么一次也没跑，以及影响哪些读数 |
 | [`docs/corrections.md`](docs/corrections.zh.md) | 分析过程中发现的错误，附当前状态 |
-| [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) | analytics 原始字段与已确认的降压阶跃 |
-| [`devices/iphone-01/usage/README.md`](devices/iphone-01/usage/README.md) | 从设备直接读取的按应用用量报告 |
-| [`devices/iphone-01/bdc/README.md`](devices/iphone-01/bdc/README.md) | 来自 sysdiagnose 的 BatteryBDC 日表/5 分钟历史，可回溯到刷机日 |
+| [`devices/iphone-17/ANALYTICS-EVIDENCE.md`](devices/iphone-17/ANALYTICS-EVIDENCE.zh.md) | analytics 原始字段与已确认的降压阶跃 |
+| [`devices/iphone-17/usage/README.md`](devices/iphone-17/usage/README.md) | 从设备直接读取的按应用用量报告 |
+| [`devices/iphone-17/bdc/README.md`](devices/iphone-17/bdc/README.md) | 来自 sysdiagnose 的 BatteryBDC 日表/5 分钟历史，可回溯到刷机日 |
 | [`docs/bdc-findings.md`](docs/bdc-findings.md) | BatteryBDC 归档解决了什么：4500 mV 上限、Qmax 重算、真实使用速率 |
 | [`docs/adding-a-device.md`](docs/adding-a-device.md) | 新增设备的两层方案，以及哪些代码必须改成按设备取值 |
-| `devices/iphone-01/analytics/YYYY-MM-DD.json` | 白名单抽取结果，每天一个文件 |
-| [`devices/iphone-01/analytics-timeline.csv`](devices/iphone-01/analytics-timeline.csv) | 日期 / 循环 / 电压 / 健康度，每份快照一行 |
+| `devices/iphone-17/analytics/YYYY-MM-DD.json` | 白名单抽取结果，每天一个文件 |
+| [`devices/iphone-17/analytics-timeline.csv`](devices/iphone-17/analytics-timeline.csv) | 日期 / 循环 / 电压 / 健康度，每份快照一行 |
 | [`docs/charging-summary.json`](docs/charging-summary.json) | 汇总统计 |
 | [`scripts/verify.py`](scripts/verify.py) | 一致性检查 |
 | [`scripts/parse_charging_log.py`](scripts/parse_charging_log.py) | 充电日志解析 / 去标识化 |
@@ -180,7 +180,7 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 
 200 次循环这个阶跃在本机得到了确认：2026-11-09 的 analytics 里，`VacVoltageLimit = 4480 mV`
 恰好出现在 `CycleCount = 200`；之后 <!--v:further_zh-->二十四<!--/-->份快照覆盖 <!--v:further_range-->202–229<!--/--> 次循环，读到的都是
-4480 mV。见 [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.zh.md)。
+4480 mV。见 [`devices/iphone-17/ANALYTICS-EVIDENCE.md`](devices/iphone-17/ANALYTICS-EVIDENCE.zh.md)。
 
 iOS 只保留大约 7–8 天的 analytics，所以从 analytics 够不到 4500 mV 的快照。
 `BDC_OBC` 够得到：1,154 个 4500 mV 样本，从 2026-07-05 到 2026-11-06 19:32，
@@ -209,13 +209,13 @@ python3 scripts/extract_analytics.py --archive /path/Analytics-A.ips /path/Analy
 shell**：Shortcuts 没有能在模拟 Linux 里执行命令的动作。
 
 `scripts/pull_usage.sh` 对按应用报告做同样的事：App Store 的启动与前台遥测，加上两类
-microstackshot，一并拷到 `devices/iphone-01/usage/`。同样受设备 7 天限制；那些字段代表
+microstackshot，一并拷到 `devices/iphone-17/usage/`。同样受设备 7 天限制；那些字段代表
 什么、不代表什么，见该目录的 README。
 
 `sync_docs.py` 负责重填文档里带标记的数字（基点、速率、节点日期、快照数、时间线表），
 未标记的文字不动，新的发现仍然要手写。
 
-每份文件写到 `devices/iphone-01/analytics/<header-date>.json`，`analytics-timeline.csv`
+每份文件写到 `devices/iphone-17/analytics/<header-date>.json`，`analytics-timeline.csv`
 整体重建，每份快照都会与节点表（4500 / 4480 / 4460 / 4440 / 4390 mV）核对；对不上
 会打印 `??`，不会默默通过。同一天重复导入会原地更新。GitHub Actions 每次 push 都跑
 `verify.py`、断链检查，以及原始文件 / 标识符扫描。

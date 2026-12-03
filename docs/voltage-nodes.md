@@ -52,7 +52,7 @@ measured `VacVoltageLimit = 4340 mV`. Its lifetime
 `MaximumPackVoltage = 4450 mV` also matches the 4.45 V top rung. See
 [`devices/reference-01/README.md`](../devices/reference-01/README.md).
 
-`iphone-01` validates the first step from its own 4.50 V nameplate: 4.48 V
+`iphone-17` validates the first step from its own 4.50 V nameplate: 4.48 V
 first read at cycle 200, and the BDC archive dates the switch itself to cycle
 198.5, with a 4496 mV lifetime peak just under 4.50 V. Two nameplates, two iOS versions, two cell platforms, one consistent
 ladder — verified in both directions.
@@ -74,10 +74,10 @@ internally consistent with `reference-01`: capacity ratio 3110/2815 =
 1.1048× equals the battery-energy ratio 11.91/10.78 = 1.1048×.
 
 A fourth device ([`reference-03`](../devices/reference-03/README.md)) is the
-**same iPhone 17 model as `iphone-01`**, on the same 3.887 V / 3692 mAh /
+**same iPhone 17 model as `iphone-17`**, on the same 3.887 V / 3692 mAh /
 4.50 V nameplate. At **201 cycles** — inside the 200–249 band, where
-`iphone-01` also sits — it reads `VacVoltageLimit = 4480 mV`, the same
-millivolt. Its 4496 mV lifetime peak matches `iphone-01`'s. Because the
+`iphone-17` also sits — it reads `VacVoltageLimit = 4480 mV`, the same
+millivolt. Its 4496 mV lifetime peak matches `iphone-17`'s. Because the
 hardware is identical, this is the strongest available check that the 4480 mV
 rung is a **cycle-count rule rather than per-unit calibration drift**: two
 independent units, one reading.
@@ -98,7 +98,7 @@ numbers should be treated as an empirical hypothesis, not a specification.
 
 ## Relation to this dataset
 
-`iphone-01` is an **iPhone 17** (model family confirmed, exact variant unknown), so the
+`iphone-17` is an **iPhone 17** (model family confirmed, exact variant unknown), so the
 **iPhone 17 series** table above is the applicable one, not merely a table
 that happens to share the same 4.50 V limit. Its 1–199 row (4.50 V) matches
 the nameplate, and the 200–249 row (4.48 V) is what the 2026-11-09 analytics
@@ -125,10 +125,10 @@ series; the 4390 mV figure here is extrapolated from the iPhone 13 series'
 
 ## How to verify
 
-**Confirmed on `iphone-01`.** The daily analytics `VacVoltageLimit` aggregate
+**Confirmed on `iphone-17`.** The daily analytics `VacVoltageLimit` aggregate
 gives `last_value_VacVoltageLimit = 4480` (mV) at `CycleCount = 200`, exactly
 the −0.02 V step predicted by the 200–249 row. No 100% charge test is needed.
-See [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md).
+See [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md).
 
 Extract the same field from any other daily analytics file:
 

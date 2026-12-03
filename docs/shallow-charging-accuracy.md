@@ -102,7 +102,7 @@ are lifetime aggregates mixed with real ageing and temperature.
 
 **Unaffected**: `CycleCount`, the 200/250/300/≥1000 voltage nodes and their
 timing, `NCC/3692` as a definition, the A/B proof that derating is reversible
-lock-in, and the *shape* of the iphone-01 forecast curve (plateau + node
+lock-in, and the *shape* of the iphone-17 forecast curve (plateau + node
 steps). None of them needs a full charge or a calibrated SOC readout. The
 `MaximumPackVoltage = 4496 mV` fossil interpretation is strengthened: with
 the target now 4480 mV, even a future calibration full charge cannot exceed

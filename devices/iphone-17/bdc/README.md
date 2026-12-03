@@ -45,7 +45,7 @@ to the last sample plus one 5-minute step, power taken as `V x I`.
 | Hottest session | 49.29 °C |
 
 This is an independent record from the screenshot diary in
-`devices/iphone-01/charging-sessions.csv`: the diary covers 382 sessions over 94
+`devices/iphone-17/charging-sessions.csv`: the diary covers 382 sessions over 94
 days and has no power or temperature, while the BDC record runs from the flash
 date and is read from the device. The two are kept separate rather than merged.
 
@@ -73,5 +73,5 @@ meaning is still open. See `docs/corrections.md` for the numbers.
 ```sh
 sh scripts/pull_bdc.sh                                # capture and rebuild
 sh scripts/pull_bdc.sh --archive /path/sysdiagnose.tar.gz
-python3 scripts/bdc_digest.py /var/minis/shared/battery-cache devices/iphone-01/bdc
+python3 scripts/bdc_digest.py /var/minis/shared/battery-cache devices/iphone-17/bdc
 ```

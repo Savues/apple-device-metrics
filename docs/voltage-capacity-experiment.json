@@ -55,7 +55,7 @@
   "relevance_to_iphone_01": "The iPhone 17 nameplate top band is 4500 mV and the extrapolated >=1000 band is 4390 mV, i.e. the exact same 110 mV span. This makes the measured slope a directly relevant empirical calibration for the voltage-node capacity cost, in place of generic estimates.",
   "limitations": [
     "Different device/capacity (4630 mAh vs 3692 mAh); slope is applied as a percentage, assuming similar OCV shape on the same 4.50 V platform.",
-    "The 4390 mV reading was set on a diagnostic tool, not observed as an iOS-configured limit on iphone-01.",
+    "The 4390 mV reading was set on a diagnostic tool, not observed as an iOS-configured limit on iphone-17.",
     "Single A/B pair, single battery; no error bars.",
     "The 4.08 V reading is a current battery-level value (confirmed), identical in both conditions, and excluded from analysis."
   ],

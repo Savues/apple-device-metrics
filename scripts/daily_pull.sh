@@ -54,7 +54,7 @@ fi
 if python3 - <<'EOF'
 import csv, datetime, sys
 try:
-    with open("devices/iphone-01/bdc/bdc-daily.csv", newline="", encoding="utf-8") as f:
+    with open("devices/iphone-17/bdc/bdc-daily.csv", newline="", encoding="utf-8") as f:
         last = max(row["TimeStamp"][:10] for row in csv.DictReader(f) if row.get("TimeStamp"))
 except (OSError, ValueError):
     print("no bdc table yet"); sys.exit(0)

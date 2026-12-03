@@ -1,6 +1,6 @@
 {
   "device_id": "reference-01",
-  "purpose": "Cross-device reference only. NOT part of the iphone-01 longitudinal dataset.",
+  "purpose": "Cross-device reference only. NOT part of the iphone-17 longitudinal dataset.",
   "source_date": "2026-11-15",
   "os_version": "17.6.1",
   "nameplate": {
@@ -11,7 +11,7 @@
     "rated_capacity_mah": 2815,
     "charge_limit_voltage_v": 4.45
   },
-  "energy_consistency": "battery_energy_wh = 3.83V × 2815mAh = 10.781 Wh ≈ 10.78 Wh. cell_energy_wh / rated capacity = 3.872 V, 0.042 V above nominal — same +0.04 V offset as iphone-01.",
+  "energy_consistency": "battery_energy_wh = 3.83V × 2815mAh = 10.781 Wh ≈ 10.78 Wh. cell_energy_wh / rated capacity = 3.872 V, 0.042 V above nominal — same +0.04 V offset as iphone-17.",
   "cycle_count": 1420,
   "apple_raw_max_capacity_mah": 1650,
   "nominal_charge_capacity_mah": 1623,

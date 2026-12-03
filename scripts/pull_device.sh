@@ -13,7 +13,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-ARCHIVE="devices/iphone-01/analytics"
+ARCHIVE="devices/iphone-17/analytics"
 RETIRED="/Retired"
 LIST_ONLY=0
 [ "${1:-}" = "--list" ] && LIST_ONLY=1

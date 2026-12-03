@@ -7,8 +7,8 @@ They contain deviceId / UUID / carrier / country / incident_id and other
 identifiers. NONE of those are emitted here: only explicitly whitelisted
 numeric battery fields are copied.
 
-One file per date is archived as devices/iphone-01/analytics/<date>.json and
-a combined devices/iphone-01/analytics-timeline.csv is rebuilt each run.
+One file per date is archived as devices/iphone-17/analytics/<date>.json and
+a combined devices/iphone-17/analytics-timeline.csv is rebuilt each run.
 
 Usage:
     # archive one or many files, rebuild timeline, print node check
@@ -31,8 +31,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from params import band_of  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ARCHIVE_DIR = os.path.join(ROOT, "devices", "iphone-01", "analytics")
-TIMELINE = os.path.join(ROOT, "devices", "iphone-01", "analytics-timeline.csv")
+ARCHIVE_DIR = os.path.join(ROOT, "devices", "iphone-17", "analytics")
+TIMELINE = os.path.join(ROOT, "devices", "iphone-17", "analytics-timeline.csv")
 
 BATTERY_RECORD = "BatteryConfigValueHistogramFinal_V2"
 VOLTAGE_RECORD = "VacVoltageLimit"
@@ -227,7 +227,7 @@ def main():
     if args.archive:
         records = load_archive()
         build_timeline(records)
-        print(f"\nrebuilt devices/iphone-01/analytics-timeline.csv "
+        print(f"\nrebuilt devices/iphone-17/analytics-timeline.csv "
               f"with {len(records)} snapshots")
         for r in records:
             exp, band = expected_voltage(r["cycle_count"])

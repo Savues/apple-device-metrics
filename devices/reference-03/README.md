@@ -3,7 +3,7 @@
 A second iPhone 17 supplied one analytics file, taken at **201 cycles**. Unlike
 [`reference-01`](../reference-01/README.md) and
 [`reference-02`](../reference-02/README.md), which are older machines on a
-3.83 V / 4.45 V platform, this device shares `iphone-01`'s exact nameplate.
+3.83 V / 4.45 V platform, this device shares `iphone-17`'s exact nameplate.
 It is the only cross-device comparison in this repository where the hardware is
 identical, so the 3.887 V / 3692 mAh / 4.50 V arithmetic drops out and what is
 left is device history.
@@ -13,10 +13,10 @@ fields are kept, in [`reference.json`](reference.json).
 
 ## Matched-cycle comparison
 
-`iphone-01` has no snapshot at exactly 201 cycles (its timeline runs 200 → 202),
+`iphone-17` has no snapshot at exactly 201 cycles (its timeline runs 200 → 202),
 so the nearest later file is used.
 
-| Field | `iphone-01` @ 202 (2026-11-10) | `reference-03` @ 201 (2026-12-01) | Difference |
+| Field | `iphone-17` @ 202 (2026-11-10) | `reference-03` @ 201 (2026-12-01) | Difference |
 |-------|------------------------------|-----------------------------------|------------|
 | iOS | 26.4.2 | 26.7.1 | — |
 | `NominalChargeCapacity` | 3658 mAh | **3670 mAh** | +12 |
@@ -53,9 +53,9 @@ one file per device.
 
 **3. Cycles are consumed at different rates per powered hour.**
 
-`reference-03` reached 201 cycles in 3831 h (19.1 h/cycle) against `iphone-01`'s
+`reference-03` reached 201 cycles in 3831 h (19.1 h/cycle) against `iphone-17`'s
 4808 h for 202 cycles (23.9 h/cycle). Both are lifetime averages, and
-`TotalOperatingTime` starts counting before setup: `iphone-01` already reports
+`TotalOperatingTime` starts counting before setup: `iphone-17` already reports
 1772 h at 16 cycles on its flash date, so most of its 23.9 h/cycle is inventory
 time and its marginal rate is 16 to 19 h/cycle. The 20% gap here is therefore
 at least partly storage, not only usage — see
@@ -66,10 +66,10 @@ at least partly storage, not only usage — see
 - **FCC span is identical (263 mAh) at matching cycles but at different levels.**
   Two independent samples coinciding exactly on a 263 mAh spread is suspicious;
   a fixed-width window around a per-device baseline would explain it. It is not
-  a constant, though — `iphone-01`'s span widened to 321 mAh by 228 cycles — so
+  a constant, though — `iphone-17`'s span widened to 321 mAh by 228 cycles — so
   the mechanism stays unknown.
 - **`BatteryHealthMetric` runs opposite to `WeightedRa`.** The device with the
   higher internal resistance (83 vs 75) reports the higher health metric
-  (85 vs 77). On `iphone-01` this field never moved off 77 across 24 files even
+  (85 vs 77). On `iphone-17` this field never moved off 77 across 24 files even
   as NCC, `WeightedRa` and `AppleRawMaxCapacity` all changed, which suggests a
   coarse, rarely-updated grade rather than a live estimate.

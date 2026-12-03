@@ -5,7 +5,7 @@ The `BatteryBDC` files in a sysdiagnose reach back to the flash date
 They turn several inferences in [`findings.md`](findings.md) into direct
 observations, and they show one thing the diary could not.
 
-Data lives in [`../devices/iphone-01/bdc/`](../devices/iphone-01/bdc/), 304
+Data lives in [`../devices/iphone-17/bdc/`](../devices/iphone-17/bdc/), 304
 daily samples at about 01:10 and 13:10, plus 5-minute telemetry.
 
 ## 1. The 4500 mV ceiling is directly observed
@@ -111,7 +111,7 @@ At the flash the battery already reported **1772 h** of operating time against
 16 cycles, so the lifetime average of 23.6 h/cycle mostly measures how long the
 cell sat powered in inventory. The marginal rate is **16 to 19 h/cycle**
 through the record. The comparison in [`voltage-nodes.md`](voltage-nodes.md)
-between `iphone-01` (23.9 h/cycle) and `reference-03` (19.1 h/cycle) is
+between `iphone-17` (23.9 h/cycle) and `reference-03` (19.1 h/cycle) is
 therefore probably a difference in storage time, not in use.
 
 ## 8. Can the repository run on BDC alone?

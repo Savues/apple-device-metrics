@@ -1,5 +1,5 @@
 {
-  "purpose": "Pre-registered predictions for iphone-01, written before the outcome is observable. scripts/verify.py scores them automatically once an analytics snapshot reaches the node. Do not edit a prediction after registration; add a new entry instead. Git history is the timestamp of record.",
+  "purpose": "Pre-registered predictions for iphone-17, written before the outcome is observable. scripts/verify.py scores them automatically once an analytics snapshot reaches the node. Do not edit a prediction after registration; add a new entry instead. Git history is the timestamp of record.",
   "predictions": [
     {
       "id": "node-250-voltage",

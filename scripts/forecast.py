@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""iphone-01-only battery curve forecast, using CURRENT daily usage and mAh.
+"""iphone-17-only battery curve forecast, using CURRENT daily usage and mAh.
 
 Scope: forecast from the main device's own data only, at its present daily
 usage, and report real mAh (not just percentages). The two other reference
@@ -25,7 +25,7 @@ from params import NODES, FIRST_BAND_MV, RATED, ROOT, derive  # noqa: E402
 
 P = derive()
 
-# --- measured on iphone-01 only --------------------------------------------
+# --- measured on iphone-17 only --------------------------------------------
 BASE_DATE = date.fromisoformat(P["base"]["date"])
 BASE_CYCLE = P["base"]["cycle"]
 BASE_NCC = P["base"]["ncc_mah"]
@@ -137,7 +137,7 @@ def main():
         })
 
     params = {
-        "scope": "iphone-01 ONLY. Other reference devices excluded from fitting.",
+        "scope": "iphone-17 ONLY. Other reference devices excluded from fitting.",
         "answers": "current daily usage from the charging diary; all capacities in mAh, not only percentages.",
         "generated_from": "scripts/params.py (derived from published CSV/JSON; no hand-entered constants)",
         "base": {
@@ -166,7 +166,7 @@ def main():
             f"Apple displayed MaximumCapacityPercent NOT modelled: latest value {APPLE_DISPLAY} across {P['snapshot_count']} analytics files",
         ],
         "not_used": ["reference-01 (1420/73%)", "reference-02 (2919/67%)",
-                     "reference-03 (201/99.4%)", "ipad-01 (878/86%)",
+                     "reference-03 (201/99.4%)", "ipad-mini-a17pro (878/86%)",
                      "Apple 1000-cycle/80% as ageing anchor",
                      "cross-device concave ageing curve"],
         "nodes": node_table,
@@ -216,10 +216,10 @@ def device_series():
     """Measured NCC for every device that publishes BDC, as % of its design.
 
     Two devices sit on different mAh scales, so both are drawn as a share of
-    their own design capacity; the forecast stays iphone-01 only.
+    their own design capacity; the forecast stays iphone-17 only.
     """
     out = []
-    for dev_id, colour in (("iphone-01", "#2f6fde"), ("ipad-01", "#7b3fe4")):
+    for dev_id, colour in (("iphone-17", "#2f6fde"), ("ipad-mini-a17pro", "#7b3fe4")):
         meta_path = os.path.join(ROOT, "devices", dev_id, "device.json")
         bdc = os.path.join(ROOT, "devices", dev_id, "bdc", "bdc-daily.csv")
         if not (os.path.exists(meta_path) and os.path.exists(bdc)):
@@ -238,7 +238,8 @@ def device_series():
         keep = [pts[i] for i in range(0, len(pts), max(1, len(pts) // 160))]
         if keep[-1] != pts[-1]:
             keep.append(pts[-1])
-        out.append({"id": dev_id, "colour": colour, "pts": keep, "n": len(pts)})
+        out.append({"id": dev_id, "label": meta.get("label", dev_id),
+                    "colour": colour, "pts": keep, "n": len(pts)})
     return out
 
 
@@ -294,13 +295,13 @@ def write_svg(rows, nodes):
     for i, d in enumerate(series):
         yy = ly + i * 18
         p.append(f'<line x1="{lx}" y1="{yy}" x2="{lx+28}" y2="{yy}" stroke="{d["colour"]}" stroke-width="2" stroke-opacity="0.75"/>')
-        p.append(f'<text x="{lx+34}" y="{yy+4}">measured {d["id"]} ({d["n"]} samples)</text>')
+        p.append(f'<text x="{lx+34}" y="{yy+4}">measured {d["label"]} ({d["n"]} samples)</text>')
     base_y = ly + len(series) * 18
     p.append(f'<line x1="{lx}" y1="{base_y}" x2="{lx+28}" y2="{base_y}" stroke="#2f6fde" stroke-width="2.5"/>')
-    p.append(f'<text x="{lx+34}" y="{base_y+4}">iphone-01 NCC forecast (includes reversible lock-in)</text>')
+    p.append(f'<text x="{lx+34}" y="{base_y+4}">iPhone 17 NCC forecast (includes reversible lock-in)</text>')
     p.append(f'<line x1="{lx}" y1="{base_y+18}" x2="{lx+28}" y2="{base_y+18}" stroke="#2a9d55" stroke-width="2.5" stroke-dasharray="5 4"/>')
     p.append(f'<text x="{lx+34}" y="{base_y+22}">Chemical ageing only</text>')
-    p.append(f'<text x="{L}" y="{T-10}" font-size="11" fill="#777">At current usage {CYCLES_PER_DAY:.2f} cycles/day = {round(MAH_PER_DAY)} mAh/day. iphone-01 only.</text>')
+    p.append(f'<text x="{L}" y="{T-10}" font-size="11" fill="#777">At current usage {CYCLES_PER_DAY:.2f} cycles/day = {round(MAH_PER_DAY)} mAh/day. iphone-17 only.</text>')
     p.append('</svg>')
     with open(os.path.join(ROOT, "docs/iphone17-forecast.svg"), "w", encoding="utf-8") as f:
         f.write("\n".join(p))

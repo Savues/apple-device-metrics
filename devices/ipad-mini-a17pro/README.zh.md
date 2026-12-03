@@ -1,4 +1,4 @@
-# ipad-01 — iPad mini (A17 Pro)
+# ipad-mini-a17pro — iPad mini (A17 Pro)
 
 [English](README.md) · [中文](README.zh.md)
 
@@ -6,7 +6,7 @@
 
 仓库里的第二台设备，也是第一台不是手机的设备。它只有 BDC：没有每日 analytics 导入、
 没有充电日记、没有预测。它带来的是同一套电压阶梯上、长达两年的实测曲线——这正是
-`iphone-01` 自己永远做不了的对比。
+`iphone-17` 自己永远做不了的对比。
 
 ## 这里有什么
 
@@ -36,7 +36,7 @@
 
 ## 这台设备确认的三件事
 
-1. **容量百分比并非处处冻结。** `iphone-01` 的 analytics `maximum_capacity_percent_reported`
+1. **容量百分比并非处处冻结。** `iphone-17` 的 analytics `maximum_capacity_percent_reported`
    在每一份快照里都是 101；这里的 BDC 字段却从 104 一路走到 86，全程跟着 `NCC` 走。
    两台设备汇报的是不同的东西，而不是互相矛盾。
 2. **4340 mV 就是 4.45 V 平台的 300–999 档。** 全部 2,724 个 `BDC_OBC` 采样都是 4340 mV，
@@ -73,7 +73,7 @@
 ## 限制
 
 - 只有 BDC：没有 `AppleRawMaxCapacity`、没有日平均温度、没有 gauge 写入时刻。那些仍属手机专属字段集。
-- 1,109 次充电会话使用与 `iphone-01` 相同的 30 分钟间隔规则；更短的暂停不会切分。
+- 1,109 次充电会话使用与 `iphone-17` 相同的 30 分钟间隔规则；更短的暂停不会切分。
 - `MaxCapacityPercent` 已记录，但换算成 mAh 之前必须带上上面那条说明。
 
 ## 重新生成
@@ -81,5 +81,5 @@
 ```sh
 ish-idevice --pairing pairing/ipad-mini-a17pro.plist --host 192.168.31.149 --port 49152 \
   battery-archive --no-full-logs /var/minis/shared/ipad-battery
-python3 scripts/bdc_digest.py /var/minis/shared/ipad-battery devices/ipad-01/bdc
+python3 scripts/bdc_digest.py /var/minis/shared/ipad-battery devices/ipad-mini-a17pro/bdc
 ```

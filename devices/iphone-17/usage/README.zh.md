@@ -48,5 +48,5 @@
 
 ```sh
 sh scripts/pull_usage.sh          # pull every date the archive is missing
-python3 scripts/usage_digest.py /var/minis/shared/usage-cache devices/iphone-01/usage
+python3 scripts/usage_digest.py /var/minis/shared/usage-cache devices/iphone-17/usage
 ```

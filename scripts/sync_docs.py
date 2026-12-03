@@ -74,13 +74,13 @@ def zh_word(n):
 
 
 def sessions_csv():
-    with open(os.path.join(ROOT, "devices/iphone-01/charging-sessions.csv"),
+    with open(os.path.join(ROOT, "devices/iphone-17/charging-sessions.csv"),
               newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
 def timeline():
-    with open(os.path.join(ROOT, "devices/iphone-01/analytics-timeline.csv"),
+    with open(os.path.join(ROOT, "devices/iphone-17/analytics-timeline.csv"),
               newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 

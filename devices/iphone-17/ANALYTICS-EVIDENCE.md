@@ -130,7 +130,7 @@ full-charge-capacity extremes), neither of which is that baseline. We do
 
 A second, 1420-cycle device makes this unmistakable. With its 2815 mAh
 nameplate: `NCC / rated = 57.66%` but Apple reports **73** — a **15.34 pp**
-gap, versus only 1.89 pp on `iphone-01`. Two devices show the gap is not a
+gap, versus only 1.89 pp on `iphone-17`. Two devices show the gap is not a
 fixed offset or rounding; Apple uses its own calibrated baseline. See
 [`devices/reference-01/README.md`](../reference-01/README.md).
 **Third device — sign reversal, unexplained.** `reference-02` (2919
