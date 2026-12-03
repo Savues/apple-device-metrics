@@ -190,7 +190,11 @@ python3 scripts/extract_analytics.py --archive /path/Analytics-A.ips /path/Analy
 `scripts/update.sh` 做同样的事，之后还会重算预测并跑检查。如果已经配好
 [`ish-idevice`](https://github.com/Savues/ish-idevice)，可以用 `scripts/pull_device.sh` 直接从设备读取：
 `--list` 列出设备还保留的日期，直接运行则导入归档中缺失的部分。iOS 只在 `/Retired` 里
-保留约一周，因此这条路只能补最近几天，补不了历史。`sync_docs.py` 负责重填
+保留约一周，因此这条路只能补最近几天，补不了历史。
+
+要让这条链路自己跑起来，用 `scripts/daily_pull.sh`：它在 `/var/minis/shared/apple-device-metrics`
+维护一份工作副本，依次完成刷新、拉取、导入、校验、推送，没有新数据时只打印 `no new data`。
+快捷指令自动化用一个「发送提示」动作即可调用它，一行 prompt 写在脚本头部。`sync_docs.py` 负责重填
 文档里带标记的数字（基点、速率、节点日期、快照数、时间线表），未标记的文字不动，
 新的发现仍然要手写。
 

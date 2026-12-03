@@ -213,7 +213,13 @@ python3 scripts/extract_analytics.py --archive /path/Analytics-A.ips /path/Analy
 the checks. With [`ish-idevice`](https://github.com/Savues/ish-idevice) set up,
 `scripts/pull_device.sh` reads the device directly: `--list` prints the dates it
 still holds, and a plain run imports whatever the archive is missing. iOS keeps
-only about a week under `/Retired`, so this fills recent days, never history. `sync_docs.py` refills the marked numbers (base, rates, node dates,
+only about a week under `/Retired`, so this fills recent days, never history.
+
+To make that run on its own, `scripts/daily_pull.sh` does the whole cycle from a
+working copy kept at `/var/minis/shared/apple-device-metrics`: refresh, pull,
+import, verify, push — and print `no new data` when there is nothing to do. A
+Shortcuts automation can call it with a single "Send Prompt" action; see the
+file header for the one-line prompt. `sync_docs.py` refills the marked numbers (base, rates, node dates,
 snapshot counts, timeline tables) and leaves unmarked prose alone, so new
 findings still need writing by hand.
 
