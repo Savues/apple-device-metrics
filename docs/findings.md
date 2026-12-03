@@ -43,10 +43,10 @@ Consequences:
   rounding noise. <!--v:snap_word_cap-->Twenty-five<!--/--> consecutive analytics snapshots (<!--v:first_md-->11-09<!--/-->…<!--v:base_md-->12-03<!--/-->,
   cycles <!--v:cycle_list-->200/202/203/203/205/207/208/209/212/212/213/215/216/217/219/220/220/222/223/224/225/226/227/228/229<!--/-->) all report NCC <!--v:ncc_range-->3658–3661<!--/-->, so the drop
   is bracketed to **cycles 194 → 200** — 6 cycles over 4 days (1.50
-  cycles/day). **The 11-09 file shows `VacVoltageLimit = 4480 mV` at exactly
-  cycle 200**, i.e. the step fires at the node itself. That file is
-  independent (`UpdateTime` = **2026-11-08 17:08 local**), bounding the step
-  to before that evening. The 11-11/11-12 files share the later `UpdateTime`
+  cycles/day). **The 11-09 file shows `VacVoltageLimit = 4480 mV` at cycle
+  200**, so the step had already happened. BatteryBDC dates the switch itself
+  to **2026-11-06 19:42, cycle 198.5**; the `UpdateTime` = **2026-11-08 17:08
+  local** is only when the gauge wrote that state down. The 11-11/11-12 files share the later `UpdateTime`
   (11-10 22:03) with identical payloads, so 11-12 is a stale re-report of
   the same gauge state, not an independent observation.
 - **Noise scale**: over the <!--v:snap_word-->twenty-five<!--/--> archived files NCC is <!--v:ncc_range-->3658–3661<!--/--> mAh,
@@ -111,10 +111,10 @@ coincident with the voltage step. Order-of-magnitude check with a typical
 with the reported value smoothed / re-baselined.
 
 **Data boundary**: iOS retains only ~7–8 days of analytics, so no pre-200
-snapshot exists and a direct 4500 mV reading is unobtainable. Indirect
-evidence fills the gap: the lifetime `MaximumPackVoltage = 4496 mV` exceeds
-the current 4480 mV target by 16 mV, so it must have been recorded under a
-higher ceiling (~4.50 V). The diary never exceeds <!--v:soc_end_max-->82<!--/-->% SOC (termination piles
+analytics snapshot exists. The BatteryBDC archive fills the gap: `BDC_OBC`
+reads 4500 mV for 1,154 samples up to 2026-11-06 19:32, then 4480 mV from
+19:42, so the higher ceiling (~4.50 V) is measured rather than inferred, and
+the lifetime `MaximumPackVoltage = 4496 mV` sits 16 mV under it as expected. The diary never exceeds <!--v:soc_end_max-->82<!--/-->% SOC (termination piles
 up at 69/79%: sessions end before the 80% Charge Limit), so the peak must come from a full
 charge **before 09-01**, at ≈101 cycles or fewer — well inside the 1–199
 band. See
@@ -255,8 +255,8 @@ See [`voltage-reading.md`](../devices/iphone-01/voltage-reading.md).
 ## 5. Open questions
 
 1. ~~**Decisive test**: charge to 100%, rest 10–20 min, read terminal voltage.~~
-   **Resolved**: analytics report `VacVoltageLimit = 4480 mV` at exactly
-   cycle 200 — the step fires at the node. See
+   **Resolved**: analytics report `VacVoltageLimit = 4480 mV` by cycle 200,
+   and `BDC_OBC` dates the switch to cycle 198.5 (2026-11-06 19:42). See
    [`ANALYTICS-EVIDENCE.md`](../devices/iphone-01/ANALYTICS-EVIDENCE.md).
 2. ~~**Pre-200 snapshot**~~ **Obtained** from `BDC_OBC`: 1,154 samples at
    4500 mV from 2026-07-05 to 2026-11-06 19:32, then 4480 mV. The step lands at

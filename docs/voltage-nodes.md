@@ -53,8 +53,8 @@ measured `VacVoltageLimit = 4340 mV`. Its lifetime
 [`devices/reference-01/README.md`](../devices/reference-01/README.md).
 
 `iphone-01` validates the first step from its own 4.50 V nameplate: 4.48 V
-measured at exactly cycle 200, with a 4496 mV lifetime peak just under
-4.50 V. Two nameplates, two iOS versions, two cell platforms, one consistent
+first read at cycle 200, and the BDC archive dates the switch itself to cycle
+198.5, with a 4496 mV lifetime peak just under 4.50 V. Two nameplates, two iOS versions, two cell platforms, one consistent
 ladder — verified in both directions.
 
 The **absolute** voltages differ (4.50 V vs 4.45 V), so the table is

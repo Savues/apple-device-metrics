@@ -81,8 +81,9 @@ More devices can be added as sibling directories under `devices/`.
    4.50V nameplate is the cell ceiling; the software target sits below it. See
    [`docs/voltage-nodes.md`](docs/voltage-nodes.md).
 
-4. Analytics confirm the 200 node. `VacVoltageLimit` is 4480 mV at exactly
-   cycle 200, not after it. A second phone with a 4.45V nameplate and 1420
+4. The step lands at cycle 198.5. `VacVoltageLimit` goes from 4500 mV to
+   4480 mV inside a ten-minute window (2026-11-06 19:42), and analytics already
+   read 4480 by cycle 200. A second phone with a 4.45V nameplate and 1420
    cycles sits at 4340 mV, which is what the same table predicts:
    4.45 − 0.02×3 − 0.05 = 4.34 V. Two nameplates, two iOS versions, one ladder.
 
@@ -106,8 +107,9 @@ More devices can be added as sibling directories under `devices/`.
    NCC <!--v:ncc_range-->3658–3661<!--/--> mAh (0.027 pp of jitter, rebounds included), while
    `AppleRawMaxCapacity` swings <!--v:raw_range-->47<!--/--> mAh (<!--v:raw_ratio-->47<!--/-->× noisier). That brackets the step to
    cycles 194→200 at 1.50 cycles/day. 11-09 already shows 4480 mV at cycle 200,
-   so the step fires at the node, and its `UpdateTime` (2026-11-08 17:08 local)
-   pushes the change to before that evening. 11-12 is a stale re-report of
+   so the step had already happened; BatteryBDC pins it to 2026-11-06 19:42,
+   cycle 198.5, and the 2026-11-08 17:08 local `UpdateTime` is only when the
+   gauge wrote it down. 11-12 is a stale re-report of
    11-11, not a new observation.
 
 The full analysis is in [`docs/findings.md`](docs/findings.md), and
@@ -196,11 +198,13 @@ The 200-cycle step is confirmed on this phone: `VacVoltageLimit = 4480 mV` at
 exactly `CycleCount = 200` in the 2026-11-09 analytics, and <!--v:further_word-->twenty-four<!--/--> more
 snapshots between <!--v:further_range-->202–229<!--/--> cycles all read 4480 mV. See
 [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.md).
-iOS keeps only about 7–8 days of analytics, so a pre-200 snapshot at 4500 mV
-cannot be obtained any more. The lifetime peak `MaximumPackVoltage = 4496 mV`
-is a leftover from a full charge before 09-01 (≈101 cycles), when the 4.50V
-ceiling was still active, and the peak cannot be refreshed now that charging
-stops at <!--v:soc_end_max-->82<!--/-->% SOC.
+iOS keeps only about 7–8 days of analytics, so the analytics window cannot
+reach a 4500 mV snapshot. `BDC_OBC` can: it holds 1,154 samples at 4500 mV from
+2026-07-05 to 2026-11-06 19:32, then 4480 mV from 19:42 — the switch itself,
+bracketed to ten minutes. The lifetime peak `MaximumPackVoltage = 4496 mV`
+belongs to that 4.50 V period, and it cannot be refreshed now that charging
+stops at <!--v:soc_end_max-->82<!--/-->% SOC. See
+[`docs/bdc-findings.md`](docs/bdc-findings.md).
 
 ## Importing new analytics files
 

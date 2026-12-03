@@ -54,9 +54,12 @@ one file per device.
 **3. Cycles are consumed at different rates per powered hour.**
 
 `reference-03` reached 201 cycles in 3831 h (19.1 h/cycle) against `iphone-01`'s
-4808 h for 202 cycles (23.9 h/cycle). Charge throughput per hour is roughly 20%
-higher on this device, consistent with its deeper charge cycles: `DailyMaxSoc`
-83% against 72%, and it does reach past 80%.
+4808 h for 202 cycles (23.9 h/cycle). Both are lifetime averages, and
+`TotalOperatingTime` starts counting before setup: `iphone-01` already reports
+1772 h at 16 cycles on its flash date, so most of its 23.9 h/cycle is inventory
+time and its marginal rate is 16 to 19 h/cycle. The 20% gap here is therefore
+at least partly storage, not only usage — see
+[`docs/bdc-findings.md`](../../docs/bdc-findings.md) §7.
 
 ## Open questions recorded, not answered
 

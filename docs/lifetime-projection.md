@@ -221,7 +221,7 @@ a hot environment, and high-current fast charging.
 
 | Claim | Confidence |
 |-------|------------|
-| Step-down is active at exactly cycle 200 (−0.02 V) | **High** — direct analytics measurement |
+| Step-down is active by cycle 198.5 (−0.02 V) | **High** — BDC_OBC, bracketed to ten minutes |
 | Next nodes at 250 / 300 | Medium — third-party table, platform now confirmed (iPhone 17) |
 | ≥1000 step to 4390 mV | **Low** — extrapolated from the iPhone 13 series; no 17-series ≥1000 value published |
 | Usable-capacity cost per step | **Medium** — measured A/B slope 1.46 pp / 20 mV node (§0), transferred as a percentage from a 4630 mAh cell; no error bars |

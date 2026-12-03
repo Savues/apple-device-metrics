@@ -71,8 +71,8 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
    4.50V 铭牌是电芯的硬件上限，软件目标设在它下面。见
    [`docs/voltage-nodes.md`](docs/voltage-nodes.zh.md)。
 
-4. analytics 证实了 200 这个节点。`VacVoltageLimit` 恰好在第 200 次循环时为
-   4480 mV，不是之后。另一台 4.45V 铭牌、1420 次循环的机器落在 4340 mV，正好是同
+4. 电压台阶落在循环 198.5。`VacVoltageLimit` 从 4500 mV 降到 4480 mV 的时刻被
+   BatteryBDC 压缩到十分钟内（2026-11-06 19:42），而 analytics 在 200 次循环读到的已是 4480。另一台 4.45V 铭牌、1420 次循环的机器落在 4340 mV，正好是同
    一张表的预测：4.45 − 0.02×3 − 0.05 = 4.34 V。两个铭牌、两个 iOS 版本、一张表。
 
 5. 这部分损失有一部分是可逆的。同一 4.50V 平台的 A/B 测试显示，把上限从 4500 降到
@@ -91,8 +91,9 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
 8. −0.43 pp 这个断崖是日常噪声的 16 倍。<!--v:snap_zh-->二十五<!--/-->份连续快照给出的 NCC 是
    <!--v:ncc_range-->3658–3661<!--/--> mAh（抖动 0.027 pp，回弹也算在内），而 `AppleRawMaxCapacity` 摆动了
    <!--v:raw_range-->47<!--/--> mAh（噪声大 <!--v:raw_ratio-->47<!--/--> 倍）。这把阶跃限定在 194→200 次循环之间，速率
-   1.50 次循环/天。11-09 那份在第 200 次循环就已经是 4480 mV，说明阶跃在节点上发生；
-   它的 `UpdateTime`（本地时间 2026-11-08 17:08）把变化推早到那天傍晚之前。11-12 是
+   1.50 次循环/天。11-09 那份在第 200 次循环已经是 4480 mV，说明台阶早就发生过；
+   BatteryBDC 把它定在 2026-11-06 19:42、循环 198.5，而 `UpdateTime`（本地时间
+   2026-11-08 17:08）只是电量计写下它的时刻。11-12 是
    11-11 的过期重复上报，不是新的观测。
 
 完整分析在 [`docs/findings.md`](docs/findings.zh.md)；
@@ -177,9 +178,12 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 恰好出现在 `CycleCount = 200`；之后 <!--v:further_zh-->二十四<!--/-->份快照覆盖 <!--v:further_range-->202–229<!--/--> 次循环，读到的都是
 4480 mV。见 [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.zh.md)。
 
-iOS 只保留大约 7–8 天的 analytics，所以 200 次循环之前的快照（4500 mV 那档）已经
-拿不到了。生命周期峰值 `MaximumPackVoltage = 4496 mV` 是 09-01 之前那次满充留下的
-化石（≈101 次循环时 4.50V 上限还有效）；现在充电停在 <!--v:soc_end_max-->82<!--/-->% SOC，峰值也不会再被刷新。
+iOS 只保留大约 7–8 天的 analytics，所以从 analytics 够不到 4500 mV 的快照。
+`BDC_OBC` 够得到：1,154 个 4500 mV 样本，从 2026-07-05 到 2026-11-06 19:32，
+19:42 起为 4480 mV——就是切换本身，压缩在十分钟内。生命周期峰值
+`MaximumPackVoltage = 4496 mV` 属于那段 4.50V 时期；现在充电停在
+<!--v:soc_end_max-->82<!--/-->% SOC，峰值也不会再被刷新。见
+[`docs/bdc-findings.md`](docs/bdc-findings.zh.md)。
 
 ## 导入新的 analytics 文件
 

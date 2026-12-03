@@ -84,7 +84,7 @@ Caveats kept explicit:
 | Layer | Driven by | Effect of always stopping below 80% |
 |---|---|---|
 | `CycleCount` | accumulated charge throughput, not "full charges" | **unaffected**: 121→<!--v:base_cycle-->229<!--/--> with no full charge |
-| `VacVoltageLimit` step table | CycleCount | **unaffected**: 4500→4480 fired exactly at cycle 200 |
+| `VacVoltageLimit` step table | CycleCount | **unaffected**: 4500→4480 fired at cycle 198.5 |
 | `NominalChargeCapacity` | slow model value | noise stays small (±1 mAh), but a **bias** cannot be excluded |
 | `AppleRawMaxCapacity` | instantaneous voltage/SOC estimate | **precision degraded**: 3678→3708 (30 mAh), 30× NCC jitter |
 | SOC percentage itself | coulomb count + OCV | **no observed calibration anchor**: the layer Apple's compensation exists for |

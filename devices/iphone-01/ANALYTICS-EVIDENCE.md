@@ -30,10 +30,13 @@ analytics file reports the configured limit directly.
 
 ### 1.1 The pre-200 voltage, without a pre-200 file
 
-iOS retains only ~7–8 days of analytics, so no snapshot with
-`CycleCount < 200` is obtainable — a direct 4500 mV reading is **not
-available**. There is, however, independent physical evidence of the earlier
-target:
+iOS retains only ~7–8 days of analytics, so no *analytics* snapshot with
+`CycleCount < 200` is obtainable. The BatteryBDC archive is not bound by that
+window: `BDC_OBC` holds 1,154 samples at **4500 mV** up to 2026-11-06 19:32 and
+4480 mV from 19:42, which dates the step to cycle **198.5** — see
+[`docs/bdc-findings.md`](../../docs/bdc-findings.md) §1. The physical argument
+below was written before that archive was read, and it reaches the same
+conclusion:
 
 | Quantity | Value | Relation |
 |----------|-------|----------|
@@ -70,9 +73,10 @@ run at a voltage ceiling above 4.48 V, consistent with 4.50 → 4.48. It also
 means a later full charge, including an iOS calibration charge, would not
 refresh this peak under the current 4480 mV target.
 
-**What remains impossible to recover**: the exact 4500 mV configuration
-reading and the precise timestamp of the step. The upper bound is
-2026-11-08 17:08 local (the 11-09 file's gauge `UpdateTime`).
+**What the analytics alone cannot recover**: the 4500 mV reading and the
+moment of the step. The BDC archive supplies both — 4500 mV until 2026-11-06
+19:32, 4480 mV from 19:42 — so this section's physical argument is now a
+corroboration rather than the only evidence.
 
 ---
 
