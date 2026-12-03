@@ -114,6 +114,37 @@ through the record. The comparison in [`voltage-nodes.md`](voltage-nodes.md)
 between `iphone-01` (23.9 h/cycle) and `reference-03` (19.1 h/cycle) is
 therefore probably a difference in storage time, not in use.
 
+## 8. Can the repository run on BDC alone?
+
+Mostly, but not entirely. The two sources measure the same gauge from different
+angles, and a few fields exist only on one side.
+
+| Quantity | Analytics snapshot | BatteryBDC | Relationship |
+|----------|--------------------|------------|--------------|
+| Sampling | 1 per day, generated 08:00, carries the gauge write time | 2 per day, about 01:10 and 13:10 | denser, but no write time |
+| History | 25 days | 304 samples over 151 days | BDC only |
+| `CycleCount` | 0 to 2 behind | read live | same field, different moment |
+| NCC | 22 of 25 shared dates identical, 3 differ by 1 mAh | same field | interchangeable |
+| Capacity percent | `maximum_capacity_percent_reported` 101 | `MaxCapacityPercent` 103 → 102 → 101 | **different fields, not interchangeable** |
+| `VacVoltageLimit` | one value per day | 10-minute resolution plus plug state | BDC finer |
+| Charging sessions | none | 501 runs with power and temperature | BDC only |
+| `AppleRawMaxCapacity` | yes | none | analytics only |
+| `average_temperature_c` | yes, e.g. 28 °C on 12-02 | hourly mean 26.24 °C | different aggregation, cannot be reproduced |
+| `gauge_update_time_utc` | yes | none | needed to spot a stale re-report |
+| `TotalOperatingTime` | daily | weekly (`BDC_Weekly`) | same field, coarser |
+| `Qmax` / `WeightedRa` | daily | daily (`Qmax0`, `WeightedRa`) | same field |
+
+On the 25 dates both sources cover, the cycle difference is 0 on 6 dates, +1 on
+16 and +2 on 3 — BDC is never behind, because it reads the gauge when it is
+sampled while the analytics file records the last gauge write.
+
+**What it would cost to switch.** BDC needs a sysdiagnose: about 3 minutes, an
+unlocked device and a 324 MB download. Analytics arrives as one small file per
+day from a 7-day window. A daily BDC capture is therefore not a replacement for
+the daily import — it is the weekly history pass. The workable split is BDC as
+the history and curve source, analytics as the daily anchor that carries the
+fields BDC does not have.
+
 ## What this does not settle
 
 - `TimeAtHighSoc` is a 10-value blob whose buckets are not documented; it moves
