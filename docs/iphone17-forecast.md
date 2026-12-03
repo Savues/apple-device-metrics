@@ -21,10 +21,10 @@ Reproduce: `python3 scripts/forecast.py` →
 
 | Parameter | Value | Source on `iphone-01` |
 |-----------|-------|------------------------|
-| Base date / cycle | <!--v:base_date-->2026-12-02<!--/--> / <!--v:base_cycle-->228<!--/--> | <!--v:base_md-->12-02<!--/--> analytics (latest snapshot) |
-| Base NCC / health | <!--v:base_ncc-->3661<!--/--> mAh / **<!--v:base_health-->99.160<!--/-->%** | <!--v:base_md-->12-02<!--/--> analytics, `NCC/3692` |
-| Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->24<!--/--> analytics files |
-| Cycle rate (current) | **<!--v:rate-->1.29<!--/--> /day = <!--v:mah_day-->4769<!--/--> mAh/day** | <!--v:span_days-->85<!--/-->-day charging diary (<!--v:charged_sum-->10980<!--/-->% = <!--v:charged_mah-->405,382<!--/--> mAh). Cross-check: <!--v:gauge_n-->21<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→228<!--/--> over <!--v:gauge_span-->22.81<!--/--> days) = <!--v:gauge_rate-->1.244<!--/-->/day by regression; both rely on coulomb counting, so this is not independent |
+| Base date / cycle | <!--v:base_date-->2026-12-03<!--/--> / <!--v:base_cycle-->229<!--/--> | <!--v:base_md-->12-03<!--/--> analytics (latest snapshot) |
+| Base NCC / health | <!--v:base_ncc-->3661<!--/--> mAh / **<!--v:base_health-->99.160<!--/-->%** | <!--v:base_md-->12-03<!--/--> analytics, `NCC/3692` |
+| Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->25<!--/--> analytics files |
+| Cycle rate (current) | **<!--v:rate-->1.29<!--/--> /day = <!--v:mah_day-->4769<!--/--> mAh/day** | <!--v:span_days-->85<!--/-->-day charging diary (<!--v:charged_sum-->10980<!--/-->% = <!--v:charged_mah-->405,382<!--/--> mAh). Cross-check: <!--v:gauge_n-->22<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→229<!--/--> over <!--v:gauge_span-->23.86<!--/--> days) = <!--v:gauge_rate-->1.23<!--/-->/day by regression; both rely on coulomb counting, so this is not independent |
 | Plateau slope | **0.00476 pp/day = 0.176 mAh/day** | mean of 3 non-step segments in that export |
 | Step per 20 mV node | **−0.43 pp = −15.9 mAh** | the 200-node step (3675→3659 mAh) |
 | Voltage nodes | 250 / 300 / ≥1000 → 4460 / 4440 / 4390 mV | third-party table (≥1000 extrapolated) |
@@ -56,7 +56,7 @@ health(cycle) = 99.160
               − 0.00476 × days                 (plateau / chemical ageing)
               − 0.43  × (# of future nodes)   (reversible lock-in)
 chemical_only(cycle) = 99.160 − 0.00476 × days
-days = (cycle − 228) / 1.29                 (CURRENT usage)
+days = (cycle − 229) / 1.29                 (CURRENT usage)
 mAh  = pct / 100 × 3692                     (fixed nameplate)
 ```
 
@@ -72,7 +72,7 @@ Two curves are drawn:
 The SVG's **right axis is mAh**, so both curves can be read as real capacity.
 
 `MaximumCapacityPercent` (Apple's displayed health) is **not modelled**:
-this device has shown a constant 101 across all <!--v:snap_word-->twenty-four<!--/--> analytics files,
+this device has shown a constant 101 across all <!--v:snap_word-->twenty-five<!--/--> analytics files,
 including across the 200-cycle step. There is no observed change from which
 to fit a curve. Do not assume it follows the blue line.
 
@@ -82,10 +82,10 @@ to fit a curve. Do not assume it follows the blue line.
 
 | Date | Cycles | Voltage | NCC health | **NCC mAh** | Lock-in mAh | Chemical-only mAh |
 |------|--------|---------|-----------|-------------|-------------|-------------------|
-| 2026-12-02 (now) | 228 | 4480 mV | **99.160%** | **3661** | 0 | 3661 |
-| **2026-12-19** | 250 | 4460 mV | **98.649%** | **3642** | 16 | 3658 |
-| **2027-01-26** | 300 | 4440 mV | **98.035%** | **3619** | 32 | 3651 |
-| **2028-07-22** | 1000 | 4390 mV | **95.022%** | **3508** | 48 | **3556** |
+| 2026-12-03 (now) | 229 | 4480 mV | **99.160%** | **3661** | 0 | 3661 |
+| **2026-12-19** | 250 | 4460 mV | **98.653%** | **3642** | 16 | 3658 |
+| **2027-01-27** | 300 | 4440 mV | **98.038%** | **3620** | 32 | 3651 |
+| **2028-07-22** | 1000 | 4390 mV | **95.025%** | **3508** | 48 | **3556** |
 
 <!--/b-->
 
@@ -110,10 +110,10 @@ health at a given cycle barely changes, but the **dates** move a lot.
 |--------------|-----------|---------|----------|-----------|---------------|
 | recent 7 days | 1.09 | 4024 | 2026-12-22 | 2028-11-09 | 3489 |
 | recent 14 days | 1.11 | 4098 | 2026-12-21 | 2028-10-27 | 3491 |
-| independent gauge snapshots (regression) | 1.244 | 4593 | 2026-12-19 | 2028-08-13 | 3504 |
+| independent gauge snapshots (regression) | 1.23 | 4541 | 2026-12-20 | 2028-08-20 | 3503 |
 | **full 85-day diary (primary)** | **1.29** | **4769** | **2026-12-19** | **2028-07-22** | **3508** |
 | recent 30 days | 1.34 | 4947 | 2026-12-18 | 2028-06-30 | 3512 |
-| old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-16 | 2028-04-16 | 3525 |
+| old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-16 | 2028-04-17 | 3525 |
 
 <!--/b-->
 
@@ -140,9 +140,9 @@ at current usage it is **~2028-07**, three months later.
 
 | Aspect | Confidence |
 |--------|------------|
-| Current usage rate (<!--v:mah_day-->4769<!--/--> mAh/day) | **Medium** — diary and gauge regression (<!--v:gauge_rate-->1.244<!--/-->/day) agree within <!--v:gauge_agree-->4<!--/-->%, but share the coulomb-count source; an uncalibrated SOC gain error would shift calendar dates, not the curve shape. See [`shallow-charging-accuracy.md`](shallow-charging-accuracy.md) §5 |
+| Current usage rate (<!--v:mah_day-->4769<!--/--> mAh/day) | **Medium** — diary and gauge regression (<!--v:gauge_rate-->1.23<!--/-->/day) agree within <!--v:gauge_agree-->5<!--/-->%, but share the coulomb-count source; an uncalibrated SOC gain error would shift calendar dates, not the curve shape. See [`shallow-charging-accuracy.md`](shallow-charging-accuracy.md) §5 |
 | Plateau slope | **High** — measured on this device |
-| Base NCC (<!--v:base_ncc-->3661<!--/--> mAh, <!--v:base_md-->12-02<!--/--> single point) | Medium — daily jitter ±1–2 mAh; a 3-day mean would be steadier |
+| Base NCC (<!--v:base_ncc-->3661<!--/--> mAh, <!--v:base_md-->12-03<!--/--> single point) | Medium — daily jitter ±1–2 mAh; a 3-day mean would be steadier |
 | 250 / 300 node dates | Medium — assumes <!--v:rate-->1.29<!--/-->/day continues; see §3.1 sensitivity |
 | −0.43 pp (−15.9 mAh) per node | Medium — one node observed; assumes later nodes same size |
 | ≥1000 band (4390 mV) | **Low** — extrapolated from the iPhone 13 series |

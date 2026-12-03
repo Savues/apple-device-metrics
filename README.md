@@ -16,11 +16,11 @@ The numbers come from iOS analytics files and the charging log, not from
 marketing material; the scripts that turn those files into the tables below are
 in the repository.
 
-### At a glance (`iphone-01`, latest snapshot <!--v:base_date-->2026-12-02<!--/-->)
+### At a glance (`iphone-01`, latest snapshot <!--v:base_date-->2026-12-03<!--/-->)
 
 | Cycles | NCC | NCC ÷ 3692 | Apple displayed | Voltage target | Usage |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| **<!--v:base_cycle-->228<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.29<!--/--> cycles/day** |
+| **<!--v:base_cycle-->229<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.29<!--/--> cycles/day** |
 
 Next node: 250 cycles → 4460 mV, point estimate ~<!--v:date_next-->2026-12-19<!--/-->, i.e.
 <!--v:date_next_lo-->2026-12-18<!--/--> … <!--v:date_next_hi-->2026-12-22<!--/--> across the usage windows present in the data
@@ -44,7 +44,7 @@ promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 
 | ID | Platform | Data | Coverage |
 |----|----------|------|----------|
-| [`iphone-01`](devices/iphone-01/) | **iPhone 17**, iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->24<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->357<!--/--> charge sessions, 1 voltage reading | charging diary since 2026-09-01, <!--v:span_days-->85<!--/--> days |
+| [`iphone-01`](devices/iphone-01/) | **iPhone 17**, iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->25<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->357<!--/--> charge sessions, 1 voltage reading | charging diary since 2026-09-01, <!--v:span_days-->85<!--/--> days |
 | [`reference-01`](devices/reference-01/) | iOS 17.6.1, 1420 cycles, 3.83V / 2815mAh / 4.45V | single analytics snapshot, reference only | 2026-11-15 |
 | [`reference-02`](devices/reference-02/) | iOS 15.1, 3.83V / 3110mAh / 4.45V | nameplate + one gauge snapshot (2919 cycles, 67%); no `VacVoltageLimit` | 2026-11-15 |
 | [`reference-03`](devices/reference-03/) | **iPhone 17**, iOS 26.7.1, 3.887V / 3692mAh / 4.50V — same nameplate as `iphone-01` | one gauge snapshot at 201 cycles, 4480 mV | 2026-12-01 |
@@ -102,7 +102,7 @@ More devices can be added as sibling directories under `devices/`.
    health figure stayed put. Its landing exactly on the 3692 nameplate was a
    coincidence.
 
-8. The −0.43 pp cliff is 16× the daily noise. <!--v:snap_word_cap-->Twenty-four<!--/--> consecutive snapshots give
+8. The −0.43 pp cliff is 16× the daily noise. <!--v:snap_word_cap-->Twenty-five<!--/--> consecutive snapshots give
    NCC <!--v:ncc_range-->3658–3661<!--/--> mAh (0.027 pp of jitter, rebounds included), while
    `AppleRawMaxCapacity` swings <!--v:raw_range-->47<!--/--> mAh (<!--v:raw_ratio-->47<!--/-->× noisier). That brackets the step to
    cycles 194→200 at 1.50 cycles/day. 11-09 already shows 4480 mV at cycle 200,
@@ -190,8 +190,8 @@ performance-management and optimised-charging behaviour, and nothing about a
 step-down ladder, so every derived claim here is labelled as inference.
 
 The 200-cycle step is confirmed on this phone: `VacVoltageLimit = 4480 mV` at
-exactly `CycleCount = 200` in the 2026-11-09 analytics, and <!--v:further_word-->twenty-three<!--/--> more
-snapshots between <!--v:further_range-->202–228<!--/--> cycles all read 4480 mV. See
+exactly `CycleCount = 200` in the 2026-11-09 analytics, and <!--v:further_word-->twenty-four<!--/--> more
+snapshots between <!--v:further_range-->202–229<!--/--> cycles all read 4480 mV. See
 [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.md).
 iOS keeps only about 7–8 days of analytics, so a pre-200 snapshot at 4500 mV
 cannot be obtained any more. The lifetime peak `MaximumPackVoltage = 4496 mV`
