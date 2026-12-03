@@ -154,15 +154,15 @@ value (4390 mV) is extrapolated.
 ### Predicted upcoming nodes
 
 At the **current measured usage of <!--v:rate-->1.26<!--/--> cycles/day = <!--v:mah_day-->4638<!--/--> mAh/day** (<!--v:span_days-->94<!--/-->-day
-charging diary, cross-checked by <!--v:gauge_n-->22<!--/--> non-stale gauge writes = <!--v:gauge_rate-->1.23<!--/-->/day) from <!--v:base_cycle-->229<!--/-->
+charging diary, cross-checked by <!--v:gauge_n-->22<!--/--> non-stale gauge writes = <!--v:gauge_rate-->1.23<!--/-->/day) from <!--v:base_cycle-->231<!--/-->
 cycles on <!--v:base_date-->2026-12-03<!--/-->. Full forecast with mAh and rate sensitivity:
 [`iphone17-forecast.md`](iphone17-forecast.md).
 
 | Node | Expected date | Expected effect |
 |------|---------------|-----------------|
-| 250 | ~<!--v:date_next-->2026-12-19<!--/--> | another ~−0.43 pp / −15.9 mAh step |
-| 300 | ~<!--v:date_after-->2027-01-28<!--/--> | another ~−0.43 pp / −15.9 mAh step |
-| 1000 | ~<!--v:date_kilo-->2028-08-05<!--/--> | ≥1000 step (extrapolated 4390 mV) |
+| 250 | ~<!--v:date_next-->2026-12-18<!--/--> | another ~−0.43 pp / −15.9 mAh step |
+| 300 | ~<!--v:date_after-->2027-01-26<!--/--> | another ~−0.43 pp / −15.9 mAh step |
+| 1000 | ~<!--v:date_kilo-->2028-08-04<!--/--> | ≥1000 step (extrapolated 4390 mV) |
 
 The earlier 1.51–1.54 cycles/day estimate came from a regression on sparse
 export rows and was inflated by a heavy 30-day stretch; see the sensitivity
@@ -266,7 +266,7 @@ See [`voltage-reading.md`](../devices/iphone-01/voltage-reading.md).
    3824 at cycle 139 and `NCC` follows with a 15 mAh staircase. An earlier
    recalibration at cycle 87 does the same (3865 → 3839). See
    [`bdc-findings.md`](bdc-findings.md) §2.
-4. **Next observable node — cycle 250 (~<!--v:date_next-->2026-12-19<!--/--> at current usage)**: expect
+4. **Next observable node — cycle 250 (~<!--v:date_next-->2026-12-18<!--/--> at current usage)**: expect
    `VacVoltageLimit = 4460 mV` and another ~−0.43 pp / −15.9 mAh step. This is
    fully within reach of the rolling 7-day window.
 5. Meaning of the `hrs_soc` column (always 0) is still unknown — no matching
@@ -281,8 +281,8 @@ See [`voltage-reading.md`](../devices/iphone-01/voltage-reading.md).
 
 ## 6. Bottom line
 
-At <!--v:base_cycle-->229<!--/--> cycles / <!--v:base_health_two-->99.16<!--/-->%, the cell is in excellent condition and is not the
+At <!--v:base_cycle-->231<!--/--> cycles / <!--v:base_health_two-->99.16<!--/-->%, the cell is in excellent condition and is not the
 bottleneck. The November drop is best explained by a cycle-node policy
 adjustment rather than sudden chemical failure. Mid-term linear lifetime
 extrapolation is invalid here; the next verifiable event is the 250-cycle
-node around <!--v:date_next-->2026-12-19<!--/--> (at the measured current usage of <!--v:rate-->1.26<!--/--> cycles/day).
+node around <!--v:date_next-->2026-12-18<!--/--> (at the measured current usage of <!--v:rate-->1.26<!--/--> cycles/day).

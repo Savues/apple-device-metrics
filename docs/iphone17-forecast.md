@@ -21,7 +21,7 @@ Reproduce: `python3 scripts/forecast.py` →
 
 | Parameter | Value | Source on `iphone-01` |
 |-----------|-------|------------------------|
-| Base date / cycle | <!--v:base_date-->2026-12-03<!--/--> / <!--v:base_cycle-->229<!--/--> | <!--v:base_md-->12-03<!--/--> analytics (latest snapshot) |
+| Base date / cycle | <!--v:base_date-->2026-12-03<!--/--> / <!--v:base_cycle-->231<!--/--> | BDC sample at 13:13 (analytics snapshot same day at 229) |
 | Base NCC / health | <!--v:base_ncc-->3661<!--/--> mAh / **<!--v:base_health-->99.160<!--/-->%** | <!--v:base_md-->12-03<!--/--> analytics, `NCC/3692` |
 | Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->25<!--/--> analytics files |
 | Cycle rate (current) | **<!--v:rate-->1.26<!--/--> /day = <!--v:mah_day-->4638<!--/--> mAh/day** | <!--v:span_days-->94<!--/-->-day charging diary (<!--v:charged_sum-->11808<!--/-->% = <!--v:charged_mah-->435,951<!--/--> mAh). Cross-check: <!--v:gauge_n-->22<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→229<!--/--> over <!--v:gauge_span-->23.86<!--/--> days) = <!--v:gauge_rate-->1.23<!--/-->/day by regression; both rely on coulomb counting, so this is not independent |
@@ -56,7 +56,7 @@ health(cycle) = 99.160
               − 0.00476 × days                 (plateau / chemical ageing)
               − 0.43  × (# of future nodes)   (reversible lock-in)
 chemical_only(cycle) = 99.160 − 0.00476 × days
-days = (cycle − 229) / 1.26                 (CURRENT usage)
+days = (cycle − 231) / 1.26                 (CURRENT usage)
 mAh  = pct / 100 × 3692                     (fixed nameplate)
 ```
 
@@ -82,17 +82,17 @@ to fit a curve. Do not assume it follows the blue line.
 
 | Date | Cycles | Voltage | NCC health | **NCC mAh** | Lock-in mAh | Chemical-only mAh |
 |------|--------|---------|-----------|-------------|-------------|-------------------|
-| 2026-12-03 (now) | 229 | 4480 mV | **99.160%** | **3661** | 0 | 3661 |
-| **2026-12-19** | 250 | 4460 mV | **98.651%** | **3642** | 16 | 3658 |
-| **2027-01-28** | 300 | 4440 mV | **98.032%** | **3619** | 32 | 3651 |
-| **2028-08-05** | 1000 | 4390 mV | **94.958%** | **3506** | 48 | **3554** |
+| 2026-12-03 (now) | 231 | 4480 mV | **99.160%** | **3661** | 0 | 3661 |
+| **2026-12-18** | 250 | 4460 mV | **98.659%** | **3643** | 16 | 3658 |
+| **2027-01-26** | 300 | 4440 mV | **98.040%** | **3620** | 32 | 3651 |
+| **2028-08-04** | 1000 | 4390 mV | **94.965%** | **3506** | 48 | **3554** |
 
 <!--/b-->
 
 ![forecast curve](iphone17-forecast.svg)
 
 At 1000 cycles: **NCC ≈ <!--v:ncc_kilo-->3506<!--/--> mAh**, of which **<!--v:lockin_kilo-->48<!--/--> mAh is reversible
-lock-in**; genuine chemical wear is only **<!--v:wear_kilo-->139<!--/--> mAh** (3692 nameplate → <!--v:chem_kilo-->3554<!--/-->, −<!--v:wear_kilo_pct-->3.8<!--/-->%).
+lock-in**; genuine chemical wear is only **<!--v:wear_kilo-->138<!--/--> mAh** (3692 nameplate → <!--v:chem_kilo-->3554<!--/-->, −<!--v:wear_kilo_pct-->3.7<!--/-->%).
 
 **Read it this way**: the blue line falls mainly in **small discrete steps**
 at 250 and 300 cycles, then resumes a very shallow plateau. Between nodes
@@ -108,12 +108,12 @@ health at a given cycle barely changes, but the **dates** move a lot.
 
 | Usage window | cycles/day | mAh/day | 250 node | 1000 node | NCC mAh @1000 |
 |--------------|-----------|---------|----------|-----------|---------------|
-| recent 7 days | 1.14 | 4209 | 2026-12-21 | 2028-10-09 | 3495 |
-| recent 14 days | 1.14 | 4209 | 2026-12-21 | 2028-10-09 | 3495 |
-| independent gauge snapshots (regression) | 1.23 | 4541 | 2026-12-20 | 2028-08-20 | 3503 |
-| **full 94-day diary (primary)** | **1.26** | **4638** | **2026-12-19** | **2028-08-05** | **3506** |
-| recent 30 days | 1.27 | 4689 | 2026-12-19 | 2028-08-01 | 3507 |
-| old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-16 | 2028-04-17 | 3525 |
+| recent 7 days | 1.14 | 4209 | 2026-12-19 | 2028-10-07 | 3495 |
+| recent 14 days | 1.14 | 4209 | 2026-12-19 | 2028-10-07 | 3495 |
+| independent gauge snapshots (regression) | 1.23 | 4541 | 2026-12-18 | 2028-08-19 | 3504 |
+| **full 94-day diary (primary)** | **1.26** | **4638** | **2026-12-18** | **2028-08-04** | **3506** |
+| recent 30 days | 1.27 | 4689 | 2026-12-17 | 2028-07-30 | 3507 |
+| old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-15 | 2028-04-15 | 3526 |
 
 <!--/b-->
 
@@ -153,7 +153,7 @@ The model has **no ageing acceleration term**. That makes
 it optimistic beyond ~500 cycles. Treat everything past 1000 cycles as an
 extrapolation, not a prediction.
 
-Revisit at the 250-cycle node (~<!--v:date_next-->2026-12-19<!--/--> at current usage): one new
+Revisit at the 250-cycle node (~<!--v:date_next-->2026-12-18<!--/--> at current usage): one new
 analytics file will confirm `VacVoltageLimit = 4460 mV`, show whether the
 step is again −0.43 pp / −15.9 mAh, and whether Apple's displayed 101
 finally moves. These are registered in advance in

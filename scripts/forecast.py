@@ -143,6 +143,9 @@ def main():
             "date": BASE_DATE.isoformat(), "cycle": BASE_CYCLE,
             "ncc_mah": BASE_NCC, "health_pct": round(BASE_HEALTH, 3),
             "apple_max_capacity_percent": APPLE_DISPLAY,
+            "source": P["base"]["source"],
+            "analytics_date": P["base"]["analytics_date"],
+            "analytics_cycle": P["base"]["analytics_cycle"],
         },
         "current_usage": {
             "cycles_per_day": CYCLES_PER_DAY,

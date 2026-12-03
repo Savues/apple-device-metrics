@@ -145,7 +145,7 @@ Remaining checks:
    bracketed to ten minutes and lands at cycle **198.5**, so it fires about a
    cycle and a half *before* the node rather than at it. See
    [`bdc-findings.md`](bdc-findings.md) §1.
-2. **Cycle 250 (~<!--v:date_next-->2026-12-19<!--/--> at current usage)**: expect `VacVoltageLimit =
+2. **Cycle 250 (~<!--v:date_next-->2026-12-18<!--/--> at current usage)**: expect `VacVoltageLimit =
    4460` — the next node, fully observable with the rolling window.
 3. ~~**Qmax hypothesis**~~ **Confirmed** from `BDC_Daily`: `Qmax0` drops 3839 →
    3824 at cycle 139, and `NCC` follows with a 15 mAh staircase over six days.
@@ -153,7 +153,7 @@ Remaining checks:
    (3865 → 3839, `NCC` −20 mAh over four days). See
    [`bdc-findings.md`](bdc-findings.md) §2.
 4. Watch for another ~−0.43 pp / −15.9 mAh health step at 250 and 300
-   (~<!--v:date_after-->2027-01-28<!--/-->), with flat plateaus between. See
+   (~<!--v:date_after-->2027-01-26<!--/-->), with flat plateaus between. See
    [`iphone17-forecast.md`](iphone17-forecast.md) for the rate basis.
 
 ## References

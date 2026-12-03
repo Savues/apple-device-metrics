@@ -105,7 +105,14 @@ def derive():
     bdc_rows = list(csv.DictReader(open(bdc_path, newline="", encoding="utf-8")))
     bdc_rows = [r for r in bdc_rows if r.get("TimeStamp") and r.get("CycleCount")]
     bdc_last = date.fromisoformat(bdc_rows[-1]["TimeStamp"][:10])
-    bdc_base = int(bdc_rows[-1]["CycleCount"])
+    bdc_base_cycle = int(bdc_rows[-1]["CycleCount"])
+    bdc_last_row = bdc_rows[-1]
+    bdc_base = {
+        "date": bdc_last_row["TimeStamp"][:10],
+        "cycle": int(bdc_last_row["CycleCount"]),
+        "ncc_mah": int(bdc_last_row["NominalChargeCapacity"]),
+        "health_pct": int(bdc_last_row["NominalChargeCapacity"]) / RATED * 100,
+    }
 
     def bdc_cycle_on(day):
         seen = [int(r["CycleCount"]) for r in bdc_rows if r["TimeStamp"][:10] == day.isoformat()]
@@ -115,7 +122,7 @@ def derive():
         start = bdc_cycle_on(bdc_last - timedelta(days=n))
         if start is None:
             return None
-        return round((bdc_base - start) / n, 2)
+        return round((bdc_base_cycle - start) / n, 2)
 
     # --- usage from independent gauge writes ------------------------------
     ns = non_stale(snaps)
@@ -148,12 +155,20 @@ def derive():
     return {
         "rated_mah": RATED,
         "base": {
-            "date": latest["date"],
-            "cycle": latest["cycle_count"],
-            "ncc_mah": latest["nominal_charge_capacity_mah"],
-            "health_pct": latest["nominal_charge_capacity_mah"] / RATED * 100,
+            # BDC is the primary series: it never expires, it samples twice a
+            # day and it reads the gauge live. The analytics snapshot stays the
+            # source for what BDC does not carry (Apple's displayed percentage,
+            # the gauge write time, the raw capacity estimate).
+            "date": bdc_base["date"] if bdc_base else latest["date"],
+            "cycle": bdc_base["cycle"] if bdc_base else latest["cycle_count"],
+            "ncc_mah": bdc_base["ncc_mah"] if bdc_base else latest["nominal_charge_capacity_mah"],
+            "health_pct": (bdc_base["health_pct"] if bdc_base
+                           else latest["nominal_charge_capacity_mah"] / RATED * 100),
             "apple_display": latest["maximum_capacity_percent_reported"],
             "vac_voltage_limit_mv": latest["vac_voltage_limit_mv"],
+            "source": "bdc" if bdc_base else "analytics",
+            "analytics_cycle": latest["cycle_count"],
+            "analytics_date": latest["date"],
         },
         "snapshot_count": len(snaps),
         "non_stale_snapshot_count": len(ns),
@@ -172,7 +187,7 @@ def derive():
             "diary_recent_14": window(14),
             "diary_recent_30": window(30),
             "bdc_date": bdc_last.isoformat(),
-            "bdc_cycle": bdc_base,
+            "bdc_cycle": bdc_base_cycle,
             "bdc_span_days": (bdc_last - date.fromisoformat(
                 bdc_rows[0]["TimeStamp"][:10])).days,
             "gauge_regression": gauge_rate,

@@ -427,11 +427,15 @@ check("forecast: plateau/step derived from health export",
 check("forecast: plateau uses >=3 non-step export segments",
       P["plateau_segments"] >= 3, str(P["plateau_segments"]))
 latest = snaps[-1]
-check("forecast: base is the latest analytics snapshot",
-      fc["base"]["date"] == latest["date"] and
-      fc["base"]["cycle"] == latest["cycle_count"] and
-      fc["base"]["ncc_mah"] == latest["nominal_charge_capacity_mah"],
-      f"{fc['base']['date']} / {fc['base']['cycle']} / {fc['base']['ncc_mah']}")
+check("forecast: base is the latest BDC sample, with analytics kept alongside",
+      fc["base"]["date"] == P["base"]["date"] and
+      fc["base"]["cycle"] == P["base"]["cycle"] and
+      fc["base"]["ncc_mah"] == P["base"]["ncc_mah"] and
+      fc["base"]["source"] == "bdc" and
+      fc["base"]["analytics_cycle"] == latest["cycle_count"] and
+      fc["base"]["analytics_date"] == latest["date"],
+      f'{fc["base"]["date"]} / {fc["base"]["cycle"]} cycles / {fc["base"]["ncc_mah"]} mAh'
+      f' (analytics {fc["base"]["analytics_date"]} / {fc["base"]["analytics_cycle"]})')
 # Future nodes = the ladder rows the base has not passed yet (last band is
 # the extrapolated >=1000 value, so it is keyed by its lower bound).
 from params import BANDS  # noqa: E402
@@ -493,8 +497,8 @@ check("forecast: CSV is monotonic non-increasing in health",
       all(float(a["ncc_health_pct"]) >= float(b["ncc_health_pct"])
           for a, b in zip(frows, frows[1:])))
 check("forecast: first CSV row matches base",
-      int(frows[0]["cycle"]) == latest["cycle_count"] and
-      float(frows[0]["ncc_mah"]) == float(latest["nominal_charge_capacity_mah"]))
+      int(frows[0]["cycle"]) == P["base"]["cycle"] and
+      float(frows[0]["ncc_mah"]) == float(P["base"]["ncc_mah"]))
 
 print("\n=== docs: marked numbers match the data (sync_docs.py) ===")
 # Every .zh.md must still mirror its English original. The check lives in
