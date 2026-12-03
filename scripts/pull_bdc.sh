@@ -8,8 +8,10 @@
 #                                                # any other device, over the LAN
 #
 # Needs the ish-idevice CLI and an unlocked device on the pairing connection.
-# The capture asks for collectFullLogs=false: about 320 MB and 3 minutes instead
-# of 1.4 GB and 14 minutes, with BatteryBDC and the powerlog databases intact.
+# The capture asks for collectFullLogs=false and streams: the archive is
+# ~324 MB but every battery directory sits inside the first ~53 MB, so it stops
+# reading there. Measured on the iPhone 17: 114 s and 56 MB, against 198 s and
+# 324 MB for a straight download, with identical output.
 #
 # The device keeps BDC data for the life of the install (a flash resets it), so
 # this does not have to run on a schedule to avoid losing history. Powerlog
@@ -53,7 +55,7 @@ if [ -n "$ARCHIVE" ]; then
     [ -f "$ARCHIVE" ] || { echo "no such archive: $ARCHIVE" >&2; exit 1; }
     ish-idevice "$@" battery-archive --archive "$ARCHIVE" "$CACHE"
 else
-    ish-idevice "$@" battery-archive --no-full-logs --timeout "$TIMEOUT" "$CACHE"
+    ish-idevice "$@" battery-archive --stream --timeout "$TIMEOUT" "$CACHE"
 fi
 
 python3 scripts/bdc_digest.py "$CACHE" "$OUT"

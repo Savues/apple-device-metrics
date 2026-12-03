@@ -4,8 +4,10 @@
 
 Apple's battery data collector runs inside the device and keeps its archive
 until the phone is flashed. `scripts/pull_bdc.sh` asks for a sysdiagnose with
-`collectFullLogs=false` and extracts `logs/BatteryBDC/` from it — about 320 MB
-and 3 minutes, with the powerlog databases included in the same archive.
+`collectFullLogs=false` and stops reading as soon as the battery directories are
+past: they sit inside the first ~53 MB of a ~324 MB archive, so the capture
+costs about **56 MB and 114 s** instead of 324 MB and 198 s. The device still
+builds the whole archive; only the transfer shrinks.
 
 ## Files
 

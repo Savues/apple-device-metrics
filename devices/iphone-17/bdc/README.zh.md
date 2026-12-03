@@ -5,8 +5,9 @@
 > 本文为英文原文的中文翻译；数值、字段名与结论以[英文版](README.md)为准。
 
 Apple 的电池数据采集器在设备内部运行，归档一直保留到手机被刷机为止。
-`scripts/pull_bdc.sh` 请求一份 `collectFullLogs=false` 的 sysdiagnose，从中提取
-`logs/BatteryBDC/`——约 320 MB、3 分钟，同一份归档里也含 powerlog 数据库。
+`scripts/pull_bdc.sh` 请求一份 `collectFullLogs=false` 的 sysdiagnose，并在电池目录读完后
+立刻停止：这些目录都落在约 324 MB 归档的前 ~53 MB 内，所以一次采集约 **56 MB、114 秒**，
+而不是 324 MB、198 秒。设备端仍会生成完整归档，省下的只是传输。
 
 ## 文件
 
