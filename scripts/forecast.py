@@ -285,8 +285,8 @@ def write_svg(rows, nodes):
                       for i, (c, v) in enumerate(d["pts"]))
         p.append(f'<path d="{hp}" fill="none" stroke="{d["colour"]}" stroke-width="2" stroke-opacity="0.75"/>')
     p.append(path("chemical_only_pct", "#2a9d55", "5 4"))
-    p.append(path("ncc_health_pct", "#1f6feb"))
-    p.append(f'<circle cx="{X(BASE_CYCLE):.1f}" cy="{Y(BASE_HEALTH):.1f}" r="5" fill="#1f6feb"/>')
+    p.append(path("ncc_health_pct", "#2f6fde"))
+    p.append(f'<circle cx="{X(BASE_CYCLE):.1f}" cy="{Y(BASE_HEALTH):.1f}" r="5" fill="#2f6fde"/>')
     p.append(f'<text x="{X(BASE_CYCLE)+10:.1f}" y="{Y(BASE_HEALTH)-8:.1f}">now {BASE_CYCLE} cyc / {BASE_HEALTH:.3f}% / {BASE_NCC} mAh</text>')
     # Legend sits in the empty lower-left corner: the curves are far above it,
     # while the top-left belongs to the 250/300 node labels (x starts at the base).
@@ -296,7 +296,7 @@ def write_svg(rows, nodes):
         p.append(f'<line x1="{lx}" y1="{yy}" x2="{lx+28}" y2="{yy}" stroke="{d["colour"]}" stroke-width="2" stroke-opacity="0.75"/>')
         p.append(f'<text x="{lx+34}" y="{yy+4}">measured {d["id"]} ({d["n"]} samples)</text>')
     base_y = ly + len(series) * 18
-    p.append(f'<line x1="{lx}" y1="{base_y}" x2="{lx+28}" y2="{base_y}" stroke="#1f6feb" stroke-width="2.5"/>')
+    p.append(f'<line x1="{lx}" y1="{base_y}" x2="{lx+28}" y2="{base_y}" stroke="#2f6fde" stroke-width="2.5"/>')
     p.append(f'<text x="{lx+34}" y="{base_y+4}">iphone-01 NCC forecast (includes reversible lock-in)</text>')
     p.append(f'<line x1="{lx}" y1="{base_y+18}" x2="{lx+28}" y2="{base_y+18}" stroke="#2a9d55" stroke-width="2.5" stroke-dasharray="5 4"/>')
     p.append(f'<text x="{lx+34}" y="{base_y+22}">Chemical ageing only</text>')
