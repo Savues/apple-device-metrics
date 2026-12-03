@@ -22,6 +22,8 @@
     const vars = {
       rated: fmt(D.rated),
       exportrows: String(D.hx.length),
+      bdcrows: String(D.bdc.length),
+      snapshots: String(D.tl.length),
       registered: String(D.pred.predictions[0].registered_at_cycle),
     };
     return v.replace(/\{(\w+)\}/g, (m, k2) => (k2 in vars ? vars[k2] : m));
@@ -55,7 +57,7 @@
   }
   async function load() {
     const get = (f) => fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f); return r; });
-    const [fc, pred, sum, tl, hx, ss, lad] = await Promise.all([
+    const [fc, pred, sum, tl, hx, ss, lad, bdc] = await Promise.all([
       get("iphone17-forecast.json").then((r) => r.json()),
       get("predictions.json").then((r) => r.json()),
       get("charging-summary.json").then((r) => r.json()),
@@ -63,9 +65,10 @@
       get("health-samples.csv").then((r) => r.text()).then(csv),
       get("charging-sessions.csv").then((r) => r.text()).then(csv),
       get("voltage-ladder.json").then((r) => r.json()),
+      get("bdc-daily.csv").then((r) => r.text()).then(csv),
     ]);
     const fcRows = await get("iphone17-forecast.csv").then((r) => r.text()).then(csv);
-    D = { fc, pred, sum, tl, hx, ss, fcRows,
+    D = { fc, pred, sum, tl, hx, ss, fcRows, bdc,
       ladder: lad.bands.map((b) => [b.from, b.mv]), rated: lad.rated_mah };
   }
 
@@ -129,11 +132,18 @@
   }
 
   function history() {
-    // merge sparse export (date, cycle, NCC) with daily analytics
-    const pts = new Map();
-    D.hx.forEach((r) => pts.set(+r.cycle_count, +r.nominal_capacity_mah));
-    D.tl.forEach((r) => pts.set(+r.cycle_count, +r.nominal_charge_capacity_mah));
-    const data = [...pts].sort((a, b) => a[0] - b[0]);
+    // The line is the device's own record (BDC_Daily, twice a day since the
+    // flash); the dots are the daily analytics snapshots, which start four and
+    // a half months later. Both measure the same NCC, so the dots should sit on
+    // the line wherever they overlap.
+    const bdc = D.bdc
+      .filter((r) => r.CycleCount && r.NominalChargeCapacity)
+      .map((r) => [+r.CycleCount, +r.NominalChargeCapacity])
+      .sort((a, b) => a[0] - b[0]);
+    const dots = new Map();
+    D.hx.forEach((r) => dots.set(+r.cycle_count, +r.nominal_capacity_mah));
+    D.tl.forEach((r) => dots.set(+r.cycle_count, +r.nominal_charge_capacity_mah));
+    const data = bdc.length ? bdc : [...dots].sort((a, b) => a[0] - b[0]);
     const [W, H] = size($("#hist")), m = { l: 46, r: 14, t: 14, b: 26 };
     // Domains follow the data: a fixed 3650-3700 window silently clipped the
     // newest points once a voltage step pushed NCC below it.
@@ -161,8 +171,16 @@
       add(s, "text", { x: X(band[0]) + 4, y: m.t + 10, class: "lbl" }, `${band[0]} → ${band[1]} mV`);
     }
     add(s, "path", { d: data.map(([c, v], i) => `${i ? "L" : "M"}${X(c)},${Y(v)}`).join(""),
-      fill: "none", stroke: css("--blue"), "stroke-width": 2.5 });
-    data.forEach(([c, v]) => add(s, "circle", { cx: X(c), cy: Y(v), r: 3.2, fill: css("--blue") }));
+      fill: "none", stroke: css("--blue"), "stroke-width": 1.6, "stroke-opacity": 0.85 });
+    if (bdc.length) {
+      // analytics snapshots on top, so a disagreement is visible rather than hidden
+      [...dots].sort((a, b) => a[0] - b[0]).forEach(([c, v]) => {
+        if (c < x0 || c > x1) return;
+        add(s, "circle", { cx: X(c), cy: Y(v), r: 2.6, fill: css("--amber") });
+      });
+    } else {
+      data.forEach(([c, v]) => add(s, "circle", { cx: X(c), cy: Y(v), r: 3.2, fill: css("--blue") }));
+    }
   }
 
   function facts() {

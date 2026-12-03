@@ -20,6 +20,7 @@ DATA = [
     "devices/iphone-01/analytics-timeline.csv",
     "devices/iphone-01/health-samples.csv",
     "devices/iphone-01/charging-sessions.csv",
+    "devices/iphone-01/bdc/bdc-daily.csv",
 ]
 
 if os.path.isdir(OUT):
