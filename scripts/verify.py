@@ -91,8 +91,17 @@ check("soc delta == charged for all rows", not bad_soc, f"{len(bad_soc)} mismatc
 # If a future import breaks this, every conclusion in
 # docs/shallow-charging-accuracy.md must be re-examined.
 max_soc_end = max(int(r["soc_end"]) for r in sess)
-check("no session reaches a full charge (soc_end <= 81)",
-      max_soc_end <= 81, f"max soc_end={max_soc_end}")
+n_ge80 = sum(1 for r in sess if int(r["soc_end"]) >= 80)
+check("no session comes within 15 pp of a full charge",
+      max_soc_end < 85, f"max soc_end={max_soc_end}")
+# Sessions ending at or above 80% must stay rare, and the tail is tracked
+# explicitly: one session (11-27) ends at 82%, i.e. above an 80% limit, which
+# the "limit caught a late unplug" story does not cover.
+check("sessions at >=80% stay under 6% of the diary",
+      n_ge80 / len(sess) < 0.06, f"{n_ge80}/{len(sess)}")
+check("the 82% outlier is the only one above 81%",
+      sorted(int(r["soc_end"]) for r in sess if int(r["soc_end"]) > 81) == [82],
+      str(sorted(int(r["soc_end"]) for r in sess if int(r["soc_end"]) > 81)))
 check("no session near full (soc_end < 95)",
       all(int(r["soc_end"]) < 95 for r in sess), f"max soc_end={max_soc_end}")
 
@@ -205,8 +214,10 @@ if snaps:
           overlap is not None and
           overlap["nominal_charge_capacity_mah"] ==
           int(export_last["nominal_capacity_mah"]))
-    check("no calibration full charge: all DailyMaxSoc <= 81%",
-          all(s["daily_max_soc_pct"] <= 81 for s in snaps),
+    # Threshold, not a data-derived bound: DailyMaxSoc semantics are uncertain
+    # (see docs/corrections.md §13), so this only guards against a big jump.
+    check("no calibration full charge: all DailyMaxSoc < 85%",
+          all(s["daily_max_soc_pct"] < 85 for s in snaps),
           str(max(s["daily_max_soc_pct"] for s in snaps)))
     check("export/analytics overlap: DailyMinSoc agrees",
           overlap is not None and

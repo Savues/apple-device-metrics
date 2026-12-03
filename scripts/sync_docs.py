@@ -221,6 +221,7 @@ def values():
         "sess_day_max": str(ss["max_sessions_one_day"]),
         "ge80_n": str(len(ge80)),
         "ge80_list": "/".join(map(str, ge80)),
+        "soc_end_max": str(max(ends)),
         "end_mid_n": str(sum(1 for e in ends if 65 <= e <= 81)),
         "top_a": str(top[0][0]),
         "top_a_n": str(top[0][1]),

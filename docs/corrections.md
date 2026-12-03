@@ -272,6 +272,35 @@ The 11-17 analytics file (gauge write 2026-11-16 18:08 UTC) shows cycle
   stale). Pre-registered predictions in `docs/predictions.json` are **not**
   changed: their 12-12…12-28 window already contains 12-16.
 
+## 13. "DailyMaxSoc / DailyMinSoc is the day's SOC range" — not supported (2026-12-03)
+
+Both fields were glossed as the day's range. The mapping came from the field
+name alone; nothing tested it. With the diary now covering 381 sessions through
+2026-12-03, the reading does not survive:
+
+- **No 24-hour window reproduces the values.** Every hour from 00:00 to 23:00
+  was tried as the day boundary against the diary's charge endpoints: exact
+  agreement with `DailyMaxSoc` in 2–4 of 25 files, and the reported maximum sits
+  **7.0–7.6 pp below** the window's highest `soc_end` on average. Gauge-to-gauge
+  intervals are no better (4 of 22).
+- **Single files are impossible under any envelope reading.** The 11-23 file
+  reports `DailyMaxSoc = 41` while the diary records two charges to 75% that
+  day (00:53 and 22:56). The 12-03 file reports 56/52 — a four-point range —
+  nine hours after a 17→75% charge finished on 12-02.
+- The fields must therefore track something the diary cannot see, most
+  plausibly gauge-internal counters sampled at gauge writes rather than a
+  continuous envelope. Their unit, day boundary and update rule are
+  undocumented.
+
+What changes: `ANALYTICS-EVIDENCE.md` no longer calls the pair "day's range";
+`shallow-charging-accuracy.md` keeps them only as weak corroboration. The
+conclusion they were cited for — no full charge inside the window — stands on
+the diary alone: 381 sessions, `soc_end` never above **82%**, 18 pp below full.
+
+Recorded at the same time: one session now ends at **82%**, above the 80% Charge
+Limit. It is listed as unexplained rather than folded into "the limit caught a
+late unplug".
+
 ---
 
 All final numbers in `README.md`, `docs/findings.md` and

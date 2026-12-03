@@ -46,9 +46,10 @@ target:
 A pack cannot reach 4496 mV while the charge target is 4480 mV, so the peak
 was necessarily recorded **before** the step, under the ~4.50 V target.
 
-**When was that peak recorded?** The <!--v:span_days-->85<!--/-->-day charging diary (from 09-01)
-never exceeds **81% SOC** — only 4 sessions reach ≥80% (80/80/80/81) and the
-termination SOC piles up at <!--v:top_a-->69<!--/-->% (<!--v:top_a_n-->46<!--/--> sessions) and <!--v:top_b-->75<!--/-->% (<!--v:top_b_n-->28<!--/--> sessions),
+**When was that peak recorded?** The <!--v:span_days-->94<!--/-->-day charging diary (from 09-01)
+never exceeds **<!--v:soc_end_max-->82<!--/-->% SOC** — <!--v:ge80_n-->5<!--/--> sessions reach ≥80%
+(<!--v:ge80_list-->80/80/80/81/82<!--/-->), one of them above an 80% limit — and the
+termination SOC piles up at <!--v:top_a-->69<!--/-->% (<!--v:top_a_n-->46<!--/--> sessions) and <!--v:top_b-->75<!--/-->% (<!--v:top_b_n-->38<!--/--> sessions),
 consistent with **unplugging before the 80% Charge Limit** (enabled as a
 safety net, as reported). A
 near-full charge is required to reach ~4.50 V, so no session inside the log
@@ -201,9 +202,14 @@ whether the Qmax update coincides with the first drop.
 | `BatteryHealthMetric` | 77 | opaque |
 | `WeightedRa` / `ChemicalWeightedRa` | 75 / 75 | resistance metric |
 | `TotalOperatingTime` | 4928 h | ≈205 days |
-| `DailyMaxSoc` / `DailyMinSoc` | 63 / 39 | day's range |
+| `DailyMaxSoc` / `DailyMinSoc` | 63 / 39 | undocumented gauge counters |
 | `SlowChargingReason` | 0 | no slow-charge flag that day |
 | `BatteryCellDisconnectCount` | 0 | no disconnect |
+`DailyMaxSoc` / `DailyMinSoc` are **not** the day's SOC range: no 24-hour
+window reproduces them against the charging diary (see
+[`../../docs/corrections.md`](../../docs/corrections.md) §13). Treat them as
+undocumented gauge counters.
+
 | `DOFU` | 2026-03-05 | first-use date (not published in CSV) |
 
 `BatteryTimeAtHighSocLast` bins 0–9: `[21, 12, 7, 0, 0, 18, 10, 7, 1, 0]`
