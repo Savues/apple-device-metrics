@@ -69,9 +69,17 @@ Two indirect arguments point at "it stepped":
    samples above 4400 mV sits below cycle 100. That is the shape of a few 20 mV
    steps, though `ChargingVoltage` is a sampled target, not the ceiling itself.
 
-**What would settle it**: `VacVoltageLimit` from before cycle 300. The powerlog
-database in the same sysdiagnose carries the battery-configuration history; this
-capture was taken without `--keep-archive`, so it is not here.
+**What the five-minute telemetry adds**: the SBC family does carry terminal
+voltage, but only from 2025-11-26 (cycle ~500). Inside that window it confirms
+the ceiling independently — on 2026-03-15 the pack sits at 4340 mV from 90% to
+99% while the current tapers from 1585 to 508 mA, a textbook constant-voltage
+phase. Outside that window there is no cell-voltage record at all.
+
+**What would settle it**: `VacVoltageLimit` from before cycle 300, and nothing
+in the archive can supply it — `BDC_OBC`, `BDC_SBC` and `BDC_SmartCharging` all
+rotate at about 13 months, and powerlog rolls on a similar schedule, so the
+early ceiling is gone on this device. The arithmetic above is the strongest
+evidence that will ever exist here.
 
 ## Limits
 
