@@ -156,6 +156,7 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`docs/shallow-charging-accuracy.md`](docs/shallow-charging-accuracy.zh.md) | 满充校准为什么一次也没跑，以及影响哪些读数 |
 | [`docs/corrections.md`](docs/corrections.zh.md) | 分析过程中发现的错误，附当前状态 |
 | [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.zh.md) | analytics 原始字段与已确认的降压阶跃 |
+| [`devices/iphone-01/usage/README.md`](devices/iphone-01/usage/README.md) | 从设备直接读取的按应用用量报告 |
 | `devices/iphone-01/analytics/YYYY-MM-DD.json` | 白名单抽取结果，每天一个文件 |
 | [`devices/iphone-01/analytics-timeline.csv`](devices/iphone-01/analytics-timeline.csv) | 日期 / 循环 / 电压 / 健康度，每份快照一行 |
 | [`docs/charging-summary.json`](docs/charging-summary.json) | 汇总统计 |
@@ -195,9 +196,14 @@ python3 scripts/extract_analytics.py --archive /path/Analytics-A.ips /path/Analy
 `scripts/daily_pull.sh` 把整条链路串起来：它在 `/var/minis/shared/apple-device-metrics`
 维护一份工作副本，依次完成刷新、拉取、导入、校验、推送，没有新数据时只打印 `no new data`。
 它需要从一个 shell 里启动（或由拥有 shell 的 agent 启动）。**iOS 上的快捷指令无法触达这个
-shell**：Shortcuts 没有能在模拟 Linux 里执行命令的动作。`sync_docs.py` 负责重填
-文档里带标记的数字（基点、速率、节点日期、快照数、时间线表），未标记的文字不动，
-新的发现仍然要手写。
+shell**：Shortcuts 没有能在模拟 Linux 里执行命令的动作。
+
+`scripts/pull_usage.sh` 对按应用报告做同样的事：App Store 的启动与前台遥测，加上两类
+microstackshot，一并拷到 `devices/iphone-01/usage/`。同样受设备 7 天限制；那些字段代表
+什么、不代表什么，见该目录的 README。
+
+`sync_docs.py` 负责重填文档里带标记的数字（基点、速率、节点日期、快照数、时间线表），
+未标记的文字不动，新的发现仍然要手写。
 
 每份文件写到 `devices/iphone-01/analytics/<header-date>.json`，`analytics-timeline.csv`
 整体重建，每份快照都会与节点表（4500 / 4480 / 4460 / 4440 / 4390 mV）核对；对不上

@@ -1,0 +1,110 @@
+{
+ "schema": 1,
+ "date": "2026-11-29",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-11-29-000819.ips.gz"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-11-29-000819.ips.gz",
+   "start": 1795840012,
+   "end": 1795882099,
+   "span_hours": 11.69,
+   "events": {
+    "installs": 6,
+    "launches": 17
+   }
+  }
+ ],
+ "total_foreground_seconds": 27087,
+ "total_launches": 200,
+ "apps": {
+  "com.apple.AppStore": {
+   "launches": 1,
+   "foreground_seconds": 18,
+   "events": 1
+  },
+  "com.apple.camera": {
+   "launches": 4,
+   "foreground_seconds": 134,
+   "events": 1
+  },
+  "com.apple.mobilesafari": {
+   "launches": 42,
+   "foreground_seconds": 5087,
+   "events": 1
+  },
+  "com.apple.mobiletimer": {
+   "launches": 1,
+   "foreground_seconds": 11,
+   "events": 1
+  },
+  "com.bilibili.inter": {
+   "launches": 4,
+   "foreground_seconds": 232,
+   "events": 1
+  },
+  "com.gamersky.gamersky": {
+   "launches": 5,
+   "foreground_seconds": 10634,
+   "events": 1
+  },
+  "com.huami.watch": {
+   "launches": 1,
+   "foreground_seconds": 60,
+   "events": 1
+  },
+  "com.openminis.app": {
+   "launches": 27,
+   "foreground_seconds": 2227,
+   "events": 1
+  },
+  "com.ruanmei.ithome": {
+   "launches": 1,
+   "foreground_seconds": 379,
+   "events": 1
+  },
+  "com.ruikq.decar": {
+   "launches": 31,
+   "foreground_seconds": 171,
+   "events": 1
+  },
+  "com.taobao.fleamarket": {
+   "launches": 8,
+   "foreground_seconds": 687,
+   "events": 1
+  },
+  "com.tencent.tim": {
+   "launches": 13,
+   "foreground_seconds": 3229,
+   "events": 1
+  },
+  "com.tencent.xin": {
+   "launches": 18,
+   "foreground_seconds": 3729,
+   "events": 1
+  },
+  "com.xiaomi.mihome": {
+   "launches": 2,
+   "foreground_seconds": 17,
+   "events": 1
+  },
+  "com.xingin.discover": {
+   "launches": 4,
+   "foreground_seconds": 201,
+   "events": 1
+  },
+  "com.xunmeng.ddjinbao": {
+   "launches": 37,
+   "foreground_seconds": 238,
+   "events": 1
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 1,
+   "foreground_seconds": 33,
+   "events": 1
+  }
+ },
+ "resources": []
+}

@@ -1,0 +1,211 @@
+{
+ "schema": 1,
+ "date": "2026-12-01",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "GamerSky.diskwrites_resource-2026-12-01-164908.ips.gz",
+  "WeChat.cpu_resource-2026-12-01-002619.ips.gz",
+  "WeChat.diskwrites_resource-2026-12-01-194543.ips.gz",
+  "xp_amp_app_usage_dnu-2026-12-01-000546.ips.gz",
+  "xp_amp_app_usage_dnu-2026-12-01-121556.ips.gz"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-01-000546.ips.gz",
+   "start": 1796012177,
+   "end": 1796054746,
+   "span_hours": 11.82,
+   "events": {
+    "installs": 4,
+    "launches": 19
+   }
+  },
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-01-121556.ips.gz",
+   "start": 1796054746,
+   "end": 1796098548,
+   "span_hours": 12.17,
+   "events": {
+    "installs": 142,
+    "launches": 17
+   }
+  }
+ ],
+ "total_foreground_seconds": 34951,
+ "total_launches": 185,
+ "apps": {
+  "com.alimama.moon": {
+   "launches": 7,
+   "foreground_seconds": 163,
+   "events": 2
+  },
+  "com.apple.AppStore": {
+   "launches": 1,
+   "foreground_seconds": 13,
+   "events": 2
+  },
+  "com.apple.Maps": {
+   "launches": 3,
+   "foreground_seconds": 214,
+   "events": 2
+  },
+  "com.apple.MobileSMS": {
+   "launches": 3,
+   "foreground_seconds": 303,
+   "events": 2
+  },
+  "com.apple.camera": {
+   "launches": 11,
+   "foreground_seconds": 56,
+   "events": 3
+  },
+  "com.apple.mobilemail": {
+   "launches": 1,
+   "foreground_seconds": 5,
+   "events": 2
+  },
+  "com.apple.mobilesafari": {
+   "launches": 12,
+   "foreground_seconds": 1164,
+   "events": 3
+  },
+  "com.apple.mobileslideshow": {
+   "launches": 6,
+   "foreground_seconds": 289,
+   "events": 2
+  },
+  "com.apple.mobiletimer": {
+   "launches": 1,
+   "foreground_seconds": 5,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 13,
+   "foreground_seconds": 1777,
+   "events": 3
+  },
+  "com.citic.mobile": {
+   "launches": 1,
+   "foreground_seconds": 162,
+   "events": 2
+  },
+  "com.dataoke.union": {
+   "launches": 2,
+   "foreground_seconds": 273,
+   "events": 2
+  },
+  "com.gamersky.gamersky": {
+   "launches": 15,
+   "foreground_seconds": 14294,
+   "events": 2
+  },
+  "com.huami.watch": {
+   "launches": 1,
+   "foreground_seconds": 7,
+   "events": 2
+  },
+  "com.max.xiaoheihe": {
+   "launches": 3,
+   "foreground_seconds": 129,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 23,
+   "foreground_seconds": 3477,
+   "events": 3
+  },
+  "com.ruanmei.ithome": {
+   "launches": 3,
+   "foreground_seconds": 1288,
+   "events": 3
+  },
+  "com.ruikq.decar": {
+   "launches": 1,
+   "foreground_seconds": 6,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 2,
+   "foreground_seconds": 6,
+   "events": 2
+  },
+  "com.taobao.live": {
+   "launches": 1,
+   "foreground_seconds": 66,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 5,
+   "foreground_seconds": 521,
+   "events": 2
+  },
+  "com.taobao.tmall": {
+   "launches": 1,
+   "foreground_seconds": 71,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 27,
+   "foreground_seconds": 1267,
+   "events": 3
+  },
+  "com.tencent.xin": {
+   "launches": 24,
+   "foreground_seconds": 5291,
+   "events": 3
+  },
+  "com.xiaomi.mihome": {
+   "launches": 3,
+   "foreground_seconds": 275,
+   "events": 3
+  },
+  "com.xingin.discover": {
+   "launches": 10,
+   "foreground_seconds": 2995,
+   "events": 3
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 5,
+   "foreground_seconds": 834,
+   "events": 3
+  }
+ },
+ "resources": [
+  {
+   "source": "WeChat.cpu_resource-2026-12-01-002619.ips.gz",
+   "type": "cpu",
+   "app": "WeChat",
+   "bundle_id": "com.tencent.xin",
+   "version": "8.0.80 (8.0.80.34)",
+   "adam_id": "414478124",
+   "duration_ms": 179702,
+   "incident": "09E8D9A4-FA0C-47D2-95EA-2B5BABC40A18",
+   "bug_type": "202",
+   "timestamp": "2026-12-01 00:26:19.00 +0800"
+  },
+  {
+   "source": "GamerSky.diskwrites_resource-2026-12-01-164908.ips.gz",
+   "type": "diskwrites",
+   "app": "GamerSky",
+   "bundle_id": "com.gamersky.gamersky",
+   "version": "6.34.80 (2)",
+   "adam_id": "886118205",
+   "duration_ms": 11420810,
+   "incident": "4BE9B564-9377-4629-BABA-5AD7A422B185",
+   "bug_type": "145",
+   "timestamp": "2026-12-01 16:49:08.00 +0800"
+  },
+  {
+   "source": "WeChat.diskwrites_resource-2026-12-01-194543.ips.gz",
+   "type": "diskwrites",
+   "app": "WeChat",
+   "bundle_id": "com.tencent.xin",
+   "version": "8.0.80 (8.0.80.34)",
+   "adam_id": "414478124",
+   "duration_ms": 23291620,
+   "incident": "241056B9-1148-48CA-AB16-D3D65A38F9CC",
+   "bug_type": "145",
+   "timestamp": "2026-12-01 19:45:43.00 +0800"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "schema": 1,
+ "date": "2026-11-27",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "QQ.diskwrites_resource-2026-11-27-170022.ips.gz",
+  "xp_amp_app_usage_dnu-2026-11-27-000539.ips.gz",
+  "xp_amp_app_usage_dnu-2026-11-27-120909.ips.gz"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-11-27-000539.ips.gz",
+   "start": 1795667349,
+   "end": 1795709139,
+   "span_hours": 11.61,
+   "events": {
+    "launches": 14
+   }
+  },
+  {
+   "source": "xp_amp_app_usage_dnu-2026-11-27-120909.ips.gz",
+   "start": 1795709139,
+   "end": 1795752548,
+   "span_hours": 12.06,
+   "events": {
+    "installs": 142,
+    "launches": 10
+   }
+  }
+ ],
+ "total_foreground_seconds": 25856,
+ "total_launches": 196,
+ "apps": {
+  "com.apple.calculator": {
+   "launches": 2,
+   "foreground_seconds": 98,
+   "events": 2
+  },
+  "com.apple.camera": {
+   "launches": 6,
+   "foreground_seconds": 110,
+   "events": 3
+  },
+  "com.apple.mobilesafari": {
+   "launches": 22,
+   "foreground_seconds": 1689,
+   "events": 3
+  },
+  "com.bilibili.inter": {
+   "launches": 13,
+   "foreground_seconds": 1489,
+   "events": 3
+  },
+  "com.gamersky.gamersky": {
+   "launches": 23,
+   "foreground_seconds": 2832,
+   "events": 2
+  },
+  "com.huami.watch": {
+   "launches": 3,
+   "foreground_seconds": 66,
+   "events": 3
+  },
+  "com.openminis.app": {
+   "launches": 29,
+   "foreground_seconds": 7752,
+   "events": 3
+  },
+  "com.ruanmei.ithome": {
+   "launches": 1,
+   "foreground_seconds": 27,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 5,
+   "foreground_seconds": 626,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 4,
+   "foreground_seconds": 280,
+   "events": 3
+  },
+  "com.tencent.tim": {
+   "launches": 29,
+   "foreground_seconds": 2052,
+   "events": 3
+  },
+  "com.tencent.xin": {
+   "launches": 32,
+   "foreground_seconds": 6020,
+   "events": 3
+  },
+  "com.xiaomi.mihome": {
+   "launches": 3,
+   "foreground_seconds": 89,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 10,
+   "foreground_seconds": 847,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 14,
+   "foreground_seconds": 1879,
+   "events": 3
+  }
+ },
+ "resources": [
+  {
+   "source": "QQ.diskwrites_resource-2026-11-27-170022.ips.gz",
+   "type": "diskwrites",
+   "app": "QQ",
+   "bundle_id": "com.tencent.tim",
+   "version": "4.1.0 (4.1.0.81)",
+   "adam_id": "1175213887",
+   "duration_ms": 60624834,
+   "incident": "812DC220-D154-4F8A-A3CA-92F551BE5F7C",
+   "bug_type": "145",
+   "timestamp": "2026-11-27 17:00:22.00 +0800"
+  }
+ ]
+}

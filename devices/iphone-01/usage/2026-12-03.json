@@ -1,0 +1,211 @@
+{
+ "schema": 1,
+ "date": "2026-12-03",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "Aweme.diskwrites_resource-2026-12-03-131105.ips.gz",
+  "WeChat.diskwrites_resource-2026-12-03-131656.ips.gz",
+  "locationd.diskwrites_resource-2026-12-03-080036.ips.gz",
+  "xp_amp_app_usage_dnu-2026-12-03-001142.ips.gz",
+  "xp_amp_app_usage_dnu-2026-12-03-120254.ips.gz"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-03-001142.ips.gz",
+   "start": 1796184203,
+   "end": 1796227902,
+   "span_hours": 12.14,
+   "events": {
+    "installs": 10,
+    "launches": 21
+   }
+  },
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-03-120254.ips.gz",
+   "start": 1796227902,
+   "end": 1796270573,
+   "span_hours": 11.85,
+   "events": {
+    "installs": 142,
+    "launches": 14
+   }
+  }
+ ],
+ "total_foreground_seconds": 42116,
+ "total_launches": 281,
+ "apps": {
+  "com.alimama.moon": {
+   "launches": 3,
+   "foreground_seconds": 243,
+   "events": 2
+  },
+  "com.alipay.iphoneclient": {
+   "launches": 16,
+   "foreground_seconds": 206,
+   "events": 3
+  },
+  "com.apple.AppStore": {
+   "launches": 1,
+   "foreground_seconds": 14,
+   "events": 2
+  },
+  "com.apple.Health": {
+   "launches": 5,
+   "foreground_seconds": 39,
+   "events": 2
+  },
+  "com.apple.calculator": {
+   "launches": 4,
+   "foreground_seconds": 183,
+   "events": 3
+  },
+  "com.apple.camera": {
+   "launches": 11,
+   "foreground_seconds": 243,
+   "events": 2
+  },
+  "com.apple.mobilesafari": {
+   "launches": 16,
+   "foreground_seconds": 2083,
+   "events": 3
+  },
+  "com.apple.mobiletimer": {
+   "launches": 3,
+   "foreground_seconds": 8,
+   "events": 2
+  },
+  "com.apple.shortcuts": {
+   "launches": 1,
+   "foreground_seconds": 1,
+   "events": 2
+  },
+  "com.bankcomm.Bankcomm": {
+   "launches": 1,
+   "foreground_seconds": 20,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 18,
+   "foreground_seconds": 1228,
+   "events": 3
+  },
+  "com.dataoke.union": {
+   "launches": 8,
+   "foreground_seconds": 293,
+   "events": 2
+  },
+  "com.gamersky.gamersky": {
+   "launches": 16,
+   "foreground_seconds": 18475,
+   "events": 2
+  },
+  "com.hammerandchisel.discord": {
+   "launches": 3,
+   "foreground_seconds": 45,
+   "events": 2
+  },
+  "com.huami.watch": {
+   "launches": 10,
+   "foreground_seconds": 149,
+   "events": 2
+  },
+  "com.ll.btplayer": {
+   "launches": 1,
+   "foreground_seconds": 1,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 22,
+   "foreground_seconds": 7711,
+   "events": 3
+  },
+  "com.ruanmei.ithome": {
+   "launches": 8,
+   "foreground_seconds": 842,
+   "events": 3
+  },
+  "com.ruikq.decar": {
+   "launches": 6,
+   "foreground_seconds": 166,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 1,
+   "foreground_seconds": 1,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 5,
+   "foreground_seconds": 436,
+   "events": 2
+  },
+  "com.taobao.tmall": {
+   "launches": 4,
+   "foreground_seconds": 176,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 30,
+   "foreground_seconds": 1498,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 52,
+   "foreground_seconds": 3171,
+   "events": 3
+  },
+  "com.xiaomi.mihome": {
+   "launches": 3,
+   "foreground_seconds": 29,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 12,
+   "foreground_seconds": 1726,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 21,
+   "foreground_seconds": 3129,
+   "events": 3
+  }
+ },
+ "resources": [
+  {
+   "source": "locationd.diskwrites_resource-2026-12-03-080036.ips.gz",
+   "type": "diskwrites",
+   "app": "locationd",
+   "bundle_id": null,
+   "version": "None (None)",
+   "adam_id": null,
+   "duration_ms": 51323781,
+   "incident": "767B8513-E97D-49DE-887C-7DBB0F9B84C1",
+   "bug_type": "145",
+   "timestamp": "2026-12-03 08:00:36.00 +0800"
+  },
+  {
+   "source": "Aweme.diskwrites_resource-2026-12-03-131105.ips.gz",
+   "type": "diskwrites",
+   "app": "Aweme",
+   "bundle_id": "com.ss.iphone.ugc.Aweme",
+   "version": "41.3.0 (413036)",
+   "adam_id": "1142110895",
+   "duration_ms": 89327,
+   "incident": "BC93B06B-FF58-4780-8605-3E7163A54C3F",
+   "bug_type": "145",
+   "timestamp": "2026-12-03 13:11:05.00 +0800"
+  },
+  {
+   "source": "WeChat.diskwrites_resource-2026-12-03-131656.ips.gz",
+   "type": "diskwrites",
+   "app": "WeChat",
+   "bundle_id": "com.tencent.xin",
+   "version": "8.0.80 (8.0.80.34)",
+   "adam_id": "414478124",
+   "duration_ms": 47312175,
+   "incident": "646E6603-570B-481A-B92E-464E55BE4789",
+   "bug_type": "145",
+   "timestamp": "2026-12-03 13:16:56.00 +0800"
+  }
+ ]
+}

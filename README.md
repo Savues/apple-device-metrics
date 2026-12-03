@@ -174,6 +174,7 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`docs/shallow-charging-accuracy.md`](docs/shallow-charging-accuracy.md) | why the calibration full charge never runs, and what that affects |
 | [`docs/corrections.md`](docs/corrections.md) | errors found during the analysis, with their current status |
 | [`devices/iphone-01/ANALYTICS-EVIDENCE.md`](devices/iphone-01/ANALYTICS-EVIDENCE.md) | raw analytics fields and the confirmed voltage step |
+| [`devices/iphone-01/usage/README.md`](devices/iphone-01/usage/README.md) | per-application usage reports read off the device |
 | `devices/iphone-01/analytics/YYYY-MM-DD.json` | whitelisted extraction, one file per date |
 | [`devices/iphone-01/analytics-timeline.csv`](devices/iphone-01/analytics-timeline.csv) | date / cycle / voltage / health, one row per snapshot |
 | [`docs/charging-summary.json`](docs/charging-summary.json) | computed aggregates |
@@ -221,7 +222,14 @@ and print `no new data` when there is nothing to do. It is meant to be started
 from a shell (or from an agent that has one). A Shortcuts automation cannot
 reach this shell on iOS: Shortcuts has no action that executes commands inside
 the emulated Linux, and the Minis "Send Prompt" action does not count on as a
-scheduler. `sync_docs.py` refills the marked numbers (base, rates, node dates,
+scheduler.
+
+`scripts/pull_usage.sh` does the same for the per-application reports: App Store
+launch and foreground telemetry, plus the two microstackshot families, copied
+into `devices/iphone-01/usage/`. Same 7-day device limit; that directory's
+README says what the fields do and do not mean.
+
+`sync_docs.py` refills the marked numbers (base, rates, node dates,
 snapshot counts, timeline tables) and leaves unmarked prose alone, so new
 findings still need writing by hand.
 

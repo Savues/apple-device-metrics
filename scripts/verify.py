@@ -514,6 +514,43 @@ for readme in ("README.md", "README.zh.md"):
     check(f"{readme}: at-a-glance row is marker-driven",
           all(f"<!--v:{k}-->" in text for k in ("base_cycle", "base_ncc", "base_health_two", "apple", "vac", "rate")))
 
+print("\n=== app usage reports ===")
+USAGE = os.path.join(ROOT, "devices/iphone-01/usage")
+usage_days = sorted(f[:-5] for f in os.listdir(USAGE)
+                    if f.endswith(".json") and f != "catalog.json")
+check("usage: 7 dates archived", usage_days == [f"2026-11-{d}" for d in range(27, 31)]
+      + [f"2026-12-0{d}" for d in range(1, 4)], ", ".join(usage_days))
+usage = {d: json.load(open(os.path.join(USAGE, d + ".json"), encoding="utf-8")) for d in usage_days}
+check("usage: every digest has windows and apps",
+      all(u["windows"] and u["apps"] for u in usage.values()))
+check("usage: totals equal the per-app sums",
+      all(u["total_foreground_seconds"] == sum(a["foreground_seconds"] for a in u["apps"].values())
+          and u["total_launches"] == sum(a["launches"] for a in u["apps"].values())
+          for u in usage.values()))
+check("usage: 2026-12-03 is 42116 s foreground over 281 launches",
+      usage["2026-12-03"]["total_foreground_seconds"] == 42116
+      and usage["2026-12-03"]["total_launches"] == 281,
+      f'{usage["2026-12-03"]["total_foreground_seconds"]} s, '
+      f'{usage["2026-12-03"]["total_launches"]} launches')
+check("usage: 2026-11-27 is 25856 s foreground",
+      usage["2026-11-27"]["total_foreground_seconds"] == 25856)
+spans = [w["span_hours"] for u in usage.values() for w in u["windows"]]
+check("usage: windows are 12 h, one gap day opens with 24 h",
+      11 <= min(spans) and max(spans) > 24 and len(spans) == 13,
+      f"{len(spans)} windows, {min(spans)}-{max(spans)} h")
+catalog = json.load(open(os.path.join(USAGE, "catalog.json"), encoding="utf-8"))
+check("usage: catalog holds 142 applications",
+      len(catalog["apps"]) == 142, str(len(catalog["apps"])))
+check("usage: every catalog entry has an item id and a version",
+      all(a["item_id"] and a["versions"] for a in catalog["apps"].values()))
+check("usage: no raw report reached the repository",
+      not any("resource" in f or f.endswith(".ips") or f.endswith(".ips.gz")
+              for f in os.listdir(USAGE)) and "raw" not in os.listdir(USAGE))
+check("usage: catalog last_seen is the newest digest",
+      catalog["updated"] == usage_days[-1])
+check("usage: foreground stays below a full day on every date",
+      all(u["total_foreground_seconds"] < 86400 for u in usage.values()))
+
 print("\n=== pre-registered predictions ===")
 pr = json.load(open(os.path.join(ROOT, "docs/predictions.json"),
                     encoding="utf-8"))["predictions"]
