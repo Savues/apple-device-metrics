@@ -1,0 +1,32 @@
+{
+  "device_id": "ipad-01",
+  "label": "iPad mini (A17 Pro)",
+  "model": "iPad16,1",
+  "model_note": "RSD product type. The marketing name is inferred from iPad16,1; no serial number is published.",
+  "ios_version_observed": "18.7.3",
+  "setup_date": "2024-11-13",
+  "setup_note": "First BatteryBDC row: 2024-11-13 01:45:28, CycleCount 2, NCC 5162 mAh, MaxCapacityPercent 104.",
+  "gauge_design_capacity_mah": 5015,
+  "gauge_design_source": "BDC_Once, device-reported DesignCapacity",
+  "latest": {
+    "timestamp": "2026-12-03 15:30:39",
+    "cycle_count": 878,
+    "nominal_charge_capacity_mah": 4401,
+    "max_capacity_percent": 86,
+    "qmax0_mah": 4747
+  },
+  "capacity_percent_caveat": "MaxCapacityPercent divides by a denominator that is not the reported DesignCapacity: NCC / MaxCapacityPercent spans 4873 to 5148 mAh across the record, median 4998, against a DesignCapacity of 5015. On this device the field does move with NCC (104 to 86), unlike iphone-01 where the analytics equivalent stayed at 101.",
+  "voltage_platform": {
+    "vac_voltage_limit_mv": 4340,
+    "samples": 2724,
+    "first_seen": "2025-11-15",
+    "note": "Constant 4340 mV across every BDC_OBC sample. On the 4.45 V platform the 300-999 band predicts 4.45 - 3x0.02 - 0.05 = 4.34 V, so this device sits on the same ladder as reference-01."
+  },
+  "data_source": "BatteryBDC from a sysdiagnose captured over the LAN pairing connection; raw archive not kept",
+  "fields_not_published": [
+    "serial number",
+    "UDID",
+    "absolute charge-session timestamps beyond the derived session starts",
+    "app container paths"
+  ]
+}

@@ -23,6 +23,7 @@
       rated: fmt(D.rated),
       exportrows: String(D.hx.length),
       bdcrows: String(D.bdc.length),
+      ipadrows: String((D.series.find((d) => d.id === "ipad-01") || { rows: [] }).rows.length),
       diarydays: String(D.sum.span_days),
       snapshots: String(D.tl.length),
       registered: String(D.pred.predictions[0].registered_at_cycle),
@@ -58,7 +59,7 @@
   }
   async function load() {
     const get = (f) => fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f); return r; });
-    const [fc, pred, sum, tl, hx, ss, lad, bdc, bdcSs] = await Promise.all([
+    const [fc, pred, sum, tl, hx, ss, lad, bdc, bdcSs, deviceList] = await Promise.all([
       get("iphone17-forecast.json").then((r) => r.json()),
       get("predictions.json").then((r) => r.json()),
       get("charging-summary.json").then((r) => r.json()),
@@ -68,9 +69,18 @@
       get("voltage-ladder.json").then((r) => r.json()),
       get("bdc-daily.csv").then((r) => r.text()).then(csv),
       get("bdc-charging-sessions.csv").then((r) => r.text()).then(csv),
+      get("devices.json").then((r) => r.json()),
     ]);
     const fcRows = await get("iphone17-forecast.csv").then((r) => r.text()).then(csv);
-    D = { fc, pred, sum, tl, hx, ss, fcRows, bdc, bdcSs,
+    const series = [];
+    for (const d of deviceList) {
+      const rows = await get(d.file).then((r) => r.text()).then(csv);
+      series.push({ ...d, rows: rows
+        .filter((r) => r.CycleCount && r.NominalChargeCapacity)
+        .map((r) => [+r.CycleCount, +r.NominalChargeCapacity / d.design_mah * 100])
+        .sort((a, b) => a[0] - b[0]) });
+    }
+    D = { fc, pred, sum, tl, hx, ss, fcRows, bdc, bdcSs, series,
       ladder: lad.bands.map((b) => [b.from, b.mv]), rated: lad.rated_mah };
   }
 
@@ -138,22 +148,27 @@
     // flash); the dots are the daily analytics snapshots, which start four and
     // a half months later. Both measure the same NCC, so the dots should sit on
     // the line wherever they overlap.
-    const bdc = D.bdc
-      .filter((r) => r.CycleCount && r.NominalChargeCapacity)
-      .map((r) => [+r.CycleCount, +r.NominalChargeCapacity])
-      .sort((a, b) => a[0] - b[0]);
+    // One line per device, each NCC as a share of that device's design
+    // capacity, because the two sit on different mAh scales.
+    const series = (D.series || []).filter((d) => d.rows.length);
+    const rated = D.rated;
     const dots = new Map();
-    D.hx.forEach((r) => dots.set(+r.cycle_count, +r.nominal_capacity_mah));
-    D.tl.forEach((r) => dots.set(+r.cycle_count, +r.nominal_charge_capacity_mah));
-    const data = bdc.length ? bdc : [...dots].sort((a, b) => a[0] - b[0]);
+    D.hx.forEach((r) => dots.set(+r.cycle_count, +r.nominal_capacity_mah / rated * 100));
+    D.tl.forEach((r) => dots.set(+r.cycle_count, +r.nominal_charge_capacity_mah / rated * 100));
+    const data = series.length ? series[0].rows : [...dots].sort((a, b) => a[0] - b[0]);
     const [W, H] = size($("#hist")), m = { l: 46, r: 14, t: 14, b: 26 };
     // Domains follow the data: a fixed 3650-3700 window silently clipped the
     // newest points once a voltage step pushed NCC below it.
-    const cs = data.map((d) => d[0]), vs = data.map((d) => d[1]);
+    // Domains must span every device, not just the first: ipad-01 runs two
+    // years further along the cycle axis than iphone-01.
+    const all = series.length ? series.flatMap((d) => d.rows) : data;
+    const cs = all.map((d) => d[0]), vs = all.map((d) => d[1]);
     const x0 = Math.min(...cs) - 4, x1 = Math.max(...cs) + 4;
     const lo = Math.min(...vs), hi = Math.max(...vs);
-    const pad = Math.max(4, (hi - lo) * 0.15);
-    const ystep = Math.max(5, Math.ceil((hi - lo + 2 * pad) / 5 / 5) * 5);
+    // Percent scale: a couple of points of padding is plenty, and a fixed
+    // minimum would push a 15-point spread out to a 30-point axis.
+    const pad = Math.max(1, (hi - lo) * 0.08);
+    const ystep = Math.max(1, Math.ceil((hi - lo + 2 * pad) / 5));
     const y0 = Math.floor((lo - pad) / ystep) * ystep;
     const y1 = Math.ceil((hi + pad) / ystep) * ystep;
     const yt = [];
@@ -164,7 +179,7 @@
     const X = (c) => m.l + (c - x0) / (x1 - x0) * (W - m.l - m.r);
     const Y = (v) => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
     const s = svg($("#hist"), W, H);
-    axes(s, W, H, m, yt, (v) => v, xt, (v) => v, X, Y);
+    axes(s, W, H, m, yt, (v) => v + "%", xt, (v) => v, X, Y);
     // Mark the start of the band the device is in now, from the ladder data.
     const band = D.ladder.filter(([c]) => D.fc.base.cycle >= c).pop();
     if (band && band[0] > x0) {
@@ -172,9 +187,11 @@
         stroke: css("--amber"), "stroke-dasharray": "4 4" });
       add(s, "text", { x: X(band[0]) + 4, y: m.t + 10, class: "lbl" }, `${band[0]} → ${band[1]} mV`);
     }
-    add(s, "path", { d: data.map(([c, v], i) => `${i ? "L" : "M"}${X(c)},${Y(v)}`).join(""),
-      fill: "none", stroke: css("--blue"), "stroke-width": 1.6, "stroke-opacity": 0.85 });
-    if (bdc.length) {
+    series.forEach((d) => {
+      add(s, "path", { d: d.rows.map(([c, v], i) => `${i ? "L" : "M"}${X(c)},${Y(v)}`).join(""),
+        fill: "none", stroke: css(d.colour), "stroke-width": 1.6, "stroke-opacity": 0.85 });
+    });
+    if (series.length) {
       // analytics snapshots on top, so a disagreement is visible rather than hidden
       [...dots].sort((a, b) => a[0] - b[0]).forEach(([c, v]) => {
         if (c < x0 || c > x1) return;

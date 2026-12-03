@@ -44,6 +44,7 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
 | [`reference-01`](devices/reference-01/README.zh.md) | iOS 17.6.1，1420 次循环，3.83V / 2815mAh / 4.45V | 单份 analytics 快照，仅作参考 | 2026-11-15 |
 | [`reference-02`](devices/reference-02/README.zh.md) | iOS 15.1，3.83V / 3110mAh / 4.45V | 铭牌 + 一份电量计快照（2919 次循环，67%）；没有 `VacVoltageLimit` | 2026-11-15 |
 | [`reference-03`](devices/reference-03/README.zh.md) | **iPhone 17**，iOS 26.7.1，3.887V / 3692mAh / 4.50V —— 与 `iphone-01` 同铭牌 | 201 次循环时的一份电量计快照，4480 mV | 2026-12-01 |
+| [`ipad-01`](devices/ipad-01/README.zh.md) | **iPad mini (A17 Pro)**，iPadOS 18.7.3，设计容量 5015 mAh，目标 4.34 V | 1,501 条 BDC 日采样 + 1,109 次充电会话，无 analytics 导入 | 2024-11-13 → 2026-12-03 |
 
 前两台参考机是较旧的机器、使用不规律，仅用来核对降压节点表、两种健康度算法和铭牌能量
 算术。`reference-03` 与 `iphone-01` 同型号，是本仓库唯一硬件一致的对照：硬件差异被消除，

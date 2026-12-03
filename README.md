@@ -48,6 +48,7 @@ promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 | [`reference-01`](devices/reference-01/) | iOS 17.6.1, 1420 cycles, 3.83V / 2815mAh / 4.45V | single analytics snapshot, reference only | 2026-11-15 |
 | [`reference-02`](devices/reference-02/) | iOS 15.1, 3.83V / 3110mAh / 4.45V | nameplate + one gauge snapshot (2919 cycles, 67%); no `VacVoltageLimit` | 2026-11-15 |
 | [`reference-03`](devices/reference-03/) | **iPhone 17**, iOS 26.7.1, 3.887V / 3692mAh / 4.50V — same nameplate as `iphone-01` | one gauge snapshot at 201 cycles, 4480 mV | 2026-12-01 |
+| [`ipad-01`](devices/ipad-01/) | **iPad mini (A17 Pro)**, iPadOS 18.7.3, 5015 mAh design, 4.34 V target | 1,501 BDC daily samples + 1,109 charging sessions, no analytics import | 2024-11-13 → 2026-12-03 |
 
 The first two reference phones are older machines with irregular usage. They serve to
 check the voltage-node ladder, the two ways of measuring health, and the

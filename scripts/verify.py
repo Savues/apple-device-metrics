@@ -601,6 +601,36 @@ check("bdc: NCC falls 19 mAh across the cycle-198 to 199 boundary",
       int([r for r in bdc if r["TimeStamp"].startswith("2026-11-06 13:13")][0]["NominalChargeCapacity"])
       - int([r for r in bdc if r["TimeStamp"].startswith("2026-11-07 01:13")][0]["NominalChargeCapacity"]) == 19)
 
+print("\n=== ipad-01 (BDC only) ===")
+ipad = load("devices/ipad-01/bdc/bdc-daily.csv")
+ipad_dev = json.load(open(os.path.join(ROOT, "devices/ipad-01/device.json"), encoding="utf-8"))
+check("ipad: 1501 daily samples", len(ipad) == 1501, str(len(ipad)))
+check("ipad: timestamps unique and ascending",
+      [r["TimeStamp"] for r in ipad] == sorted({r["TimeStamp"] for r in ipad}))
+ipad_cycles = [int(r["CycleCount"]) for r in ipad]
+check("ipad: cycle count never decreases",
+      all(b >= a for a, b in zip(ipad_cycles, ipad_cycles[1:])))
+check("ipad: first sample is 2024-11-13 at cycle 2",
+      ipad[0]["TimeStamp"].startswith("2024-11-13") and int(ipad[0]["CycleCount"]) == 2,
+      ipad[0]["TimeStamp"])
+check("ipad: latest sample is 2026-12-03, cycle 878, 4401 mAh, 86%",
+      ipad[-1]["TimeStamp"].startswith("2026-12-03")
+      and int(ipad[-1]["CycleCount"]) == 878
+      and int(ipad[-1]["NominalChargeCapacity"]) == 4401
+      and int(ipad[-1]["MaxCapacityPercent"]) == 86,
+      ipad[-1]["TimeStamp"])
+check("ipad: device.json latest matches the table",
+      ipad_dev["latest"]["cycle_count"] == 878
+      and ipad_dev["latest"]["nominal_charge_capacity_mah"] == 4401)
+ipad_vac = load("devices/ipad-01/bdc/vac-voltage-limit.csv")
+check("ipad: every BDC_OBC sample reads 4340 mV",
+      {r["VacVoltageLimit"] for r in ipad_vac} == {"4340"}, str(len(ipad_vac)))
+ipad_ch = load("devices/ipad-01/bdc/charging-sessions.csv")
+check("ipad: 1109 charging sessions", len(ipad_ch) == 1109, str(len(ipad_ch)))
+check("ipad: peak power is 13.34 W and the hottest session 40.5 C",
+      abs(max(float(r["peak_w"]) for r in ipad_ch) - 13.34) < 0.01
+      and abs(max(float(r["max_temp_c"]) for r in ipad_ch) - 40.5) < 0.01)
+
 print("\n=== app usage reports ===")
 USAGE = os.path.join(ROOT, "devices/iphone-01/usage")
 usage_days = sorted(f[:-5] for f in os.listdir(USAGE)

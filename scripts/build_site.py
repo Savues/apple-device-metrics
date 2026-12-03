@@ -24,6 +24,7 @@ DATA = [
     # Two files share a basename; rename the BDC one so it does not overwrite
     # the diary copy in data/.
     ("devices/iphone-01/bdc/charging-sessions.csv", "bdc-charging-sessions.csv"),
+    ("devices/ipad-01/bdc/bdc-daily.csv", "ipad-01-bdc-daily.csv"),
 ]
 
 if os.path.isdir(OUT):
@@ -34,6 +35,16 @@ for item in DATA:
     src, dest = item if isinstance(item, tuple) else (item, None)
     name = dest or os.path.basename(src)
     shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, "data", name))
+# Devices the history chart draws, each against its own design capacity so the
+# two curves share one axis.
+devices = []
+for dev_id, design, fname, colour in (
+        ("iphone-01", RATED, "bdc-daily.csv", "--blue"),
+        ("ipad-01", 5015, "ipad-01-bdc-daily.csv", "--green")):
+    devices.append({"id": dev_id, "design_mah": design, "file": fname, "colour": colour})
+with open(os.path.join(OUT, "data", "devices.json"), "w", encoding="utf-8") as f:
+    json.dump(devices, f, indent=2)
+
 # The voltage ladder and the nameplate are derived, not typed into the page:
 # BANDS[i][0] is a band's lower bound, and the ladder step at that node takes
 # the next band's limit (250 -> 4460 mV).
