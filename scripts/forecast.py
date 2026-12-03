@@ -15,6 +15,7 @@ Outputs: docs/iphone17-forecast.{csv,json,svg}
 """
 import csv
 import json
+import math
 import os
 import sys
 from datetime import date, timedelta
@@ -211,46 +212,57 @@ def text_width(s, size=12):
     return w / 1000 * size * 1.06
 
 
-def bdc_history():
-    """The measured NCC curve, twice a day since the flash.
+def device_series():
+    """Measured NCC for every device that publishes BDC, as % of its design.
 
-    Drawn ahead of the forecast so the homepage chart shows what actually
-    happened, not only the projection. Downsampled: 304 points is more than the
-    1000 px canvas can resolve.
+    Two devices sit on different mAh scales, so both are drawn as a share of
+    their own design capacity; the forecast stays iphone-01 only.
     """
-    path = os.path.join(ROOT, "devices", "iphone-01", "bdc", "bdc-daily.csv")
-    if not os.path.exists(path):
-        return [], None, None
-    pts = []
-    with open(path, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r.get("CycleCount") and r.get("NominalChargeCapacity"):
-                pts.append((int(r["CycleCount"]), int(r["NominalChargeCapacity"]) / RATED * 100))
-    pts.sort()
-    keep = [pts[i] for i in range(0, len(pts), max(1, len(pts) // 160))]
-    if pts and keep[-1] != pts[-1]:
-        keep.append(pts[-1])
-    return keep, pts[0][0] if pts else None, len(pts)
+    out = []
+    for dev_id, colour in (("iphone-01", "#2f6fde"), ("ipad-01", "#7b3fe4")):
+        meta_path = os.path.join(ROOT, "devices", dev_id, "device.json")
+        bdc = os.path.join(ROOT, "devices", dev_id, "bdc", "bdc-daily.csv")
+        if not (os.path.exists(meta_path) and os.path.exists(bdc)):
+            continue
+        meta = json.load(open(meta_path, encoding="utf-8"))
+        design = meta.get("gauge_design_capacity_mah") or meta.get("rated_capacity_mah")
+        pts = []
+        with open(bdc, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("CycleCount") and r.get("NominalChargeCapacity"):
+                    pts.append((int(r["CycleCount"]),
+                                int(r["NominalChargeCapacity"]) / design * 100))
+        if not pts:
+            continue
+        pts.sort()
+        keep = [pts[i] for i in range(0, len(pts), max(1, len(pts) // 160))]
+        if keep[-1] != pts[-1]:
+            keep.append(pts[-1])
+        out.append({"id": dev_id, "colour": colour, "pts": keep, "n": len(pts)})
+    return out
 
 
 def write_svg(rows, nodes):
     W, H = 1000, 520
     L, R, T, B = 70, 30, 30, 60
-    hist, hist_from, hist_n = bdc_history()
-    x0, x1, y0, y1 = 0, 1500, 88, 102
+    series = device_series()
+    x0, x1 = 0, 1500
+    lo = min([min(v for _, v in d["pts"]) for d in series] + [min(r["ncc_health_pct"] for r in rows)])
+    hi = max([max(v for _, v in d["pts"]) for d in series] + [max(r["ncc_health_pct"] for r in rows)])
+    y0 = math.floor(lo) - 1
+    y1 = math.ceil(hi) + 1
     X = lambda c: L + (c - x0) / (x1 - x0) * (W - L - R)
     Y = lambda v: T + (y1 - v) / (y1 - y0) * (H - T - B)
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
          '<rect width="100%" height="100%" fill="#fff"/>',
          '<style>text{font:12px -apple-system,Helvetica,Arial,sans-serif;fill:#333}'
          '.grid{stroke:#e8e8e8}.axis{stroke:#999}.node{stroke:#bbb;stroke-dasharray:4 4}</style>']
-    for v in range(88, 103, 2):
+    for v in range(y0, y1 + 1, 2):
         p.append(f'<line class="grid" x1="{L}" y1="{Y(v):.1f}" x2="{W-R}" y2="{Y(v):.1f}"/>')
         p.append(f'<text x="{L-8}" y="{Y(v)+4:.1f}" text-anchor="end">{v}%</text>')
-        p.append(f'<text x="{W-R+4}" y="{Y(v)+4:.1f}" fill="#999">{round(v/100*RATED)}</text>')
     for c in (200, 400, 600, 800, 1000, 1200, 1400):
         p.append(f'<text x="{X(c):.1f}" y="{H-B+20}" text-anchor="middle">{c}</text>')
-    p.append(f'<text x="{(L+W-R)/2:.0f}" y="{H-12}" text-anchor="middle">Cycle count (right axis: mAh)</text>')
+    p.append(f'<text x="{(L+W-R)/2:.0f}" y="{H-12}" text-anchor="middle">Cycle count · NCC as a share of each design capacity</text>')
     placed = []
     for n in sorted(nodes, key=lambda n: n["cycle"]):
         p.append(f'<line class="node" x1="{X(n["cycle"]):.1f}" y1="{T}" x2="{X(n["cycle"]):.1f}" y2="{H-B}"/>')
@@ -268,24 +280,26 @@ def write_svg(rows, nodes):
                        for i, r in enumerate(rows))
         d = f' stroke-dasharray="{dash}"' if dash else ""
         return f'<path d="{pts}" fill="none" stroke="{col}" stroke-width="2.5"{d}/>'
-    if hist:
+    for d in series:
         hp = " ".join(f"{'M' if i == 0 else 'L'}{X(c):.1f},{Y(v):.1f}"
-                      for i, (c, v) in enumerate(hist))
-        p.append(f'<path d="{hp}" fill="none" stroke="#1f6feb" stroke-width="2" stroke-opacity="0.75"/>')
+                      for i, (c, v) in enumerate(d["pts"]))
+        p.append(f'<path d="{hp}" fill="none" stroke="{d["colour"]}" stroke-width="2" stroke-opacity="0.75"/>')
     p.append(path("chemical_only_pct", "#2a9d55", "5 4"))
     p.append(path("ncc_health_pct", "#1f6feb"))
     p.append(f'<circle cx="{X(BASE_CYCLE):.1f}" cy="{Y(BASE_HEALTH):.1f}" r="5" fill="#1f6feb"/>')
     p.append(f'<text x="{X(BASE_CYCLE)+10:.1f}" y="{Y(BASE_HEALTH)-8:.1f}">now {BASE_CYCLE} cyc / {BASE_HEALTH:.3f}% / {BASE_NCC} mAh</text>')
     # Legend sits in the empty lower-left corner: the curves are far above it,
     # while the top-left belongs to the 250/300 node labels (x starts at the base).
-    lx, ly = L + 20, H - B - 60
-    p.append(f'<line x1="{lx}" y1="{ly}" x2="{lx+28}" y2="{ly}" stroke="#1f6feb" stroke-width="2.5"/>')
-    p.append(f'<text x="{lx+34}" y="{ly+4}">NCC (includes reversible lock-in)</text>')
-    p.append(f'<line x1="{lx}" y1="{ly+20}" x2="{lx+28}" y2="{ly+20}" stroke="#2a9d55" stroke-width="2.5" stroke-dasharray="5 4"/>')
-    p.append(f'<text x="{lx+34}" y="{ly+24}">Chemical ageing only (mAh on right axis)</text>')
-    if hist:
-        p.append(f'<line x1="{lx}" y1="{ly+40}" x2="{lx+28}" y2="{ly+40}" stroke="#1f6feb" stroke-width="2" stroke-opacity="0.75"/>')
-        p.append(f'<text x="{lx+34}" y="{ly+44}">measured BDC history ({hist_n} samples)</text>')
+    lx, ly = L + 20, H - B - 96
+    for i, d in enumerate(series):
+        yy = ly + i * 18
+        p.append(f'<line x1="{lx}" y1="{yy}" x2="{lx+28}" y2="{yy}" stroke="{d["colour"]}" stroke-width="2" stroke-opacity="0.75"/>')
+        p.append(f'<text x="{lx+34}" y="{yy+4}">measured {d["id"]} ({d["n"]} samples)</text>')
+    base_y = ly + len(series) * 18
+    p.append(f'<line x1="{lx}" y1="{base_y}" x2="{lx+28}" y2="{base_y}" stroke="#1f6feb" stroke-width="2.5"/>')
+    p.append(f'<text x="{lx+34}" y="{base_y+4}">iphone-01 NCC forecast (includes reversible lock-in)</text>')
+    p.append(f'<line x1="{lx}" y1="{base_y+18}" x2="{lx+28}" y2="{base_y+18}" stroke="#2a9d55" stroke-width="2.5" stroke-dasharray="5 4"/>')
+    p.append(f'<text x="{lx+34}" y="{base_y+22}">Chemical ageing only</text>')
     p.append(f'<text x="{L}" y="{T-10}" font-size="11" fill="#777">At current usage {CYCLES_PER_DAY:.2f} cycles/day = {round(MAH_PER_DAY)} mAh/day. iphone-01 only.</text>')
     p.append('</svg>')
     with open(os.path.join(ROOT, "docs/iphone17-forecast.svg"), "w", encoding="utf-8") as f:

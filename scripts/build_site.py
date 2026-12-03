@@ -40,7 +40,7 @@ for item in DATA:
 devices = []
 for dev_id, fname, colour in (
         ("iphone-01", "bdc-daily.csv", "--blue"),
-        ("ipad-01", "ipad-01-bdc-daily.csv", "--green")):
+        ("ipad-01", "ipad-01-bdc-daily.csv", "--purple")):
     meta = json.load(open(os.path.join(ROOT, "devices", dev_id, "device.json"),
                           encoding="utf-8"))
     design = (meta.get("gauge_design_capacity_mah")

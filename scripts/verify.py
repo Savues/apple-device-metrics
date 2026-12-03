@@ -488,6 +488,8 @@ clashes = [f"{a[4]!r} x {b[4]!r}"
            for i, a in enumerate(labels) for b in labels[i + 1:]
            if a[0] < b[0] + b[2] - 1 and b[0] < a[0] + a[2] - 1
            and a[1] < b[1] + b[3] - 1 and b[1] < a[1] + a[3] - 1]
+check("forecast: the chart draws both measured devices",
+      "measured iphone-01 (304 samples)" in svg and "measured ipad-01 (1501 samples)" in svg)
 check("forecast: chart labels do not overlap",
       not clashes, "; ".join(clashes) if clashes else f"{len(labels)} labels")
 frows = load("docs/iphone17-forecast.csv")

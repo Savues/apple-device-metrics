@@ -29,7 +29,10 @@ Next node: 250 cycles → 4460 mV, point estimate ~<!--v:date_next-->2026-12-18<
 <!--v:date_kilo_lo-->2028-07-30<!--/--> … <!--v:date_kilo_hi-->2028-10-07<!--/-->; treat the single date as a point estimate, not a
 promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 
-<p align="center"><img src="docs/iphone17-forecast.svg" alt="iphone-01 forecast curve" width="760"></p>
+<p align="center"><img src="docs/iphone17-forecast.svg" alt="Measured iphone-01 and ipad-01 curves, plus the iphone-01 forecast" width="760"></p>
+
+*Both measured curves, each as a share of its own design capacity; the forecast
+is `iphone-01` only. `ipad-01` has no forecast — it is BDC-only.*
 
 > Charge Limit on this phone is set to 80% as a fallback, but sessions end
 > before 80% almost every time, so the calibration full charge iOS occasionally runs

@@ -87,7 +87,8 @@ devices/<id>/
    `--out`、`--pairing`、`--host`、`--port`，同一个脚本既能刷回环连接上的手机，
    也能刷局域网上的平板。
 3. 在 `scripts/build_site.py` 的清单里加一项；历史图已经会按设备各画一条线，
-   并各自除以自己 `device.json` 里的设计容量。`ipad-01` 就是现成的例子。
+   并各自除以自己 `device.json` 里的设计容量。`scripts/forecast.py` 会遍历同样的两个设备
+   目录来画 README 那张图，所以两张图会一起收录新设备。`ipad-01` 就是现成的例子。
 4. 完全跳过 `params.py`、`forecast.py`、`sync_docs.py` 与标记命名空间。
 
 这样就能并排看到实测曲线——比较两台手机时，这才是真正有意思的部分——而不必维护第二套预测文档。

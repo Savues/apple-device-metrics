@@ -1,6 +1,6 @@
 :root{
   --bg:#f7f8fa;--card:#fff;--ink:#1d2129;--muted:#5f6670;--line:#e6e8ec;
-  --green:#30a46c;--blue:#2f6fde;--amber:#d08a12;--red:#d64545;--soft:#eef6f1;
+  --green:#30a46c;--blue:#2f6fde;--amber:#d08a12;--purple:#7b3fe4;--red:#d64545;--soft:#eef6f1;
   --radius:14px;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.05);
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }

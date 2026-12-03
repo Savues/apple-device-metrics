@@ -103,7 +103,9 @@ this instead:
    refreshes a phone on the loopback connection and a tablet over the LAN.
 3. Add one entry to the manifest in `scripts/build_site.py`; the history chart
    already draws one line per device, each against its own `device.json`
-   design capacity. `ipad-01` is the worked example.
+   design capacity. `scripts/forecast.py` walks the same two device
+   directories for the README chart, so both images pick the device up
+   together. `ipad-01` is the worked example.
 4. Skip `params.py`, `forecast.py`, `sync_docs.py` and the marker namespace
    entirely.
 

@@ -27,7 +27,9 @@ analytics 文件和充电日志，不来自宣传材料；把这些文件变成�
 <!--v:date_kilo_lo-->2028-07-30<!--/--> … <!--v:date_kilo_hi-->2028-10-07<!--/-->。单个日期只是点估计，不是承诺
 （见 [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md)）。
 
-<p align="center"><img src="docs/iphone17-forecast.svg" alt="iphone-01 预测曲线" width="760"></p>
+<p align="center"><img src="docs/iphone17-forecast.svg" alt="iphone-01 与 ipad-01 的实测曲线，以及 iphone-01 的预测" width="760"></p>
+
+*两条实测曲线各自按本机设计容量归一；预测只有 `iphone-01`。`ipad-01` 没有预测——它只有 BDC。*
 
 > 这台机器的充电上限（Charge Limit）设在 80% 兜底，但几乎每次充电都在 80% 之前结束，
 > 所以苹果偶尔进行的满充校准，在这 <!--v:span_days-->94<!--/--> 天里一次也没轮到。依赖循环次数的结论（降压节点、预测）
