@@ -231,10 +231,11 @@ aggregated files are fine as long as those records are present. The header
 timestamp determines the archive filename — no manual naming needed.
 
 **Retention limit**: iOS keeps only about 7 days of analytics. The <!--v:snap_word-->twenty-five<!--/-->
-files archived here (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-03<!--/-->) are the complete obtainable window. No
-pre-200 snapshot exists, so a direct `VacVoltageLimit = 4500 mV` reading is
-unobtainable; see §1.1 for the indirect evidence that replaces it. Snapshots
-near cycle 138 (the Qmax hypothesis) are likewise out of reach.
+files archived here (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-03<!--/-->) are the complete obtainable *analytics*
+window. No pre-200 analytics snapshot exists, and none near cycle 138 either;
+both gaps are covered by the BatteryBDC archive instead (`BDC_OBC` for the
+4500 mV period, `BDC_Daily` for the `Qmax0` step at cycle 139). See §1.1 and
+[`docs/bdc-findings.md`](../../docs/bdc-findings.md).
 
 Still worth sending as new files appear:
 
@@ -326,8 +327,8 @@ does not fail on) consecutive files with identical battery state.
 actually written rather than when the file was generated.
 
 - A snapshot from 11-06 … 11-08 would show 4500 mV, but iOS retains only
-  ~7–8 days of analytics, so none is obtainable. See §1.1 for the indirect
-  evidence that substitutes for it.
+  ~7–8 days of analytics. `BDC_OBC` covers that window directly and puts the
+  switch at 2026-11-06 19:42.
 
 **Noise scale.** Over the <!--v:snap_word-->twenty-five<!--/--> archived files NCC varies by only **1 mAh =
 0.027 pp** (including a +1 mAh rebound), while `AppleRawMaxCapacity` swings
