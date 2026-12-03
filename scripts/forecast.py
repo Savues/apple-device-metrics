@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""iphone-17-only battery curve forecast, using CURRENT daily usage and mAh.
+"""iPhone 17-only battery curve forecast, using CURRENT daily usage and mAh.
 
 Scope: forecast from the main device's own data only, at its present daily
 usage, and report real mAh (not just percentages). The two other reference
@@ -25,7 +25,7 @@ from params import NODES, FIRST_BAND_MV, RATED, ROOT, derive  # noqa: E402
 
 P = derive()
 
-# --- measured on iphone-17 only --------------------------------------------
+# --- measured on the iPhone 17 only --------------------------------------------
 BASE_DATE = date.fromisoformat(P["base"]["date"])
 BASE_CYCLE = P["base"]["cycle"]
 BASE_NCC = P["base"]["ncc_mah"]
@@ -137,7 +137,7 @@ def main():
         })
 
     params = {
-        "scope": "iphone-17 ONLY. Other reference devices excluded from fitting.",
+        "scope": "iPhone 17 ONLY. Other reference devices excluded from fitting.",
         "answers": "current daily usage from the charging diary; all capacities in mAh, not only percentages.",
         "generated_from": "scripts/params.py (derived from published CSV/JSON; no hand-entered constants)",
         "base": {
@@ -216,7 +216,7 @@ def device_series():
     """Measured NCC for every device that publishes BDC, as % of its design.
 
     Two devices sit on different mAh scales, so both are drawn as a share of
-    their own design capacity; the forecast stays iphone-17 only.
+    their own design capacity; the forecast stays iPhone 17 only.
     """
     out = []
     for dev_id, colour in (("iphone-17", "#2f6fde"), ("ipad-mini-a17pro", "#7b3fe4")):

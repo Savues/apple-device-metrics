@@ -11,8 +11,9 @@
 
 </div>
 
-Battery and charging measurements from three iPhones, published de-identified.
-The numbers come from iOS analytics files and the charging log, not from
+Battery and charging measurements from an iPhone 17 and an iPad mini, plus
+three single-snapshot reference devices, published de-identified. The numbers
+come from iOS analytics files, BatteryBDC archives and a charging log, not from
 marketing material; the scripts that turn those files into the tables below are
 in the repository.
 
@@ -55,9 +56,9 @@ is iPhone 17 only. `ipad-mini-a17pro` has no forecast — it is BDC-only.*
 
 The first two reference phones are older machines with irregular usage. They serve to
 check the voltage-node ladder, the two ways of measuring health, and the
-nameplate energy arithmetic. `reference-03` is the same model as `iphone-17`, so it
+nameplate energy arithmetic. `reference-03` is the same model as the primary iPhone 17, so it
 is the only comparison here where the hardware cancels out and only device history
-remains — at matching cycles both sit on the same 4480 mV rung. They never enter `iphone-17`'s statistics or its forecast. The one
+remains — at matching cycles both sit on the same 4480 mV rung. They never enter the primary device's statistics or its forecast. The one
 place they show up as data is the cross-device anchors in
 [`docs/lifetime-projection.md`](docs/lifetime-projection.md), where they are
 labelled as reference points.
@@ -168,7 +169,7 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`docs/iphone17-forecast.md`](docs/iphone17-forecast.md) | iPhone 17-only curve at current usage (<!--v:rate-->1.26<!--/--> cycles/day = <!--v:mah_day-->4638<!--/--> mAh/day) |
 | `docs/iphone17-forecast.csv` / `.json` / `.svg` | forecast data and chart |
 | [`docs/voltage-capacity-experiment.json`](docs/voltage-capacity-experiment.json) | A/B measurement: voltage limit vs reported capacity |
-| [`scripts/forecast.py`](scripts/forecast.py) | regenerates the iphone-17-only forecast |
+| [`scripts/forecast.py`](scripts/forecast.py) | regenerates the iPhone 17-only forecast |
 | [`scripts/params.py`](scripts/params.py) | derives every forecast parameter from the published data |
 | [`scripts/update.sh`](scripts/update.sh) | import → timeline → forecast → doc sync → verify |
 | [`scripts/sync_docs.py`](scripts/sync_docs.py) | refills the marked numbers in the docs (`<!--v:KEY-->…<!--/-->`, `<!--b:KEY-->…<!--/b-->`); `--check` runs inside `verify.py` |

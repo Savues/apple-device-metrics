@@ -92,7 +92,7 @@ charge-voltage target at 200 / 250 / 300 / 1000 cycles by 0.02 V each
 (0.05 V at ≥1000), which reduces the chargeable capacity and is reflected in
 the reported health figure.
 
-**Confirmed on this device**: `iphone-17` is an **iPhone 17** (model family
+**Confirmed on this device**: the primary device is an **iPhone 17** (model family
 confirmed, exact variant unknown), so the iPhone 17 series table is the applicable
 one rather than a coincidental voltage match. The 2026-11-09 analytics
 file reports `last_value_VacVoltageLimit = 4480 mV` at

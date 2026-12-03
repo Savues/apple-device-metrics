@@ -1,5 +1,5 @@
 {
-  "scope": "iphone-17 ONLY. Other reference devices excluded from fitting.",
+  "scope": "iPhone 17 ONLY. Other reference devices excluded from fitting.",
   "answers": "current daily usage from the charging diary; all capacities in mAh, not only percentages.",
   "generated_from": "scripts/params.py (derived from published CSV/JSON; no hand-entered constants)",
   "base": {
