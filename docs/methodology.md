@@ -157,7 +157,8 @@ Source-log integrity: <!--v:sessions-->381<!--/-->/<!--v:sessions-->381<!--/--> 
   final analysis — the curve is steep near full charge. An earlier linear
   estimate of 4.132 V at 70% was wrong (see `corrections.md`).
 - **Retention ceiling**: iOS keeps only ~7–8 days of daily analytics. The
-  archive (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-03<!--/-->) is the complete obtainable window; no pre-200 or
-  ~138-cycle snapshot exists. A direct 4500 mV reading and the exact step
-  timestamp are unrecoverable. The lifetime `MaximumPackVoltage = 4496 mV`
-  is used as indirect evidence of the earlier ceiling instead.
+  archive (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-03<!--/-->) is the complete obtainable *analytics* window; no
+  pre-200 or ~138-cycle snapshot exists there. Both gaps are covered from the
+  BatteryBDC archive instead: `BDC_OBC` gives the 4500 mV period and dates the
+  step to cycle 198.5, and `BDC_Daily` shows the `Qmax0` change at cycle 139.
+  See [`bdc-findings.md`](bdc-findings.md).

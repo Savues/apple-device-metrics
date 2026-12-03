@@ -53,8 +53,9 @@ validated in **both directions** from a known nameplate, not merely
 back-projected.
 
 On `iphone-01` the same arithmetic holds with its 4.50 V nameplate:
-4.50 → 4.48 V at cycle 200, matching the measured 4480 mV at exactly
-`CycleCount = 200`, and 4496 mV lifetime peak sits just below 4500 mV.
+4.50 → 4.48 V at cycle 198.5 — the transition the BatteryBDC archive brackets
+to ten minutes — with 4480 mV already read at `CycleCount = 200`, and a
+4496 mV lifetime peak just below 4500 mV.
 
 **Two nameplates, two independent iOS versions, two cell platforms, one
 consistent step table.** This substantially strengthens the −0.02 V /
