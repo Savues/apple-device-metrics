@@ -48,6 +48,31 @@ Source: a sysdiagnose captured over the LAN pairing connection
    reported `DesignCapacity` of 5015. Like `DailyMaxSoc` on the phone, this is
    an internal ratio whose scaling is not documented.
 
+## Did this device step its voltage down?
+
+Probably yes, but this archive cannot show the transitions. `VacVoltageLimit`
+is the only field that carries the ceiling, and the 2,724 `BDC_OBC` samples that
+hold it start at **cycle 477** (2025-11-15) and run to cycle 878. Every one reads
+**4340 mV**. A constant value across 400 cycles inside a single band is what the
+ladder predicts whether or not the device stepped earlier, so the observation
+neither confirms nor refutes a step-down.
+
+Two indirect arguments point at "it stepped":
+
+1. **The arithmetic lands on a rung.** 4340 mV is exactly 4400 − 3×0.02, the
+   300–999 rung of a 4.40 V platform. On a 4.45 V platform the same rung would
+   read 4390 mV, and 4340 mV would require the extra −0.05 V that only applies at
+   1000 cycles — not at 878.
+2. **The charging voltage envelope falls.** The daily maximum of
+   `ChargingVoltage` is 4419 mV over cycles 0–99, 4381 mV over 100–199, 4363 mV
+   over 200–299 and at or below 4340 mV after cycle 500. Every one of the seven
+   samples above 4400 mV sits below cycle 100. That is the shape of a few 20 mV
+   steps, though `ChargingVoltage` is a sampled target, not the ceiling itself.
+
+**What would settle it**: `VacVoltageLimit` from before cycle 300. The powerlog
+database in the same sysdiagnose carries the battery-configuration history; this
+capture was taken without `--keep-archive`, so it is not here.
+
 ## Limits
 
 - BDC only: no `AppleRawMaxCapacity`, no daily temperature aggregate, no gauge
