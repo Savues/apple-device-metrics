@@ -270,6 +270,11 @@ def values():
             f"{dev}:ncc_lo": str(dp["bdc"]["ncc_lo"]),
             f"{dev}:ncc_hi": str(dp["bdc"]["ncc_hi"]),
             f"{dev}:vac": " → ".join(reversed(dp["bdc"]["vac"])),
+            f"{dev}:bdc_sessions": str(dp["bdc"]["sessions"]),
+            f"{dev}:bdc_hours": str(dp["bdc"]["hours"]),
+            f"{dev}:bdc_avg_min": str(dp["bdc"]["avg_min"]),
+            f"{dev}:peak_w": str(dp["bdc"]["peak_w"]),
+            f"{dev}:max_temp": str(dp["bdc"]["max_temp_c"]),
         })
     return v, blocks(P, fc)
 

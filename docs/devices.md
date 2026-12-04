@@ -27,6 +27,23 @@ Both curves are drawn on the site and in the README chart as a share of each
 device's own design capacity, because 3692 mAh and 5015 mAh do not share a
 scale.
 
+## Charging, per device
+
+The BDC charging record covers both devices, so the behaviour numbers below are
+measured rather than transcribed.
+
+| | iPhone 17 | iPad mini (A17 Pro) |
+|---|---:|---:|
+| Sessions | <!--v:iphone-17:bdc_sessions-->503<!--/--> | <!--v:ipad-mini-a17pro:bdc_sessions-->1109<!--/--> |
+| Total time on the charger | <!--v:iphone-17:bdc_hours-->183.4<!--/--> h | <!--v:ipad-mini-a17pro:bdc_hours-->646.8<!--/--> h |
+| Mean session | <!--v:iphone-17:bdc_avg_min-->21.9<!--/--> min | <!--v:ipad-mini-a17pro:bdc_avg_min-->35.0<!--/--> min |
+| Peak power | <!--v:iphone-17:peak_w-->24.74<!--/--> W | <!--v:ipad-mini-a17pro:peak_w-->13.34<!--/--> W |
+| Hottest session | <!--v:iphone-17:max_temp-->49.29<!--/--> °C | <!--v:ipad-mini-a17pro:max_temp-->40.5<!--/--> °C |
+
+The phone charges twice as fast and runs hotter; the tablet spends far more
+time plugged in. Neither figure is a battery-health input here — it is a
+behaviour record.
+
 ## What each source is for
 
 `bdc/` is the primary series. It starts at the flash date, survives reboots and

@@ -142,8 +142,18 @@ def derive(device_id=DEFAULT_DEVICE):
     bdc_ncc = [int(r["NominalChargeCapacity"]) for r in bdc_rows if r.get("NominalChargeCapacity")]
     vac_path = os.path.join(device_dir(device_id), "bdc", "vac-voltage-limit.csv")
     vac_vals = sorted({r["VacVoltageLimit"] for r in _csv(vac_path)}) if os.path.exists(vac_path) else []
+    chg_path = os.path.join(device_dir(device_id), "bdc", "charging-sessions.csv")
+    chg = _csv(chg_path) if os.path.exists(chg_path) else []
+    peaks = [float(r["peak_w"]) for r in chg if r.get("peak_w")]
+    temps = [float(r["max_temp_c"]) for r in chg if r.get("max_temp_c")]
+    mins = [int(r["minutes"]) for r in chg if r.get("minutes")]
     bdc_stats = {
         "rows": len(bdc_rows),
+        "sessions": len(chg),
+        "hours": round(sum(mins) / 60, 1) if mins else None,
+        "avg_min": round(sum(mins) / len(mins), 1) if mins else None,
+        "peak_w": round(max(peaks), 2) if peaks else None,
+        "max_temp_c": round(max(temps), 2) if temps else None,
         "first": bdc_rows[0]["TimeStamp"][:10],
         "ncc_lo": min(bdc_ncc) if bdc_ncc else None,
         "ncc_hi": max(bdc_ncc) if bdc_ncc else None,
