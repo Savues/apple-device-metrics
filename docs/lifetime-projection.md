@@ -97,7 +97,7 @@ long-term degradation — that is why the 0.0165 %/day extrapolation was
 withdrawn — but the "concavity" must not be interpreted as a pure ageing
 law either.
 
-At **<!--v:rate-->1.26<!--/--> cycles/day** from <!--v:base_cycle-->231<!--/--> cycles on <!--v:base_date-->2026-12-03<!--/--> (this document is
+At **<!--v:rate-->1.26<!--/--> cycles/day** from <!--v:base_cycle-->232<!--/--> cycles on <!--v:base_date-->2026-12-04<!--/--> (this document is
 general context, not the iPhone 17 forecast — see
 [`iphone17-forecast.md`](iphone17-forecast.md) for that):
 
@@ -193,7 +193,7 @@ gives dramatically more cycles).
 **Bottom line: the observed behaviour is protective, not deteriorating.**
 The step-down costs a few percent of runtime per charge and buys a flatter
 ageing curve; most of the *displayed* health loss is reversible lock-in, not
-wear. At <!--v:base_cycle-->231<!--/--> cycles / <!--v:base_health_two-->99.16<!--/-->% (NCC ratio) / <!--v:apple-->101<!--/--> (Apple health), the battery
+wear. At <!--v:base_cycle-->232<!--/--> cycles / <!--v:base_health_two-->99.16<!--/-->% (NCC ratio) / <!--v:apple-->101<!--/--> (Apple health), the battery
 is in excellent condition and is not the limiting factor for the device's
 useful life. The official 1000-cycle / 80% number should be read as a
 displayed-value commitment, not a prediction of when the cell is worn out.

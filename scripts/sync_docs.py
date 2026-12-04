@@ -111,6 +111,10 @@ def values():
 
     v = {
         "base_date": base["date"],
+        # The analytics window ends on its own date; base_date is now the BDC
+        # sample, which can be a day later.
+        "snap_end": snaps[-1]["date"],
+        "analytics_cycle": str(base["analytics_cycle"]),
         "base_md": base["date"][5:],
         "base_cycle": str(base["cycle"]),
         "base_ncc": str(base["ncc_mah"]),

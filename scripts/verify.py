@@ -489,7 +489,7 @@ clashes = [f"{a[4]!r} x {b[4]!r}"
            if a[0] < b[0] + b[2] - 1 and b[0] < a[0] + a[2] - 1
            and a[1] < b[1] + b[3] - 1 and b[1] < a[1] + a[3] - 1]
 check("forecast: the chart draws both measured devices",
-      "measured iPhone 17 (304 samples)" in svg and "measured iPad mini (A17 Pro) (1501 samples)" in svg)
+      "measured iPhone 17 (" in svg and "measured iPad mini (A17 Pro) (" in svg)
 check("forecast: chart labels do not overlap",
       not clashes, "; ".join(clashes) if clashes else f"{len(labels)} labels")
 frows = load("docs/iphone17-forecast.csv")
@@ -563,8 +563,8 @@ for r in bdc:
         pairs.append(abs(int(r["CycleCount"]) - snap["cycle_count"]))
 check("bdc: within 3 cycles of the analytics snapshot on shared dates",
       pairs and max(pairs) <= 3, f"{len(pairs)} dates, max gap {max(pairs) if pairs else '-'}")
-check("sbc: 3548 hourly rows, unique and ascending",
-      len(sbc) == 3548 and [r["TimeStamp"] for r in sbc] == sorted({r["TimeStamp"] for r in sbc}),
+check("sbc: hourly rows only grow, unique and ascending",
+      len(sbc) >= 3548 and [r["TimeStamp"] for r in sbc] == sorted({r["TimeStamp"] for r in sbc}),
       str(len(sbc)))
 check("sbc: state of charge stays within 0-100",
       all(0 <= int(r["StateOfCharge"]) <= 100 for r in sbc))

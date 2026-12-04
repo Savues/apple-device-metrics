@@ -40,7 +40,7 @@ Consequences:
   only 3659 → 3660 (+1 mAh, a rebound) — the two gauges are independent.
 - Therefore the −0.43 pp drop is a real **−16 mAh** reduction in reported
   nominal capacity (3675→3659), not an artefact of a moving denominator or
-  rounding noise. <!--v:snap_word_cap-->Twenty-five<!--/--> consecutive analytics snapshots (<!--v:first_md-->11-09<!--/-->…<!--v:base_md-->12-03<!--/-->,
+  rounding noise. <!--v:snap_word_cap-->Twenty-five<!--/--> consecutive analytics snapshots (<!--v:first_md-->11-09<!--/-->…<!--v:base_md-->12-04<!--/-->,
   cycles <!--v:cycle_list-->200/202/203/203/205/207/208/209/212/212/213/215/216/217/219/220/220/222/223/224/225/226/227/228/229<!--/-->) all report NCC <!--v:ncc_range-->3658–3661<!--/-->, so the drop
   is bracketed to **cycles 194 → 200** — 6 cycles over 4 days (1.50
   cycles/day). **The 11-09 file shows `VacVoltageLimit = 4480 mV` at cycle
@@ -154,8 +154,8 @@ value (4390 mV) is extrapolated.
 ### Predicted upcoming nodes
 
 At the **current measured usage of <!--v:rate-->1.26<!--/--> cycles/day = <!--v:mah_day-->4638<!--/--> mAh/day** (<!--v:span_days-->94<!--/-->-day
-charging diary, cross-checked by <!--v:gauge_n-->22<!--/--> non-stale gauge writes = <!--v:gauge_rate-->1.23<!--/-->/day) from <!--v:base_cycle-->231<!--/-->
-cycles on <!--v:base_date-->2026-12-03<!--/-->. Full forecast with mAh and rate sensitivity:
+charging diary, cross-checked by <!--v:gauge_n-->22<!--/--> non-stale gauge writes = <!--v:gauge_rate-->1.23<!--/-->/day) from <!--v:base_cycle-->232<!--/-->
+cycles on <!--v:base_date-->2026-12-04<!--/-->. Full forecast with mAh and rate sensitivity:
 [`iphone17-forecast.md`](iphone17-forecast.md).
 
 | Node | Expected date | Expected effect |
@@ -281,7 +281,7 @@ See [`voltage-reading.md`](../devices/iphone-17/voltage-reading.md).
 
 ## 6. Bottom line
 
-At <!--v:base_cycle-->231<!--/--> cycles / <!--v:base_health_two-->99.16<!--/-->%, the cell is in excellent condition and is not the
+At <!--v:base_cycle-->232<!--/--> cycles / <!--v:base_health_two-->99.16<!--/-->%, the cell is in excellent condition and is not the
 bottleneck. The November drop is best explained by a cycle-node policy
 adjustment rather than sudden chemical failure. Mid-term linear lifetime
 extrapolation is invalid here; the next verifiable event is the 250-cycle

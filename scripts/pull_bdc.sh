@@ -20,6 +20,7 @@ set -eu
 cd "$(dirname "$0")/.."
 
 CACHE="${ADM_BDC_CACHE:-/var/minis/shared/battery-cache}"
+CACHE_SET=0
 TIMEOUT="${ADM_BDC_TIMEOUT:-900}"
 OUT="devices/iphone-17/bdc"
 ARCHIVE=""
@@ -31,13 +32,20 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --archive) ARCHIVE="$2"; shift 2 ;;
         --out) OUT="$2"; shift 2 ;;
-        --cache) CACHE="$2"; shift 2 ;;
+        --cache) CACHE="$2"; CACHE_SET=1; shift 2 ;;
         --pairing) PAIRING="$2"; shift 2 ;;
         --host) HOST="$2"; shift 2 ;;
         --port) PORT="$2"; shift 2 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
 done
+
+# The default cache holds the iPhone 17's raw files. Pointing --out at another
+# device without a cache of its own would merge the two on the next digest.
+if [ "$OUT" != "devices/iphone-17/bdc" ] && [ "$CACHE_SET" -eq 0 ]; then
+    echo "--out <dir> also needs --cache <dir>; the default cache belongs to the iPhone 17" >&2
+    exit 2
+fi
 
 set --
 if [ -n "$PAIRING" ]; then set -- "$@" --pairing "$PAIRING"; fi

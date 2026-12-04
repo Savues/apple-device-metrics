@@ -17,17 +17,17 @@ come from iOS analytics files, BatteryBDC archives and a charging log, not from
 marketing material; the scripts that turn those files into the tables below are
 in the repository.
 
-### At a glance (iPhone 17, latest gauge read <!--v:base_date-->2026-12-03<!--/-->)
+### At a glance (iPhone 17, latest gauge read <!--v:base_date-->2026-12-04<!--/-->)
 
 | Cycles | NCC | NCC ÷ 3692 | Apple displayed | Voltage target | Usage |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| **<!--v:base_cycle-->231<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.26<!--/--> cycles/day** |
+| **<!--v:base_cycle-->232<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.26<!--/--> cycles/day** |
 
 Next node: 250 cycles → 4460 mV, point estimate ~<!--v:date_next-->2026-12-18<!--/-->, i.e.
-<!--v:date_next_lo-->2026-12-17<!--/--> … <!--v:date_next_hi-->2026-12-19<!--/--> across the usage windows present in the data
+<!--v:date_next_lo-->2026-12-18<!--/--> … <!--v:date_next_hi-->2026-12-20<!--/--> across the usage windows present in the data
 (pre-registered in [`docs/predictions.json`](docs/predictions.json)). The 1000-cycle row is
 <!--v:date_kilo-->2028-08-04<!--/--> by the same arithmetic and spreads just as widely,
-<!--v:date_kilo_lo-->2028-07-30<!--/--> … <!--v:date_kilo_hi-->2028-10-07<!--/-->; treat the single date as a point estimate, not a
+<!--v:date_kilo_lo-->2028-07-30<!--/--> … <!--v:date_kilo_hi-->2028-11-20<!--/-->; treat the single date as a point estimate, not a
 promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 
 <p align="center"><img src="docs/iphone17-forecast.svg" alt="Measured iPhone 17 and iPad mini curves, plus the iPhone 17 forecast" width="760"></p>
