@@ -46,6 +46,12 @@ single-device in five places, and each one has to become device-aware.
 | Checks | `scripts/verify.py` | 19 hard-coded `devices/iphone-17` paths plus device-specific assertions |
 | Site | `scripts/build_site.py`, `site/app.js` | one fixed `DATA` list and one global `D.tl` / `D.bdc` |
 
+**Status (2026-12-04).** The registry, `derive(device)`, the per-device marker
+namespace (`<!--v:<device>:<key>-->`) and the site's device blocks are in place,
+with `iphone-17` and `ipad-mini-a17pro` as the two live devices. What stays
+single-device on purpose: the forecast, which is a deprecated fitted model, and
+the prose pages, which need a human.
+
 ### The shape that works
 
 ```

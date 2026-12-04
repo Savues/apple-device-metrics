@@ -11,11 +11,11 @@ only, and the reference devices are single snapshots.
 | Path | Contents |
 |------|----------|
 | `device.json` | nameplate, flash date, charging regime |
-| `analytics/YYYY-MM-DD.json` | one whitelisted extraction per daily analytics file, 25 dates |
+| `analytics/YYYY-MM-DD.json` | one whitelisted extraction per daily analytics file, <!--v:iphone-17:snap_n-->25<!--/--> dates |
 | `analytics-timeline.csv` | date / cycle / voltage / health, one row per snapshot |
 | `health-samples.csv` | 6 rows from the plain-text health export |
-| `charging-sessions.csv` | 381 sessions transcribed from the screenshot diary |
-| `bdc/` | 304 daily BDC samples, 501 derived charging sessions, the OBC voltage ceiling |
+| `charging-sessions.csv` | <!--v:iphone-17:sessions-->503<!--/--> sessions, de-identified from BDC |
+| `bdc/` | <!--v:iphone-17:bdc_n-->305<!--/--> daily BDC samples, <!--v:iphone-17:bdc_sessions-->503<!--/--> derived charging sessions, the OBC voltage ceiling |
 | `usage/` | App Store telemetry: per-app launches and foreground time |
 | `ANALYTICS-EVIDENCE.md` | raw analytics fields and the confirmed voltage step |
 | `voltage-reading.md` | the single terminal-voltage measurement |

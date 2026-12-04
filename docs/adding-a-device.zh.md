@@ -41,6 +41,11 @@
 | 校验 | `scripts/verify.py` | 19 处写死的 `devices/iphone-17` 路径，加上设备专属断言 |
 | 站点 | `scripts/build_site.py`、`site/app.js` | 固定一份 `DATA` 列表，以及全局的 `D.tl` / `D.bdc` |
 
+**状态（2026-12-04）。** 注册表、`derive(device)`、按设备的标记命名空间
+（`<!--v:<device>:<key>-->`）以及站点的设备区块均已就位，当前两台设备是
+`iphone-17` 与 `ipad-mini-a17pro`。刻意保持单设备的只有两处：预测（已停用的拟合模型）
+和叙述性页面（需要人来写）。
+
 ### 可行的结构
 
 ```

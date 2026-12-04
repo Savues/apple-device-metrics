@@ -12,10 +12,10 @@ the comparison `iphone-17` could never make on its own.
 | Path | Contents |
 |------|----------|
 | `device.json` | model, setup date, design capacity, the latest gauge reading |
-| `bdc/bdc-daily.csv` | 1,501 daily samples, 2024-11-13 to 2026-12-03 |
+| `bdc/bdc-daily.csv` | <!--v:ipad-mini-a17pro:bdc_n-->1502<!--/--> daily samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> to <!--v:ipad-mini-a17pro:base_date-->2026-12-04<!--/--> |
 | `bdc/sbc-hourly.csv` | 5-minute telemetry downsampled to one sample per hour |
-| `bdc/charging-sessions.csv` | 1,109 charging sessions derived from `IsCharging` |
-| `bdc/vac-voltage-limit.csv` | 2,724 `BDC_OBC` samples, all at 4340 mV |
+| `bdc/charging-sessions.csv` | <!--v:ipad-mini-a17pro:bdc_sessions-->1109<!--/--> charging sessions derived from `IsCharging` |
+| `bdc/vac-voltage-limit.csv` | `BDC_OBC` samples, all at <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 
 Source: a sysdiagnose captured over the LAN pairing connection
 (`com.apple.coredevice.diagnosticsservice`), extracted with
@@ -23,16 +23,11 @@ Source: a sysdiagnose captured over the LAN pairing connection
 
 ## The curve
 
-| Month | Cycles | NCC | MaxCapacityPercent | Qmax0 | WeightedRa |
-|-------|-------:|----:|-------------------:|------:|-----------:|
-| 2024-11-13 | 2 | 5162 | 104 | 5284 | 60 |
-| 2025-01 | 113 | 5058 | 101 | 5251 | 58 |
-| 2025-05 | 287 | 4799 | 96 | 5140 | 60 |
-| 2025-09 | 426 | 4776 | 95 | 5126 | 74 |
-| 2026-01 | 542 | 4578 | 92 | 4918 | 76 |
-| 2026-05 | 677 | 4588 | 91 | 4918 | 68 |
-| 2026-09 | 805 | 4503 | 89 | 4818 | 57 |
-| 2026-12-03 | 878 | 4401 | 86 | 4747 | 86 |
+Current state: <!--v:ipad-mini-a17pro:base_cycle-->878<!--/--> cycles, NCC <!--v:ipad-mini-a17pro:base_ncc-->4401<!--/--> mAh
+(<!--v:ipad-mini-a17pro:health_one-->87.8<!--/-->% of the <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh design capacity), range
+<!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh across <!--v:ipad-mini-a17pro:bdc_n-->1502<!--/--> samples. The
+month-by-month table this replaces is in git history; the live numbers are in
+[`docs/devices.md`](../../docs/devices.md).
 
 ## Three things this device settles
 

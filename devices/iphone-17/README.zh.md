@@ -12,11 +12,11 @@
 | 路径 | 内容 |
 |------|------|
 | `device.json` | 铭牌、刷机日、充电策略 |
-| `analytics/YYYY-MM-DD.json` | 每份每日 analytics 文件一份白名单抽取，共 25 个日期 |
+| `analytics/YYYY-MM-DD.json` | 每份每日 analytics 文件一份白名单抽取，共 <!--v:iphone-17:snap_n-->25<!--/--> 个日期 |
 | `analytics-timeline.csv` | 日期 / 循环 / 电压 / 健康度，快照一行 |
 | `health-samples.csv` | 纯文本健康导出的 6 行 |
-| `charging-sessions.csv` | 由截图日记转写的 381 次会话 |
-| `bdc/` | 304 条 BDC 日采样、501 次派生充电会话、OBC 电压上限 |
+| `charging-sessions.csv` | <!--v:iphone-17:sessions-->503<!--/--> 次会话，由 BDC 去标识化生成 |
+| `bdc/` | <!--v:iphone-17:bdc_n-->305<!--/--> 条 BDC 日采样、<!--v:iphone-17:bdc_sessions-->503<!--/--> 次派生充电会话、OBC 电压上限 |
 | `usage/` | App Store 遥测：按应用的启动次数与前台时长 |
 | `ANALYTICS-EVIDENCE.md` | analytics 原始字段与已确认的电压台阶 |
 | `voltage-reading.md` | 唯一一次端电压实测 |
