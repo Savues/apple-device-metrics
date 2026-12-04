@@ -14,7 +14,7 @@
   let D = null;
 
   const $ = (s) => document.querySelector(s);
-  const t = (k) => {
+  const t = (k, extra) => {
     const v = I18N[lang][k] ?? I18N.en[k] ?? k;
     if (typeof v !== "string") return v;  // some entries are [title, desc] arrays
     if (!D) return v.replace(/\{\w+\}/g, "…");
@@ -28,7 +28,8 @@
       snapshots: String(D.tl.length),
       registered: String(D.pred.predictions[0].registered_at_cycle),
     };
-    return v.replace(/\{(\w+)\}/g, (m, k2) => (k2 in vars ? vars[k2] : m));
+    const merged = extra ? { ...vars, ...extra } : vars;
+    return v.replace(/\{(\w+)\}/g, (m, k2) => (k2 in merged ? merged[k2] : m));
   };
   const docUrl = (k, l = lang) => REPO + DOCS[k] + (l === "zh" ? ".zh.md" : ".md");
   const fill = (s) => s.replace(/\{doc:([\w-]+)\}/g, (_, k) => docUrl(k));
@@ -127,7 +128,7 @@
       return `<div class="devblock"><div class="devname">${d.label}` +
         `<span class="devmeta">${d.date} · ${fmt(d.bdc_n)} BDC · ${fmt(d.sessions)} sessions</span></div>` +
         `<div class="kpis">` + items.map(([v, u, k]) =>
-          `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${t(k)}</div></div>`
+          `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${t(k, { rated: fmt(d.rated) })}</div></div>`
         ).join("") + `</div></div>`;
     }).join("");
     $("#kpis").innerHTML = blocks;
