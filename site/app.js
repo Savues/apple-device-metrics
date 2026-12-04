@@ -249,7 +249,9 @@
     if (hist.length) {
       add(s, "path", { d: hist.map(([c, v], i) => `${i ? "L" : "M"}${X(c)},${Y(v)}`).join(""),
         fill: "none", stroke: css("--blue"), "stroke-width": 1.6, "stroke-opacity": 0.7 });
-      add(s, "text", { x: m.l + 4, y: m.t - 6, class: "lbl" }, `${hist.length} ${t("fc.measured")}`);
+      // The sample count lives in the caption; a label inside the plot
+      // collided with the 250/300 node markers at phone width.
+
     }
     const path = (k, col, dash) => add(s, "path", {
       d: rows.map((r, i) => `${i ? "L" : "M"}${X(r.c)},${Y(r[k])}`).join(""), fill: "none", stroke: col,
