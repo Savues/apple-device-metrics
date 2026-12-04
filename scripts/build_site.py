@@ -35,6 +35,34 @@ for item in DATA:
     src, dest = item if isinstance(item, tuple) else (item, None)
     name = dest or os.path.basename(src)
     shutil.copy(os.path.join(ROOT, src), os.path.join(OUT, "data", name))
+# Per-device summary for the KPI block and the comparison.
+import params  # noqa: E402
+summary = []
+for dev in params.DEVICES:
+    dp = params.derive(dev)
+    vac = dp["base"]["vac_voltage_limit_mv"]
+    if vac is None and dp["bdc"]["vac"]:
+        vac = int(dp["bdc"]["vac"][-1])
+    summary.append({
+        "id": dev,
+        "label": dp["label"],
+        "rated": dp["rated_mah"],
+        "date": dp["base"]["date"],
+        "cycle": dp["base"]["cycle"],
+        "ncc": dp["base"]["ncc_mah"],
+        "health": round(dp["base"]["health_pct"], 2),
+        "sessions": dp["diary"]["sessions"],
+        "span": dp["diary"]["span_days"],
+        "rate": dp["diary"]["cycles_per_day"],
+        "vac": vac,
+        "bdc_n": dp["bdc"]["rows"],
+        "first": dp["bdc"]["first"],
+        "has_analytics": dp["has_analytics"],
+        "snap_n": dp["snapshot_count"],
+    })
+with open(os.path.join(OUT, "data", "devices-summary.json"), "w", encoding="utf-8") as f:
+    json.dump(summary, f, indent=2)
+
 # Devices the history chart draws, each against its own design capacity so the
 # two curves share one axis.
 devices = []

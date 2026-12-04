@@ -46,6 +46,9 @@ nav a{color:var(--muted)}nav a:hover{color:var(--ink);text-decoration:none}
 .hero{padding:48px 0 8px;background:radial-gradient(1200px 300px at 20% -10%,color-mix(in srgb,var(--green) 14%,transparent),transparent)}
 .eyebrow{color:var(--green);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0}
 .lead{font-size:18px;color:var(--muted);max-width:760px}
+.devblock{margin-bottom:22px}
+.devname{font-weight:700;font-size:15px;margin-bottom:8px}
+.devmeta{font-weight:400;color:var(--muted);margin-left:10px;font-size:12px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
 .kpi .v{font-size:26px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}

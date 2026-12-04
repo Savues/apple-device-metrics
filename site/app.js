@@ -59,7 +59,7 @@
   }
   async function load() {
     const get = (f) => fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f); return r; });
-    const [fc, pred, sum, tl, hx, ss, lad, bdc, bdcSs, deviceList] = await Promise.all([
+    const [fc, pred, sum, tl, hx, ss, lad, bdc, bdcSs, deviceList, devsum] = await Promise.all([
       get("iphone17-forecast.json").then((r) => r.json()),
       get("predictions.json").then((r) => r.json()),
       get("charging-summary.json").then((r) => r.json()),
@@ -70,6 +70,7 @@
       get("bdc-daily.csv").then((r) => r.text()).then(csv),
       get("bdc-charging-sessions.csv").then((r) => r.text()).then(csv),
       get("devices.json").then((r) => r.json()),
+      get("devices-summary.json").then((r) => r.json()),
     ]);
     const fcRows = await get("iphone17-forecast.csv").then((r) => r.text()).then(csv);
     const series = [];
@@ -80,7 +81,7 @@
         .map((r) => [+r.CycleCount, +r.NominalChargeCapacity / d.design_mah * 100])
         .sort((a, b) => a[0] - b[0]) });
     }
-    D = { fc, pred, sum, tl, hx, ss, fcRows, bdc, bdcSs, series,
+    D = { fc, pred, sum, tl, hx, ss, fcRows, bdc, bdcSs, series, devsum,
       ladder: lad.bands.map((b) => [b.from, b.mv]), rated: lad.rated_mah };
   }
 
@@ -112,17 +113,24 @@
 
   // ---------- sections ----------
   function kpis() {
-    const b = D.fc.base, last = D.tl[D.tl.length - 1];
-    const items = [
-      [fmt(b.cycle), "", "kpi.cycles"],
-      [fmt(b.ncc_mah), "mAh", "kpi.ncc"],
-      [fmt(b.health_pct, 2), "%", "kpi.health"],
-      [b.apple_max_capacity_percent, "%", "kpi.apple"],
-      [fmt(last.vac_voltage_limit_mv), "mV", "kpi.voltage"],
-      [fmt(D.fc.current_usage.cycles_per_day, 2), "", "kpi.rate"],
-    ];
-    $("#kpis").innerHTML = items.map(([v, u, k]) =>
-      `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${t(k)}</div></div>`).join("");
+    // One block per device, the same six measures, so neither device is the
+    // implicit default any more.
+    const blocks = (D.devsum || []).map((d) => {
+      const items = [
+        [fmt(d.cycle), "", "kpi.cycles"],
+        [fmt(d.ncc), "mAh", "kpi.ncc"],
+        [fmt(d.health, 2), "%", "kpi.health"],
+        [d.rated, "mAh", "kpi.rated"],
+        [fmt(d.vac), "mV", "kpi.voltage"],
+        [fmt(d.rate, 2), "", "kpi.rate"],
+      ];
+      return `<div class="devblock"><div class="devname">${d.label}` +
+        `<span class="devmeta">${d.date} · ${fmt(d.bdc_n)} BDC · ${fmt(d.sessions)} sessions</span></div>` +
+        `<div class="kpis">` + items.map(([v, u, k]) =>
+          `<div class="kpi"><div class="v">${v}<small>${u}</small></div><div class="k">${t(k)}</div></div>`
+        ).join("") + `</div></div>`;
+    }).join("");
+    $("#kpis").innerHTML = blocks;
   }
 
   function ladder() {
