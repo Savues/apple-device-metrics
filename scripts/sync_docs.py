@@ -252,9 +252,11 @@ def sens_label(case):
     so they are matched by shape: a hard-coded key would raise KeyError the
     first time the diary is re-parsed and the span changes.
     """
-    if case.startswith("recent ") and case.endswith(" days"):
-        d = case.split()[1]
-        return case, f"最近 {d} 天"
+    base_case = case.replace(" (primary)", "")
+    if base_case.startswith("recent ") and base_case.endswith(" days"):
+        d = base_case.split()[1]
+        zh = f"最近 {d} 天"
+        return case, zh + ("（主值）" if "primary" in case else "")
     if case.startswith("independent gauge"):
         return "independent gauge snapshots (regression)", "独立电量计快照（回归）"
     if case.startswith("full ") and "diary" in case:

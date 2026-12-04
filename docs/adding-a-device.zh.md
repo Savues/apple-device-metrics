@@ -72,7 +72,7 @@ devices/<id>/
 
 ### 不需要改的
 
-- `extract_analytics.py`、`bdc_digest.py`、`parse_charging_log.py` 本来就是输入输出驱动，
+- `extract_analytics.py`、`bdc_digest.py`、`derive_charging_sessions.py` 本来就是输入输出驱动，
   只差一个路径参数，不用重写。
 - CI 任务没有遍历设备，只要 `verify.py` 覆盖到新设备就照常工作。
 - 隐私规则不变：只发布白名单字段，原始 `.ips`、原始 `BatteryBDC` CSV 与原始日记都留在仓库外。

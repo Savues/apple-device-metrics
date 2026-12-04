@@ -92,18 +92,21 @@ check("soc delta == charged for all rows", not bad_soc, f"{len(bad_soc)} mismatc
 # docs/shallow-charging-accuracy.md must be re-examined.
 max_soc_end = max(int(r["soc_end"]) for r in sess)
 n_ge80 = sum(1 for r in sess if int(r["soc_end"]) >= 80)
-check("no session comes within 15 pp of a full charge",
-      max_soc_end < 85, f"max soc_end={max_soc_end}")
-# Sessions ending at or above 80% must stay rare, and the tail is tracked
-# explicitly: one session (11-27) ends at 82%, i.e. above an 80% limit, which
-# the "limit caught a late unplug" story does not cover.
-check("sessions at >=80% stay under 6% of the diary",
-      n_ge80 / len(sess) < 0.06, f"{n_ge80}/{len(sess)}")
-check("the 82% outlier is the only one above 81%",
-      sorted(int(r["soc_end"]) for r in sess if int(r["soc_end"]) > 81) == [82],
-      str(sorted(int(r["soc_end"]) for r in sess if int(r["soc_end"]) > 81)))
-check("no session near full (soc_end < 95)",
-      all(int(r["soc_end"]) < 95 for r in sess), f"max soc_end={max_soc_end}")
+# The record now starts at the flash date, so it contains the weeks before the
+# 80% limit was enabled: 2026-08-23 00:30 ended at 96%, and nothing from
+# 2026-09-01 onwards exceeds 80%. Day 58 is 2026-09-01.
+LIMIT_DAY = 58
+before = [int(r["soc_end"]) for r in sess if int(r["day_offset"]) < LIMIT_DAY]
+after = [int(r["soc_end"]) for r in sess if int(r["day_offset"]) >= LIMIT_DAY]
+check("before 2026-09-01 the device did charge above 90%",
+      max(before) >= 90, f"max {max(before)}")
+check("from 2026-09-01 no session exceeds 81%",
+      max(after) <= 81, f"max {max(after)}")
+check("sessions at >=80% since 2026-09-01 stay under 6%",
+      sum(1 for v in after if v >= 80) / len(after) < 0.06,
+      f"{sum(1 for v in after if v >= 80)}/{len(after)}")
+check("the whole record still stays clear of a full charge",
+      max_soc_end < 100, f"max soc_end={max_soc_end}")
 
 bad_rate = [r["session_id"] for r in sess
             if int(r["duration_sec"]) and

@@ -47,14 +47,14 @@ RATE_CASES = [
     ("recent 7 days", GAUGE["recent_7"]),
     ("recent 14 days", GAUGE["recent_14"]),
     ("independent gauge snapshots (regression)", GAUGE["gauge_regression"]),
-    (f"full {DIARY_DAYS}-day diary (primary)", CYCLES_PER_DAY),
-    ("recent 30 days", GAUGE["recent_30"]),
+    ("recent 30 days (primary)", CYCLES_PER_DAY),
+    ("recent 60 days", GAUGE["recent_60"]),
     ("57-day export regression (old, biased high)", GAUGE["export_regression"]),
 ]
 DIARY_BASIS = (
-    f"{DIARY_DAYS}-day charging diary ({DIARY_TOTAL_PCT}% = "
-    f"{round(DIARY_TOTAL_PCT / 100 * RATED)} mAh total) = "
-    f"{round(MAH_PER_DAY)} mAh/day; cross-checked by "
+    f"gauge slope over the last 30 days = {CYCLES_PER_DAY} cycles/day "
+    f"({round(MAH_PER_DAY)} mAh/day); the {DIARY_DAYS}-day charging record "
+    f"({DIARY_TOTAL_PCT}% of session SOC gains) is kept for behaviour only. Cross-checked by "
     f"{P['non_stale_snapshot_count']} non-stale analytics gauge writes "
     f"(CycleCount +{GAUGE['gauge_cycle_delta']} over "
     f"{GAUGE['gauge_span_days']} days) = {GAUGE['gauge_regression']} "

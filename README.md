@@ -21,13 +21,13 @@ in the repository.
 
 | Cycles | NCC | NCC ÷ 3692 | Apple displayed | Voltage target | Usage |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| **<!--v:base_cycle-->232<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.26<!--/--> cycles/day** |
+| **<!--v:base_cycle-->232<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.27<!--/--> cycles/day** |
 
 Next node: 250 cycles → 4460 mV, point estimate ~<!--v:date_next-->2026-12-18<!--/-->, i.e.
-<!--v:date_next_lo-->2026-12-18<!--/--> … <!--v:date_next_hi-->2026-12-20<!--/--> across the usage windows present in the data
+<!--v:date_next_lo-->2026-12-16<!--/--> … <!--v:date_next_hi-->2026-12-20<!--/--> across the usage windows present in the data
 (pre-registered in [`docs/predictions.json`](docs/predictions.json)). The 1000-cycle row is
-<!--v:date_kilo-->2028-08-04<!--/--> by the same arithmetic and spreads just as widely,
-<!--v:date_kilo_lo-->2028-07-30<!--/--> … <!--v:date_kilo_hi-->2028-11-20<!--/-->; treat the single date as a point estimate, not a
+<!--v:date_kilo-->2028-07-30<!--/--> by the same arithmetic and spreads just as widely,
+<!--v:date_kilo_lo-->2028-05-16<!--/--> … <!--v:date_kilo_hi-->2028-11-20<!--/-->; treat the single date as a point estimate, not a
 promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 
 <p align="center"><img src="docs/iphone17-forecast.svg" alt="Measured iPhone 17 and iPad mini curves, plus the iPhone 17 forecast" width="760"></p>
@@ -37,7 +37,7 @@ is iPhone 17 only. `ipad-mini-a17pro` has no forecast — it is BDC-only.*
 
 > Charge Limit on this phone is set to 80% as a fallback, but sessions end
 > before 80% almost every time, so the calibration full charge iOS occasionally runs
-> never got a chance during these <!--v:span_days-->94<!--/--> days. Findings that depend on cycle count
+> never got a chance during these <!--v:span_days-->153<!--/--> days. Findings that depend on cycle count
 > (the voltage steps, the forecast) are unaffected. The gauge-derived capacity
 > and the displayed SOC carry a bias that cannot be quantified here. Details in
 > [`docs/shallow-charging-accuracy.md`](docs/shallow-charging-accuracy.md).
@@ -48,7 +48,7 @@ is iPhone 17 only. `ipad-mini-a17pro` has no forecast — it is BDC-only.*
 
 | Device | Platform | Data | Coverage |
 |--------|----------|------|----------|
-| [**iPhone 17**](devices/iphone-17/) | iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->25<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->381<!--/--> charge sessions, 1 voltage reading | charging diary since 2026-09-01, <!--v:span_days-->94<!--/--> days |
+| [**iPhone 17**](devices/iphone-17/) | iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->25<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->503<!--/--> charge sessions, 1 voltage reading | BDC record since 2026-07-05, <!--v:span_days-->153<!--/--> days |
 | [**iPad mini (A17 Pro)**](devices/ipad-mini-a17pro/) | iPadOS 18.7.3, 5015 mAh design, 4.34 V target | 1,501 BDC daily samples + 1,109 charging sessions, no analytics import | 2024-11-13 → 2026-12-03 |
 | [reference-01](devices/reference-01/) | model not identified, iOS 17.6.1, 1420 cycles, 3.83V / 2815mAh / 4.45V | single analytics snapshot, reference only | 2026-11-15 |
 | [reference-02](devices/reference-02/) | model not identified, iOS 15.1, 3.83V / 3110mAh / 4.45V | nameplate + one gauge snapshot (2919 cycles, 67%); no `VacVoltageLimit` | 2026-11-15 |
@@ -98,10 +98,10 @@ More devices can be added as sibling directories under `devices/`.
    cycles" is lock-in rather than wear. Dropping the target is protective.
    Full curve in [`docs/lifetime-projection.md`](docs/lifetime-projection.md).
 
-6. Charging behaviour: <!--v:sessions-->381<!--/--> sessions over <!--v:span_days-->94<!--/--> days, <!--v:efc-->118.08<!--/--> equivalent full
-   cycles, mean rate <!--v:rate_mean-->1.65<!--/-->%/min (<!--v:rate_mean_clean-->1.74<!--/-->%/min with anomalies excluded).
-   <!--v:zero_sessions-->19<!--/--> sessions (<!--v:zero_pct-->5.0<!--/-->%) gained nothing, one lost SOC while plugged in,
-   <!--v:anom_sessions-->20<!--/--> rows are flagged in total (<!--v:anom_pct-->5.2<!--/-->%).
+6. Charging behaviour: <!--v:sessions-->503<!--/--> sessions over <!--v:span_days-->153<!--/--> days, <!--v:efc-->140.73<!--/--> equivalent full
+   cycles, mean rate <!--v:rate_mean-->1.24<!--/-->%/min (<!--v:rate_mean_clean-->1.24<!--/-->%/min with anomalies excluded).
+   <!--v:zero_sessions-->0<!--/--> sessions (<!--v:zero_pct-->0.0<!--/-->%) gained nothing, one lost SOC while plugged in,
+   <!--v:anom_sessions-->0<!--/--> rows are flagged in total (<!--v:anom_pct-->0.0<!--/-->%).
 
 7. `Raw Capacity` is a drifting estimate, and two consecutive snapshots show it:
    on 11-14 → 11-15 it moved 3683→3692 mAh while `NominalChargeCapacity` and the
@@ -125,11 +125,13 @@ way, with their current status.
 
 ## Data & privacy
 
-The source diary has second-resolution wall-clock timestamps. Those are not
-published: a published session row has only `session_id`, `day_offset` (days
-since the first record, no calendar date), `duration_sec`, `soc_start`,
-`soc_end`, `charged_pct`, `rate_pct_per_min` and `anomaly`. Publishing the raw
-timestamps would show sleep and travel patterns, so they are dropped at parse
+The charging sessions carry wall-clock timestamps in `bdc/`, which is why that
+directory stays outside the repository's privacy surface for raw files: a
+published row here has only `session_id`, `day_offset` (days since the first
+record, no calendar date), `duration_sec`, `soc_start`, `soc_end`,
+`charged_pct`, `rate_pct_per_min` and `anomaly`. Publishing the raw timestamps
+would show sleep and travel patterns, so `scripts/derive_charging_sessions.py`
+drops them when it builds this table from BDC
 time.
 
 Two published fields do carry behaviour, so both are named here: `gauge_update_time_utc` in each analytics snapshot
@@ -152,21 +154,19 @@ scripts/update.sh /path/Analytics-A.ips /path/Analytics-B.ips
 python3 scripts/verify.py
 python3 scripts/check_links.py
 
-# Re-parse a private raw diary into the de-identified CSV
-# (the raw diary is not in this repository)
-python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
-    devices/iphone-17/charging-sessions.csv docs/charging-summary.json
+# Rebuild the de-identified charging table from the BDC archive
+python3 scripts/derive_charging_sessions.py
 ```
 
 | Path | Contents |
 |------|----------|
 | [`devices/iphone-17/health-samples.csv`](devices/iphone-17/health-samples.csv) | <!--v:export_n-->6<!--/-->-row third-party health export, separate from the analytics snapshots |
-| [`devices/iphone-17/charging-sessions.csv`](devices/iphone-17/charging-sessions.csv) | <!--v:sessions-->381<!--/--> de-identified sessions |
+| [`devices/iphone-17/charging-sessions.csv`](devices/iphone-17/charging-sessions.csv) | <!--v:sessions-->503<!--/--> de-identified sessions |
 | [`devices/iphone-17/device.json`](devices/iphone-17/device.json) | nameplate parameters |
 | [`devices/iphone-17/voltage-reading.md`](devices/iphone-17/voltage-reading.md) | one 4.04V @ 70% reading with the OCV check |
 | [`docs/findings.md`](docs/findings.md) | full analysis |
 | [`docs/lifetime-projection.md`](docs/lifetime-projection.md) | lifetime reasoning across devices; not the iPhone 17 forecast |
-| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.md) | iPhone 17-only curve at current usage (<!--v:rate-->1.26<!--/--> cycles/day = <!--v:mah_day-->4638<!--/--> mAh/day) |
+| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.md) | iPhone 17-only curve at current usage (<!--v:rate-->1.27<!--/--> cycles/day = <!--v:mah_day-->4689<!--/--> mAh/day) |
 | `docs/iphone17-forecast.csv` / `.json` / `.svg` | forecast data and chart |
 | [`docs/voltage-capacity-experiment.json`](docs/voltage-capacity-experiment.json) | A/B measurement: voltage limit vs reported capacity |
 | [`scripts/forecast.py`](scripts/forecast.py) | regenerates the iPhone 17-only forecast |
@@ -189,7 +189,7 @@ python3 scripts/parse_charging_log.py /path/to/private/raw.txt \
 | [`devices/iphone-17/analytics-timeline.csv`](devices/iphone-17/analytics-timeline.csv) | date / cycle / voltage / health, one row per snapshot |
 | [`docs/charging-summary.json`](docs/charging-summary.json) | computed aggregates |
 | [`scripts/verify.py`](scripts/verify.py) | consistency checks |
-| [`scripts/parse_charging_log.py`](scripts/parse_charging_log.py) | charging diary parser / de-identifier |
+| [`scripts/derive_charging_sessions.py`](scripts/derive_charging_sessions.py) | de-identified charging table and summary, from BDC |
 | [`scripts/extract_analytics.py`](scripts/extract_analytics.py) | analytics `.ips` parser / de-identifier |
 | [`scripts/ingest_analytics.py`](scripts/ingest_analytics.py) | append plain-text health-table exports |
 
@@ -209,7 +209,7 @@ reach a 4500 mV snapshot. `BDC_OBC` can: it holds 1,154 samples at 4500 mV from
 2026-07-05 to 2026-11-06 19:32, then 4480 mV from 19:42 — the switch itself,
 bracketed to ten minutes. The lifetime peak `MaximumPackVoltage = 4496 mV`
 belongs to that 4.50 V period, and it cannot be refreshed now that charging
-stops at <!--v:soc_end_max-->82<!--/-->% SOC. See
+stops at <!--v:soc_end_max-->96<!--/-->% SOC. See
 [`docs/bdc-findings.md`](docs/bdc-findings.md).
 
 ## Importing new analytics files

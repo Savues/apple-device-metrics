@@ -83,7 +83,7 @@ Then:
 
 ### What does not need changing
 
-- `extract_analytics.py`, `bdc_digest.py` and `parse_charging_log.py` are
+- `extract_analytics.py`, `bdc_digest.py` and `derive_charging_sessions.py` are
   already input/output driven; they need a path argument, not a rewrite.
 - The CI jobs iterate nothing, so they keep working as long as `verify.py`
   covers the new device.

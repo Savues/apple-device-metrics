@@ -85,11 +85,13 @@ def derive():
     export = health_export()
     latest = snaps[-1]
 
-    # --- usage from the charging diary ------------------------------------
+    # --- charging sessions (BDC_SBC, five-minute sampling) -----------------
+    # These describe charging behaviour. They are NOT a throughput measure: the
+    # 30-minute merge and the five-minute grid lose short top-ups, so summing
+    # SOC gains gives ~0.9 cycles/day where the gauge counts 1.4.
     total_pct = sum(int(r["charged_pct"]) for r in sess)
     last_day = max(int(r["day_offset"]) for r in sess)
     span_days = last_day - min(int(r["day_offset"]) for r in sess) + 1
-    mah_per_day = total_pct / 100 * RATED / span_days
 
     def window(n):
         pct = sum(int(r["charged_pct"]) for r in sess
@@ -176,13 +178,18 @@ def derive():
             "sessions": len(sess),
             "total_charged_pct": total_pct,
             "span_days": span_days,
-            "mah_per_day": mah_per_day,
-            "cycles_per_day": round(mah_per_day / RATED, 2),
+            # Usage comes from the gauge, not from the session sums: the
+            # charging record only sees what the five-minute sampling caught.
+            "cycles_per_day": bdc_window(30),
+            "mah_per_day": bdc_window(30) * RATED,
+            "session_cycles_per_day": round(total_pct / 100 / span_days, 2),
         },
         "rates": {
             "recent_7": bdc_window(7),
             "recent_14": bdc_window(14),
             "recent_30": bdc_window(30),
+            "recent_60": bdc_window(60),
+            "bdc_span": bdc_window((bdc_last - date.fromisoformat(bdc_rows[0]["TimeStamp"][:10])).days or 1),
             "diary_recent_7": window(7),
             "diary_recent_14": window(14),
             "diary_recent_30": window(30),

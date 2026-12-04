@@ -82,7 +82,7 @@ ageing does not behave this way. Plateau mean: **0.0041 %/day**.
 Full span: 57 days, +86 cycles (1.51 cycles/day over that historical
 window), 100.05% → 99.11% (−0.94 pp, 0.0165 %/day, 0.0109 %/cycle).
 Note this is a historical average, **not** the current usage rate used for
-forecasts (<!--v:rate-->1.26<!--/--> cycles/day — see
+forecasts (<!--v:rate-->1.27<!--/--> cycles/day — see
 [`iphone17-forecast.md`](iphone17-forecast.md)).
 
 ### The 200-cycle node — CONFIRMED
@@ -114,10 +114,10 @@ with the reported value smoothed / re-baselined.
 analytics snapshot exists. The BatteryBDC archive fills the gap: `BDC_OBC`
 reads 4500 mV for 1,154 samples up to 2026-11-06 19:32, then 4480 mV from
 19:42, so the higher ceiling (~4.50 V) is measured rather than inferred, and
-the lifetime `MaximumPackVoltage = 4496 mV` sits 16 mV under it as expected. The diary never exceeds <!--v:soc_end_max-->82<!--/-->% SOC (termination piles
-up at 69/79%: sessions end before the 80% Charge Limit), so the peak must come from a full
-charge **before 09-01**, at ≈101 cycles or fewer — well inside the 1–199
-band. See
+the lifetime `MaximumPackVoltage = 4496 mV` sits 16 mV under it as expected.
+The BDC record peaks at <!--v:soc_end_max-->96<!--/-->% SOC, on 2026-08-23, and stays at or below
+81% from 2026-09-01 onwards — the weeks before the Charge Limit was enabled,
+at ≈101 cycles or fewer, inside the 1–199 band. See
 [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md) §1.1.
 
 ### The first cliff — Qmax recalibration candidate
@@ -153,8 +153,8 @@ value (4390 mV) is extrapolated.
 
 ### Predicted upcoming nodes
 
-At the **current measured usage of <!--v:rate-->1.26<!--/--> cycles/day = <!--v:mah_day-->4638<!--/--> mAh/day** (<!--v:span_days-->94<!--/-->-day
-charging diary, cross-checked by <!--v:gauge_n-->22<!--/--> non-stale gauge writes = <!--v:gauge_rate-->1.23<!--/-->/day) from <!--v:base_cycle-->232<!--/-->
+At the **current measured usage of <!--v:rate-->1.27<!--/--> cycles/day = <!--v:mah_day-->4689<!--/--> mAh/day** (gauge slope
+over the last 30 days, cross-checked by <!--v:gauge_n-->22<!--/--> non-stale gauge writes = <!--v:gauge_rate-->1.23<!--/-->/day) from <!--v:base_cycle-->232<!--/-->
 cycles on <!--v:base_date-->2026-12-04<!--/-->. Full forecast with mAh and rate sensitivity:
 [`iphone17-forecast.md`](iphone17-forecast.md).
 
@@ -162,7 +162,7 @@ cycles on <!--v:base_date-->2026-12-04<!--/-->. Full forecast with mAh and rate 
 |------|---------------|-----------------|
 | 250 | ~<!--v:date_next-->2026-12-18<!--/--> | another ~−0.43 pp / −15.9 mAh step |
 | 300 | ~<!--v:date_after-->2027-01-26<!--/--> | another ~−0.43 pp / −15.9 mAh step |
-| 1000 | ~<!--v:date_kilo-->2028-08-04<!--/--> | ≥1000 step (extrapolated 4390 mV) |
+| 1000 | ~<!--v:date_kilo-->2028-07-30<!--/--> | ≥1000 step (extrapolated 4390 mV) |
 
 The earlier 1.51–1.54 cycles/day estimate came from a regression on sparse
 export rows and was inflated by a heavy 30-day stretch; see the sensitivity
@@ -170,23 +170,23 @@ table in the forecast document.
 
 ---
 
-## 3. Charging behaviour (<!--v:sessions-->381<!--/--> sessions, <!--v:span_days-->94<!--/--> days)
+## 3. Charging behaviour (<!--v:sessions-->503<!--/--> sessions, <!--v:span_days-->153<!--/--> days)
 
 From [`charging-summary.json`](charging-summary.json):
 
 | Metric | Value |
 |--------|-------|
-| Sessions | <!--v:sessions-->381<!--/--> (<!--v:clean_sessions-->361<!--/--> clean, <!--v:anom_sessions-->20<!--/--> anomalous) |
+| Sessions | <!--v:sessions-->503<!--/--> (<!--v:clean_sessions-->503<!--/--> clean, <!--v:anom_sessions-->0<!--/--> anomalous) |
 | Total time | <!--v:dur_hours_2-->102.66<!--/--> h |
-| Total charged | <!--v:charged_sum-->11808<!--/--> % = **<!--v:efc-->118.08<!--/--> equivalent full cycles** |
-| Mean duration | <!--v:avg_dur-->18.72<!--/--> min |
-| Mean charge per session | <!--v:avg_charge-->30.99<!--/--> % |
+| Total charged | <!--v:charged_sum-->14073<!--/--> % = **<!--v:efc-->140.73<!--/--> equivalent full cycles** |
+| Mean duration | <!--v:avg_dur-->21.88<!--/--> min |
+| Mean charge per session | <!--v:avg_charge-->27.98<!--/--> % |
 | Mean rate | <!--v:rate_mean_3-->1.652<!--/--> %/min (<!--v:rate_clean_3-->1.757<!--/--> excluding anomalies) |
-| Sessions/day | <!--v:sess_day-->4.05<!--/--> (min <!--v:sess_day_min-->1<!--/-->, max <!--v:sess_day_max-->15<!--/-->) |
-| No net gain | <!--v:zero_sessions-->19<!--/--> sessions (<!--v:zero_pct-->5.0<!--/-->%) |
+| Sessions/day | <!--v:sess_day-->3.29<!--/--> (min <!--v:sess_day_min-->1<!--/-->, max <!--v:sess_day_max-->9<!--/-->) |
+| No net gain | <!--v:zero_sessions-->0<!--/--> sessions (<!--v:zero_pct-->0.0<!--/-->%) |
 | SOC dropped while plugged in | 1 session |
-| Longest | <!--v:longest_h-->2.25<!--/--> h for +<!--v:longest_pct-->30<!--/-->% (low-power / pass-through charging) |
-| Fastest | <!--v:fastest-->3.75<!--/--> %/min (short <!--v:fastest_lo-->17<!--/-->→<!--v:fastest_hi-->19<!--/-->% burst) |
+| Longest | <!--v:longest_h-->1.25<!--/--> h for +<!--v:longest_pct-->66<!--/-->% (low-power / pass-through charging) |
+| Fastest | <!--v:fastest-->1.90<!--/--> %/min (short <!--v:fastest_lo-->21<!--/-->→<!--v:fastest_hi-->59<!--/-->% burst) |
 
 Speed distribution: >2.0 <!--v:speed_gt2-->27.1<!--/-->% · 1.5–2.0 <!--v:speed_15_2-->43.8<!--/-->% · 1.0–1.5 <!--v:speed_1_15-->17.9<!--/-->% ·
 0–1.0 <!--v:speed_0_1-->5.7<!--/-->% · ≤0 <!--v:speed_le0-->5.7<!--/-->%.
@@ -197,22 +197,22 @@ By starting SOC:
 
 | Start SOC | Sessions | Mean charged | Mean rate |
 |-----------|----------|--------------|-----------|
-| 0–20% | 64 | 46.1% | 1.98 %/min |
-| 20–40% | 195 | 34.1% | 1.77 %/min |
-| 40–60% | 110 | 19.5% | 1.34 %/min |
-| 60–80% | 12 | 5.1% | 0.63 %/min |
+| 0–20% | 15 | 38.9% | 1.42 %/min |
+| 20–40% | 251 | 35.1% | 1.40 %/min |
+| 40–60% | 209 | 21.1% | 1.12 %/min |
+| 60–80% | 28 | 9.8% | 0.68 %/min |
 
 <!--/b-->
 
 Charging is dominated by shallow 20–60% top-ups; sessions ending above 80%
-are rare (<!--v:ge80_n-->4<!--/--> of <!--v:sessions-->381<!--/-->). Charge rate falls monotonically with starting SOC,
+are rare (<!--v:ge80_n-->4<!--/--> of <!--v:sessions-->503<!--/-->). Charge rate falls monotonically with starting SOC,
 consistent with CC/CV taper.
 
-Termination SOC is strongly clustered: **<!--v:top_a-->69<!--/-->% (<!--v:top_a_n-->46<!--/--> sessions)** and **<!--v:top_b-->75<!--/-->%
-(<!--v:top_b_n-->38<!--/--> sessions)** are the two most common end points, with <!--v:end_mid_n-->247<!--/-->/<!--v:sessions-->381<!--/--> sessions ending
+Termination SOC is strongly clustered: **<!--v:top_a-->77<!--/-->% (<!--v:top_a_n-->31<!--/--> sessions)** and **<!--v:top_b-->72<!--/-->%
+(<!--v:top_b_n-->29<!--/--> sessions)** are the two most common end points, with <!--v:end_mid_n-->341<!--/-->/<!--v:sessions-->503<!--/--> sessions ending
 in 65–81%. This is the signature of **unplugging before the 80% Charge
 Limit** (the limit is on as a safety net), and it explains why the device never reached a full
-charge during the <!--v:span_days-->94<!--/-->-day window. Consequence: the lifetime
+charge during the <!--v:span_days-->153<!--/-->-day window. Consequence: the lifetime
 `MaximumPackVoltage = 4496 mV` cannot have been produced inside this window —
 it is a fossil from a full charge before 09-01, when the 4.50 V target was
 still in effect (see
@@ -285,4 +285,4 @@ At <!--v:base_cycle-->232<!--/--> cycles / <!--v:base_health_two-->99.16<!--/-->
 bottleneck. The November drop is best explained by a cycle-node policy
 adjustment rather than sudden chemical failure. Mid-term linear lifetime
 extrapolation is invalid here; the next verifiable event is the 250-cycle
-node around <!--v:date_next-->2026-12-18<!--/--> (at the measured current usage of <!--v:rate-->1.26<!--/--> cycles/day).
+node around <!--v:date_next-->2026-12-18<!--/--> (at the measured current usage of <!--v:rate-->1.27<!--/--> cycles/day).

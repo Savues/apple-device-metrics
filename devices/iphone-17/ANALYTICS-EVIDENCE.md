@@ -49,10 +49,10 @@ conclusion:
 A pack cannot reach 4496 mV while the charge target is 4480 mV, so the peak
 was necessarily recorded **before** the step, under the ~4.50 V target.
 
-**When was that peak recorded?** The <!--v:span_days-->94<!--/-->-day charging diary (from 09-01)
-never exceeds **<!--v:soc_end_max-->82<!--/-->% SOC** — <!--v:ge80_n-->5<!--/--> sessions reach ≥80%
+**When was that peak recorded?** The <!--v:span_days-->153<!--/-->-day charging diary (from 09-01)
+never exceeds **<!--v:soc_end_max-->96<!--/-->% SOC** — <!--v:ge80_n-->5<!--/--> sessions reach ≥80%
 (<!--v:ge80_list-->80/80/80/81/82<!--/-->), one of them above an 80% limit — and the
-termination SOC piles up at <!--v:top_a-->69<!--/-->% (<!--v:top_a_n-->46<!--/--> sessions) and <!--v:top_b-->75<!--/-->% (<!--v:top_b_n-->38<!--/--> sessions),
+termination SOC piles up at <!--v:top_a-->77<!--/-->% (<!--v:top_a_n-->31<!--/--> sessions) and <!--v:top_b-->72<!--/-->% (<!--v:top_b_n-->29<!--/--> sessions),
 consistent with **unplugging before the 80% Charge Limit** (enabled as a
 safety net, as reported). A
 near-full charge is required to reach ~4.50 V, so no session inside the log

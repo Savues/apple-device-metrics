@@ -12,12 +12,12 @@ Two facts, neither of them visible in the data:
    the normal stopping point.
 2. In practice the session ends **before 80%** on essentially every charge.
 
-The data agree. The <!--v:span_days-->94<!--/-->-day diary (<!--v:sessions-->381<!--/--> sessions since 2026-09-01)
-never exceeds <!--v:soc_end_max-->82<!--/-->% SOC, and <!--v:ge80_n-->5<!--/--> sessions end at ≥80%
+The data agree. The <!--v:span_days-->153<!--/-->-day BDC record (<!--v:sessions-->503<!--/--> sessions since 2026-07-05)
+never exceeds <!--v:soc_end_max-->96<!--/-->% SOC, and <!--v:ge80_n-->5<!--/--> sessions end at ≥80%
 (<!--v:ge80_list-->80/80/80/81/82<!--/-->). Four of them are consistent with the limit
 catching a late unplug; the fifth ends at 82%, above an 80% limit, and is
 recorded as unexplained rather than absorbed into that story. Termination piles
-up at <!--v:top_a-->69<!--/-->% (<!--v:top_a_n-->46<!--/--> sessions) and <!--v:top_b-->75<!--/-->% (<!--v:top_b_n-->38<!--/--> sessions).
+up at <!--v:top_a-->77<!--/-->% (<!--v:top_a_n-->31<!--/--> sessions) and <!--v:top_b-->72<!--/-->% (<!--v:top_b_n-->29<!--/--> sessions).
 
 The date Charge Limit was switched on is **not recorded**. The analytics
 whitelist has no charge-limit configuration field, so the setting itself
@@ -51,7 +51,7 @@ past the limit.
 | Method | Calibration mechanism | Can it complete? |
 |---|---|---|
 | Charge Limit 80%, left plugged in | armed | yes, occasionally reaches 100% by design |
-| **Charge Limit 80%, unplugged before 80% (this device)** | **armed** | **no observed instance in <!--v:span_days-->94<!--/--> days**: every session ends before the limit is reached |
+| **Charge Limit 80%, unplugged before 80% (this device)** | **armed** | **no observed instance in <!--v:span_days-->153<!--/--> days**: every session ends before the limit is reached |
 | No Charge Limit, unplugged before 80% | not armed | no |
 
 So the practical outcome matches the "no calibration" case even though the
@@ -59,12 +59,12 @@ configuration matches the "calibrated" case. Physically this is the
 gentlest pattern for the cell. Metrologically, the calibration Apple designed
 is configured but pre-empted.
 
-## 3. Device evidence: no full charge, no calibration, in the <!--v:span_days-->94<!--/-->-day window
+## 3. Device evidence: no full charge, no calibration, in the <!--v:span_days-->153<!--/-->-day window
 
 | Evidence | Value | Weight |
 |---|---|---|
 | `DailyMaxSoc` in all <!--v:snap_n-->25<!--/--> analytics files | <!--v:maxsoc_list-->`42, 72, 72, 72, 74, 59, 63, 71, 69, 69, 75, 74, 77, 75, 41, 58, 58, 75, 74, 76, 75, 74, 72, 74, 56`<!--/-->: **max <!--v:maxsoc_max-->77<!--/-->%, never ≥80%** | weak: field semantics unverified (`corrections.md` §13); covers <!--v:snap_n-->25<!--/--> days |
-| Charging diary, <!--v:sessions-->381<!--/--> sessions / <!--v:span_days-->94<!--/--> days | `soc_end` max **<!--v:soc_end_max-->82<!--/-->%**; **<!--v:ge80_n-->5<!--/-->** sessions ≥80% | covers the whole window |
+| BDC charging record, <!--v:sessions-->503<!--/--> sessions / <!--v:span_days-->153<!--/--> days | `soc_end` max **<!--v:soc_end_max-->96<!--/-->%**; **<!--v:ge80_n-->5<!--/-->** sessions ≥80% | covers the whole window |
 | `MaximumPackVoltage` | **4496 mV**, constant, lifetime peak from before 09-01 under the ~4.50 V ceiling | confirms a full charge once existed before the window; a lifetime max cannot by itself prove none happened later |
 | `CycleCountLastQmax` | **138**, identical in all <!--v:snap_n-->25<!--/--> files; `QmaxCell0 = 3824` unchanged | no Qmax learning event during the <!--v:snap_n-->25<!--/--> analytics days |
 
@@ -72,7 +72,7 @@ Caveats kept explicit:
 
 - The Charge Limit setting and its start date are reported, not recorded in the data.
 - `CycleCountLastQmax` semantics are **not publicly documented**. Cycle 138
-  maps to roughly 2026-09-29 … 10-01, *inside* the diary window where no full
+  maps to roughly 2026-09-29 … 10-01, *inside* the record where no full
   charge occurred. So either Qmax learning does not require 100%, or the
   field means something else. Neither reading supports the stronger claim
   "the 80% cap stopped Qmax learning".
@@ -113,8 +113,8 @@ it.
 - `AppleRawMaxCapacity`, `QmaxCell0`, `CycleCountLastQmax` and the constant
   `MaximumCapacityPercent = 101` as ground truth. All were observed with **no
   completed calibration** in the window.
-- **The usage rate `<!--v:rate-->1.26<!--/--> cycles/day = <!--v:mah_day-->4638<!--/--> mAh/day`, and therefore the
-  forecast's calendar dates.** It comes from `sum(charged_pct) = <!--v:charged_sum-->11808<!--/-->%`.
+- **The usage rate `<!--v:rate-->1.27<!--/--> cycles/day = <!--v:mah_day-->4689<!--/--> mAh/day`, and therefore the
+  forecast's calendar dates.** It comes from `sum(charged_pct) = <!--v:charged_sum-->14073<!--/-->%`.
   `charged_pct` is a difference of *displayed* SOC integers, so a **gain
   error** in SOC estimation scales it proportionally (a pure offset error
   cancels in the difference). The analytics regression gave 1.233

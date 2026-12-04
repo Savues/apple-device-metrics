@@ -35,21 +35,21 @@ Precisely (confirmed from two consecutive files): a file whose header reads
 D−1 08:00 → D 08:00 local. Health-table rows are labelled by generation date
 D, while the charging diary uses calendar days.
 
-### Charging diary
+### Charging sessions
 
-`devices/iphone-17/charging-sessions.csv` — <!--v:sessions-->381<!--/--> sessions since
-2026-09-01 (<!--v:span_days-->94<!--/--> days). Source is a plain-text diary with three lines per
-session:
+`devices/iphone-17/charging-sessions.csv` — `<!--v:sessions-->503<!--/-->` sessions over
+`<!--v:span_days-->153<!--/-->` days, derived from `bdc/charging-sessions.csv` by
+`scripts/derive_charging_sessions.py`. The BDC source runs of charging samples
+apart with a 30-minute gap rule; this table re-keys them to a day offset and
+drops the timestamps.
 
-```
-开始充电：<date> <time> | 结束充电：<date> <time>
-充电时长：<h/m/s> | 充入电量：<n>%
-电池电量：<a>% → <b>%  | 每分钟充入：<r>%
-```
+The record is **a behaviour log, not a throughput measure**: five-minute
+sampling and the 30-minute merge lose short top-ups, so summing `charged_pct`
+gives about 0.9 cycles/day where the gauge counts 1.4. Usage rates therefore
+come from the cycle counter, never from these sums.
 
-The raw diary is **not in this repository**. It carries a
-device identifier in its header line and second-resolution wall-clock
-timestamps that would reveal sleep, wake and travel patterns.
+Timestamps stay out of this table because they reveal sleep, wake and travel
+patterns; the raw BDC files stay outside the repository for the same reason.
 
 ### BatteryBDC archive
 
@@ -117,11 +117,11 @@ voltage at a stated SOC. Loaded terminal voltage, not resting OCV.
 
 ## De-identification rules
 
-Applied by `scripts/parse_charging_log.py`:
+Applied by `scripts/derive_charging_sessions.py`:
 
 | Kept | Dropped |
 |------|---------|
-| `session_id` (sequential 1..<!--v:sessions-->381<!--/-->) | device identifier / diary header |
+| `session_id` (sequential 1..<!--v:sessions-->503<!--/-->) | device identifier / diary header |
 | `day_offset` (days since first record) | absolute calendar dates |
 | `duration_sec` | start/end clock times |
 | `soc_start`, `soc_end` | timezone, locale |
@@ -169,7 +169,7 @@ actually written**, which can predate the file's generation date — e.g. the
 meaning the 11-12 file merely re-reported a stale snapshot, while the 11-10
 file carries `2026-11-09T13:58:20Z` (11-09 21:58 local) and is independent.
 
-Source-log integrity: <!--v:sessions-->381<!--/-->/<!--v:sessions-->381<!--/--> sessions parsed, 0 parse errors.
+Source-log integrity: <!--v:sessions-->503<!--/-->/<!--v:sessions-->503<!--/--> sessions parsed, 0 parse errors.
 
 ## Known limitations
 

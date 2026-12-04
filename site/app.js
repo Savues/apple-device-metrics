@@ -296,9 +296,8 @@
       return b;
     };
     const bins = bin(D.ss, "soc_end");
-    const bdcBins = bin(D.bdcSs, "soc_end");
     const [W, H] = size($("#endsoc")), m = { l: 36, r: 10, t: 14, b: 26 };
-    const max = Math.max(...bins, ...bdcBins), top = Math.ceil(max / 40) * 40;
+    const max = Math.max(...bins), top = Math.ceil(max / 40) * 40;
     const bw = (W - m.l - m.r) / 10;
     const Y = (v) => m.t + (top - v) / top * (H - m.t - m.b);
     const s = svg($("#endsoc"), W, H);
@@ -308,13 +307,9 @@
     }
     bins.forEach((n, i) => {
       const x = m.l + i * bw;
-      const half = (bw - 8) / 2;
-      add(s, "rect", { x: x + 3, y: Y(n), width: half, height: Y(0) - Y(n), rx: 2,
+      add(s, "rect", { x: x + 3, y: Y(n), width: bw - 6, height: Y(0) - Y(n), rx: 4,
         fill: i >= 8 ? css("--amber") : css("--green") });
-      const nb = bdcBins[i];
-      add(s, "rect", { x: x + 3 + half + 2, y: Y(nb), width: half, height: Y(0) - Y(nb), rx: 2,
-        fill: css("--blue"), "fill-opacity": 0.55 });
-      if (nb) add(s, "text", { x: x + 3 + half + 2 + half / 2, y: Y(nb) - 4, "text-anchor": "middle", class: "lbl" }, nb);
+      if (n) add(s, "text", { x: x + bw / 2, y: Y(n) - 4, "text-anchor": "middle", class: "lbl" }, n);
       add(s, "text", { x: x + bw / 2, y: H - m.b + 16, "text-anchor": "middle" }, `${i * 10}`);
     });
     const S = D.sum;
@@ -325,7 +320,6 @@
       ["s.efc", fmt(S.equivalent_full_cycles, 2)], ["s.mah", fmt(D.fc.current_usage.mah_per_day_throughput) + " mAh"],
       ["s.rate", fmt(S.avg_rate_pct_per_min, 2) + " %/min"], ["s.dur", fmt(S.avg_duration_min, 1) + " min"],
       ["s.max", maxEnd + "%"], ["s.anom", `${anom} (${fmt(anom / S.sessions * 100, 1)}%)`],
-      ["s.bdc", fmt(D.bdcSs.length)],
       ["s.peakw", Math.max(...D.bdcSs.map((r) => +r.peak_w || 0)).toFixed(2) + " W"],
       ["s.maxt", Math.max(...D.bdcSs.map((r) => +r.max_temp_c || 0)).toFixed(2) + " °C"],
     ];
