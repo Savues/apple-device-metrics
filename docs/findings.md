@@ -183,19 +183,19 @@ From [`charging-summary.json`](charging-summary.json):
 | Metric | Value |
 |--------|-------|
 | Sessions | <!--v:sessions-->503<!--/--> (<!--v:clean_sessions-->503<!--/--> clean, <!--v:anom_sessions-->0<!--/--> anomalous) |
-| Total time | <!--v:dur_hours_2-->102.66<!--/--> h |
+| Total time | <!--v:dur_hours_2-->183.43<!--/--> h |
 | Total charged | <!--v:charged_sum-->14073<!--/--> % = **<!--v:efc-->140.73<!--/--> equivalent full cycles** |
 | Mean duration | <!--v:avg_dur-->21.88<!--/--> min |
 | Mean charge per session | <!--v:avg_charge-->27.98<!--/--> % |
-| Mean rate | <!--v:rate_mean_3-->1.652<!--/--> %/min (<!--v:rate_clean_3-->1.757<!--/--> excluding anomalies) |
+| Mean rate | <!--v:rate_mean_3-->1.243<!--/--> %/min (<!--v:rate_clean_3-->1.243<!--/--> excluding anomalies) |
 | Sessions/day | <!--v:sess_day-->3.29<!--/--> (min <!--v:sess_day_min-->1<!--/-->, max <!--v:sess_day_max-->9<!--/-->) |
 | No net gain | <!--v:zero_sessions-->0<!--/--> sessions (<!--v:zero_pct-->0.0<!--/-->%) |
 | SOC dropped while plugged in | 1 session |
 | Longest | <!--v:longest_h-->1.25<!--/--> h for +<!--v:longest_pct-->66<!--/-->% (low-power / pass-through charging) |
 | Fastest | <!--v:fastest-->1.90<!--/--> %/min (short <!--v:fastest_lo-->21<!--/-->→<!--v:fastest_hi-->59<!--/-->% burst) |
 
-Speed distribution: >2.0 <!--v:speed_gt2-->27.1<!--/-->% · 1.5–2.0 <!--v:speed_15_2-->43.8<!--/-->% · 1.0–1.5 <!--v:speed_1_15-->17.9<!--/-->% ·
-0–1.0 <!--v:speed_0_1-->5.7<!--/-->% · ≤0 <!--v:speed_le0-->5.7<!--/-->%.
+Speed distribution: >2.0 <!--v:speed_gt2-->0.0<!--/-->% · 1.5–2.0 <!--v:speed_15_2-->15.3<!--/-->% · 1.0–1.5 <!--v:speed_1_15-->62.6<!--/-->% ·
+0–1.0 <!--v:speed_0_1-->22.1<!--/-->% · ≤0 <!--v:speed_le0-->0.0<!--/-->%.
 
 By starting SOC:
 
@@ -211,7 +211,7 @@ By starting SOC:
 <!--/b-->
 
 Charging is dominated by shallow 20–60% top-ups; sessions ending above 80%
-are rare (<!--v:ge80_n-->4<!--/--> of <!--v:sessions-->503<!--/-->). Charge rate falls monotonically with starting SOC,
+are rare (<!--v:ge80_n-->5<!--/--> of <!--v:sessions-->503<!--/-->). Charge rate falls monotonically with starting SOC,
 consistent with CC/CV taper.
 
 Termination SOC is strongly clustered: **<!--v:top_a-->77<!--/-->% (<!--v:top_a_n-->31<!--/--> sessions)** and **<!--v:top_b-->72<!--/-->%

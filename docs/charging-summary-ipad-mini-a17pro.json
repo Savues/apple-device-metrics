@@ -1,0 +1,23 @@
+{
+  "sessions": 1109,
+  "clean_sessions": 1109,
+  "parse_errors": 0,
+  "span_days": 373,
+  "days_with_sessions": 364,
+  "total_duration_hours": 646.8,
+  "total_charged_pct": 32568,
+  "equivalent_full_cycles": 325.68,
+  "avg_duration_min": 34.99,
+  "avg_charged_pct": 29.37,
+  "avg_rate_pct_per_min": 0.8015,
+  "avg_rate_excl_anomaly": 0.8015,
+  "zero_charge_sessions": 1,
+  "soc_dropped_sessions": 0,
+  "soc_delta_mismatch": 0,
+  "rate_mismatch_gt_0_06": 0,
+  "max_sessions_one_day": 11,
+  "min_sessions_one_day": 1,
+  "avg_sessions_per_day": 2.97,
+  "device": "ipad-mini-a17pro",
+  "source": "BatteryBDC BDC_SBC, five-minute sampling, 30-minute session gap"
+}

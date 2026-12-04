@@ -13,14 +13,14 @@
 | | iPhone 17 | iPad mini (A17 Pro) |
 |---|---:|---:|
 | 型号 / 系统 | iPhone 17 / iOS 26.4.2 | iPad16,1 / iPadOS 18.7.3 |
-| 设计容量（电量计） | 3692 mAh | 5015 mAh |
-| BDC 窗口 | 305 条，2026-07-05 → 2026-12-04 | 1502 条，2024-11-13 → 2026-12-04 |
-| 当前循环 | 232 | 878 |
-| 当前 NCC | 3661 mAh（99.2%） | 4401 mAh（87.8%） |
-| 窗口内 NCC 区间 | 3657 – 3730 mAh | 4296 – 5170 mAh |
-| 实测充电电压上限 | 4500 → 4480 mV（2026-11-06） | 全程 4340 mV |
-| 充电会话 | 503 | 1109 |
-| 每日 analytics | 25 份快照，11-09 → 12-03 | 无 |
+| 设计容量（电量计） | <!--v:iphone-17:rated-->3692<!--/--> mAh | <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh |
+| BDC 窗口 | <!--v:iphone-17:bdc_n-->305<!--/--> 条，<!--v:iphone-17:bdc_first-->2026-07-05<!--/--> → <!--v:iphone-17:base_date-->2026-12-04<!--/--> | <!--v:ipad-mini-a17pro:bdc_n-->1502<!--/--> 条，<!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> → <!--v:ipad-mini-a17pro:base_date-->2026-12-04<!--/--> |
+| 当前循环 | <!--v:iphone-17:base_cycle-->232<!--/--> | <!--v:ipad-mini-a17pro:base_cycle-->878<!--/--> |
+| 当前 NCC | <!--v:iphone-17:base_ncc-->3661<!--/--> mAh（<!--v:iphone-17:health_one-->99.2<!--/-->%） | <!--v:ipad-mini-a17pro:base_ncc-->4401<!--/--> mAh（<!--v:ipad-mini-a17pro:health_one-->87.8<!--/-->%） |
+| 窗口内 NCC 区间 | <!--v:iphone-17:ncc_lo-->3657<!--/--> – <!--v:iphone-17:ncc_hi-->3730<!--/--> mAh | <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh |
+| 实测充电电压上限 | <!--v:iphone-17:vac-->4500 → 4480<!--/--> mV | <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
+| 充电会话 | <!--v:iphone-17:sessions-->503<!--/--> | <!--v:ipad-mini-a17pro:sessions-->1109<!--/--> |
+| 每日 analytics | <!--v:iphone-17:snap_n-->25<!--/--> 份快照，11-09 → 12-03 | 无 |
 | 应用用量报告 | 7 天，45 个应用 | 无 |
 
 两条曲线在站点与 README 图上都按各自设计容量的百分比绘制，因为 3692 mAh 与 5015 mAh

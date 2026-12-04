@@ -15,8 +15,34 @@ import os
 from datetime import date, datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEV = os.path.join(ROOT, "devices", "iphone-17")
-RATED = 3692
+
+# Every device the repository tracks. The primary one keeps the default so the
+# existing callers (forecast.py, sync_docs.py, verify.py) read it unchanged;
+# the others are peers in the data layer and in the published tables.
+DEVICES = {
+    "iphone-17": {"label": "iPhone 17", "dir": "devices/iphone-17"},
+    "ipad-mini-a17pro": {"label": "iPad mini (A17 Pro)",
+                         "dir": "devices/ipad-mini-a17pro"},
+}
+DEFAULT_DEVICE = "iphone-17"
+DEV = os.path.join(ROOT, "devices", DEFAULT_DEVICE)
+
+
+def device_dir(device_id=DEFAULT_DEVICE):
+    return os.path.join(ROOT, DEVICES[device_id]["dir"])
+
+
+def device_meta(device_id=DEFAULT_DEVICE):
+    with open(os.path.join(device_dir(device_id), "device.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def rated_mah(device_id=DEFAULT_DEVICE):
+    meta = device_meta(device_id)
+    return meta.get("gauge_design_capacity_mah") or meta.get("rated_capacity_mah")
+
+
+RATED = rated_mah(DEFAULT_DEVICE)
 
 # Third-party cycle-node table for the iPhone 17 series
 # (docs/voltage-nodes.md). (node_cycle, cumulative derating in mV).
@@ -54,20 +80,22 @@ def _slope(xs, ys):
             sum((x - mx) ** 2 for x in xs))
 
 
-def snapshots():
+def snapshots(device_id=DEFAULT_DEVICE):
     out = []
-    for p in sorted(glob.glob(os.path.join(DEV, "analytics", "*.json"))):
+    for p in sorted(glob.glob(os.path.join(device_dir(device_id), "analytics", "*.json"))):
         with open(p, encoding="utf-8") as f:
             out.append(json.load(f))
     return sorted(out, key=lambda r: r["date"])
 
 
-def sessions():
-    return _csv(os.path.join(DEV, "charging-sessions.csv"))
+def sessions(device_id=DEFAULT_DEVICE):
+    path = os.path.join(device_dir(device_id), "charging-sessions.csv")
+    return _csv(path) if os.path.exists(path) else []
 
 
-def health_export():
-    return _csv(os.path.join(DEV, "health-samples.csv"))
+def health_export(device_id=DEFAULT_DEVICE):
+    path = os.path.join(device_dir(device_id), "health-samples.csv")
+    return _csv(path) if os.path.exists(path) else []
 
 
 def non_stale(snaps):
@@ -79,19 +107,21 @@ def non_stale(snaps):
     return out
 
 
-def derive():
-    snaps = snapshots()
-    sess = sessions()
-    export = health_export()
-    latest = snaps[-1]
+def derive(device_id=DEFAULT_DEVICE):
+    rated = rated_mah(device_id)
+    snaps = snapshots(device_id)
+    sess = sessions(device_id)
+    export = health_export(device_id)
+    latest = snaps[-1] if snaps else None
 
     # --- charging sessions (BDC_SBC, five-minute sampling) -----------------
     # These describe charging behaviour. They are NOT a throughput measure: the
     # 30-minute merge and the five-minute grid lose short top-ups, so summing
     # SOC gains gives ~0.9 cycles/day where the gauge counts 1.4.
-    total_pct = sum(int(r["charged_pct"]) for r in sess)
-    last_day = max(int(r["day_offset"]) for r in sess)
-    span_days = last_day - min(int(r["day_offset"]) for r in sess) + 1
+    total_pct = sum(int(r["charged_pct"]) for r in sess) if sess else 0
+    last_day = max((int(r["day_offset"]) for r in sess), default=0)
+    span_days = (last_day - min((int(r["day_offset"]) for r in sess), default=0) + 1
+                 if sess else 0)
 
     def window(n):
         pct = sum(int(r["charged_pct"]) for r in sess
@@ -103,17 +133,27 @@ def derive():
     # agree with each other, not with the diary), so a short window taken from
     # the diary is biased low. bdc-daily.csv samples the gauge twice a day
     # since the flash, which makes a clean cycles-per-day measurable.
-    bdc_path = os.path.join(DEV, "bdc", "bdc-daily.csv")
+    bdc_path = os.path.join(device_dir(device_id), "bdc", "bdc-daily.csv")
     bdc_rows = list(csv.DictReader(open(bdc_path, newline="", encoding="utf-8")))
     bdc_rows = [r for r in bdc_rows if r.get("TimeStamp") and r.get("CycleCount")]
     bdc_last = date.fromisoformat(bdc_rows[-1]["TimeStamp"][:10])
     bdc_base_cycle = int(bdc_rows[-1]["CycleCount"])
     bdc_last_row = bdc_rows[-1]
+    bdc_ncc = [int(r["NominalChargeCapacity"]) for r in bdc_rows if r.get("NominalChargeCapacity")]
+    vac_path = os.path.join(device_dir(device_id), "bdc", "vac-voltage-limit.csv")
+    vac_vals = sorted({r["VacVoltageLimit"] for r in _csv(vac_path)}) if os.path.exists(vac_path) else []
+    bdc_stats = {
+        "rows": len(bdc_rows),
+        "first": bdc_rows[0]["TimeStamp"][:10],
+        "ncc_lo": min(bdc_ncc) if bdc_ncc else None,
+        "ncc_hi": max(bdc_ncc) if bdc_ncc else None,
+        "vac": vac_vals,
+    }
     bdc_base = {
         "date": bdc_last_row["TimeStamp"][:10],
         "cycle": int(bdc_last_row["CycleCount"]),
         "ncc_mah": int(bdc_last_row["NominalChargeCapacity"]),
-        "health_pct": int(bdc_last_row["NominalChargeCapacity"]) / RATED * 100,
+        "health_pct": int(bdc_last_row["NominalChargeCapacity"]) / rated * 100,
     }
 
     def bdc_cycle_on(day):
@@ -130,11 +170,12 @@ def derive():
     ns = non_stale(snaps)
     gx = [datetime.fromisoformat(s["gauge_update_time_utc"].replace("Z", "+00:00"))
           .timestamp() / 86400 for s in ns]
-    gauge_rate = round(_slope(gx, [s["cycle_count"] for s in ns]), 3)
+    gauge_rate = round(_slope(gx, [s["cycle_count"] for s in ns]), 3) if len(ns) > 1 else None
 
     # --- old export regression (kept as a sensitivity case) ---------------
     ex = [date.fromisoformat(r["date"]).toordinal() for r in export]
-    export_rate = round(_slope(ex, [int(r["cycle_count"]) for r in export]), 4)
+    export_rate = (round(_slope(ex, [int(r["cycle_count"]) for r in export]), 4)
+                   if len(export) > 1 else None)
 
     # --- ageing from the 6-row health export ------------------------------
     # A segment whose NCC falls by more than STEP_THRESHOLD_MAH is a one-off
@@ -150,29 +191,33 @@ def derive():
         if ca < STEP_NODE <= cb:
             step_mah = na - nb
         elif na - nb <= STEP_THRESHOLD_MAH:
-            plateau.append((na - nb) / RATED * 100 / days)
-    plateau_pp_day = round(sum(plateau) / len(plateau), 5)
-    step_pp = round(step_mah / RATED * 100, 2)
+            plateau.append((na - nb) / rated * 100 / days)
+    plateau_pp_day = round(sum(plateau) / len(plateau), 5) if plateau else None
+    step_pp = round(step_mah / rated * 100, 2) if step_mah else None
 
     return {
-        "rated_mah": RATED,
+        "rated_mah": rated,
+        "device": device_id,
+        "bdc": bdc_stats,
+        "label": DEVICES[device_id]["label"],
         "base": {
             # BDC is the primary series: it never expires, it samples twice a
             # day and it reads the gauge live. The analytics snapshot stays the
             # source for what BDC does not carry (Apple's displayed percentage,
             # the gauge write time, the raw capacity estimate).
-            "date": bdc_base["date"] if bdc_base else latest["date"],
-            "cycle": bdc_base["cycle"] if bdc_base else latest["cycle_count"],
+            "date": bdc_base["date"] if bdc_base else (latest["date"] if latest else None),
+            "cycle": bdc_base["cycle"] if bdc_base else (latest["cycle_count"] if latest else None),
             "ncc_mah": bdc_base["ncc_mah"] if bdc_base else latest["nominal_charge_capacity_mah"],
             "health_pct": (bdc_base["health_pct"] if bdc_base
-                           else latest["nominal_charge_capacity_mah"] / RATED * 100),
-            "apple_display": latest["maximum_capacity_percent_reported"],
-            "vac_voltage_limit_mv": latest["vac_voltage_limit_mv"],
+                           else latest["nominal_charge_capacity_mah"] / rated * 100),
+            "apple_display": latest["maximum_capacity_percent_reported"] if latest else None,
+            "vac_voltage_limit_mv": latest["vac_voltage_limit_mv"] if latest else None,
             "source": "bdc" if bdc_base else "analytics",
-            "analytics_cycle": latest["cycle_count"],
-            "analytics_date": latest["date"],
+            "analytics_cycle": latest["cycle_count"] if latest else None,
+            "analytics_date": latest["date"] if latest else None,
         },
         "snapshot_count": len(snaps),
+        "has_analytics": bool(snaps),
         "non_stale_snapshot_count": len(ns),
         "diary": {
             "sessions": len(sess),
@@ -181,7 +226,7 @@ def derive():
             # Usage comes from the gauge, not from the session sums: the
             # charging record only sees what the five-minute sampling caught.
             "cycles_per_day": bdc_window(30),
-            "mah_per_day": bdc_window(30) * RATED,
+            "mah_per_day": (bdc_window(30) or 0) * rated,
             "session_cycles_per_day": round(total_pct / 100 / span_days, 2),
         },
         "rates": {
@@ -198,8 +243,9 @@ def derive():
             "bdc_span_days": (bdc_last - date.fromisoformat(
                 bdc_rows[0]["TimeStamp"][:10])).days,
             "gauge_regression": gauge_rate,
-            "gauge_span_days": round(gx[-1] - gx[0], 2),
-            "gauge_cycle_delta": ns[-1]["cycle_count"] - ns[0]["cycle_count"],
+            "gauge_span_days": round(gx[-1] - gx[0], 2) if len(gx) > 1 else None,
+            "gauge_cycle_delta": (ns[-1]["cycle_count"] - ns[0]["cycle_count"]
+                                  if len(ns) > 1 else None),
             "export_regression": export_rate,
         },
         "plateau_pp_per_day": plateau_pp_day,

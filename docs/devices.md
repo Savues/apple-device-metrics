@@ -13,14 +13,14 @@ are kept only as history.
 | | iPhone 17 | iPad mini (A17 Pro) |
 |---|---:|---:|
 | Model / OS | iPhone 17 / iOS 26.4.2 | iPad16,1 / iPadOS 18.7.3 |
-| Design capacity (gauge) | 3692 mAh | 5015 mAh |
-| BDC window | 305 samples, 2026-07-05 → 2026-12-04 | 1502 samples, 2024-11-13 → 2026-12-04 |
-| Cycle count now | 232 | 878 |
-| NCC now | 3661 mAh (99.2%) | 4401 mAh (87.8%) |
-| NCC range over the window | 3657 – 3730 mAh | 4296 – 5170 mAh |
-| Voltage ceiling observed | 4500 → 4480 mV (2026-11-06) | 4340 mV throughout |
-| Charging sessions | 503 | 1109 |
-| Daily analytics | 25 snapshots, 11-09 → 12-03 | none |
+| Design capacity (gauge) | <!--v:iphone-17:rated-->3692<!--/--> mAh | <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh |
+| BDC window | <!--v:iphone-17:bdc_n-->305<!--/--> samples, <!--v:iphone-17:bdc_first-->2026-07-05<!--/--> → <!--v:iphone-17:base_date-->2026-12-04<!--/--> | <!--v:ipad-mini-a17pro:bdc_n-->1502<!--/--> samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> → <!--v:ipad-mini-a17pro:base_date-->2026-12-04<!--/--> |
+| Cycle count now | <!--v:iphone-17:base_cycle-->232<!--/--> | <!--v:ipad-mini-a17pro:base_cycle-->878<!--/--> |
+| NCC now | <!--v:iphone-17:base_ncc-->3661<!--/--> mAh (<!--v:iphone-17:health_one-->99.2<!--/-->%) | <!--v:ipad-mini-a17pro:base_ncc-->4401<!--/--> mAh (<!--v:ipad-mini-a17pro:health_one-->87.8<!--/-->%) |
+| NCC range over the window | <!--v:iphone-17:ncc_lo-->3657<!--/--> – <!--v:iphone-17:ncc_hi-->3730<!--/--> mAh | <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh |
+| Voltage ceiling observed | <!--v:iphone-17:vac-->4500 → 4480<!--/--> mV | <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
+| Charging sessions | <!--v:iphone-17:sessions-->503<!--/--> | <!--v:ipad-mini-a17pro:sessions-->1109<!--/--> |
+| Daily analytics | <!--v:iphone-17:snap_n-->25<!--/--> snapshots, 11-09 → 12-03 | none |
 | App usage reports | 7 days, 45 apps | none |
 
 Both curves are drawn on the site and in the README chart as a share of each

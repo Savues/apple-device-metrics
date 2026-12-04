@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from params import (RATED, ROOT, derive, health_export, non_stale,  # noqa: E402
                     snapshots)
 
-INLINE = re.compile(r"<!--v:([a-z_]+)-->(.*?)<!--/-->", re.S)
+INLINE = re.compile(r"<!--v:([a-z0-9_:-]+)-->(.*?)<!--/-->", re.S)
 BLOCK = re.compile(r"<!--b:([a-z_]+)-->\n.*?\n<!--/b-->", re.S)
 LOCAL_TZ = timezone(timedelta(hours=8))   # device timezone (+0800)
 
@@ -242,6 +242,35 @@ def values():
         "fastest_lo": fastest["soc_start"],
         "fastest_hi": fastest["soc_end"],
     })
+
+    # Per-device namespace: <!--v:<device>:<key>--> resolves against that device
+    # instead of the primary one, so a second device can have its own numbers
+    # in the same documents.
+    from params import DEVICES, derive as derive_device
+    for dev in DEVICES:
+        try:
+            dp = derive_device(dev)
+        except (OSError, KeyError, ValueError):
+            continue
+        b = dp["base"]
+        v.update({
+            f"{dev}:label": dp["label"],
+            f"{dev}:base_date": b["date"],
+            f"{dev}:base_cycle": str(b["cycle"]),
+            f"{dev}:base_ncc": str(b["ncc_mah"]),
+            f"{dev}:health_two": f'{b["health_pct"]:.2f}',
+            f"{dev}:health_one": f'{b["health_pct"]:.1f}',
+            f"{dev}:rated": str(dp["rated_mah"]),
+            f"{dev}:sessions": str(dp["diary"]["sessions"]),
+            f"{dev}:span_days": str(dp["diary"]["span_days"]),
+            f"{dev}:rate": f'{dp["diary"]["cycles_per_day"]:.2f}',
+            f"{dev}:snap_n": str(dp["snapshot_count"]),
+            f"{dev}:bdc_n": str(dp["bdc"]["rows"]),
+            f"{dev}:bdc_first": dp["bdc"]["first"],
+            f"{dev}:ncc_lo": str(dp["bdc"]["ncc_lo"]),
+            f"{dev}:ncc_hi": str(dp["bdc"]["ncc_hi"]),
+            f"{dev}:vac": " → ".join(reversed(dp["bdc"]["vac"])),
+        })
     return v, blocks(P, fc)
 
 

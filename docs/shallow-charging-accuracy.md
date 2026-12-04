@@ -20,7 +20,7 @@ Two facts, neither of them visible in the data:
 
 The data agree. The <!--v:span_days-->153<!--/-->-day BDC record (<!--v:sessions-->503<!--/--> sessions since 2026-07-05)
 never exceeds <!--v:soc_end_max-->96<!--/-->% SOC, and <!--v:ge80_n-->5<!--/--> sessions end at ≥80%
-(<!--v:ge80_list-->80/80/80/81/82<!--/-->). Four of them are consistent with the limit
+(<!--v:ge80_list-->80/80/91/95/96<!--/-->). Four of them are consistent with the limit
 catching a late unplug; the fifth ends at 82%, above an 80% limit, and is
 recorded as unexplained rather than absorbed into that story. Termination piles
 up at <!--v:top_a-->77<!--/-->% (<!--v:top_a_n-->31<!--/--> sessions) and <!--v:top_b-->72<!--/-->% (<!--v:top_b_n-->29<!--/--> sessions).

@@ -1,0 +1,23 @@
+{
+  "sessions": 503,
+  "clean_sessions": 503,
+  "parse_errors": 0,
+  "span_days": 153,
+  "days_with_sessions": 153,
+  "total_duration_hours": 183.43,
+  "total_charged_pct": 14073,
+  "equivalent_full_cycles": 140.73,
+  "avg_duration_min": 21.88,
+  "avg_charged_pct": 27.98,
+  "avg_rate_pct_per_min": 1.2433,
+  "avg_rate_excl_anomaly": 1.2433,
+  "zero_charge_sessions": 0,
+  "soc_dropped_sessions": 0,
+  "soc_delta_mismatch": 0,
+  "rate_mismatch_gt_0_06": 0,
+  "max_sessions_one_day": 9,
+  "min_sessions_one_day": 1,
+  "avg_sessions_per_day": 3.29,
+  "device": "iphone-17",
+  "source": "BatteryBDC BDC_SBC, five-minute sampling, 30-minute session gap"
+}
