@@ -523,7 +523,8 @@ for readme in ("README.md", "README.zh.md"):
 print("\n=== BatteryBDC (sysdiagnose) ===")
 bdc = load("devices/iphone-17/bdc/bdc-daily.csv")
 sbc = load("devices/iphone-17/bdc/sbc-hourly.csv")
-check("bdc: 304 daily samples", len(bdc) == 304, str(len(bdc)))
+check("bdc: at least the 304 samples the archive started with",
+      len(bdc) >= 304, str(len(bdc)))
 check("bdc: timestamps unique and ascending",
       [r["TimeStamp"] for r in bdc] == sorted({r["TimeStamp"] for r in bdc}))
 check("bdc: first row is the post-flash placeholder",
@@ -534,12 +535,18 @@ check("bdc: real cycle baseline is 16, set before the flash",
 bdc_cycles = [int(r["CycleCount"]) for r in bdc]
 check("bdc: cycle count never decreases",
       all(b >= a for a, b in zip(bdc_cycles, bdc_cycles[1:])))
-check("bdc: latest sample is 2026-12-03, cycle 231, 3661 mAh, 101%",
-      bdc[-1]["TimeStamp"].startswith("2026-12-03")
-      and int(bdc[-1]["CycleCount"]) == 231
-      and int(bdc[-1]["NominalChargeCapacity"]) == 3661
-      and int(bdc[-1]["MaxCapacityPercent"]) == 101,
-      bdc[-1]["TimeStamp"])
+# Anchor a past sample, not the newest one: these rows are append-only, so a
+# fixed historical reading stays true while a "latest" pin breaks on import.
+anchor = [r for r in bdc if r["TimeStamp"].startswith("2026-12-03 13:13")]
+check("bdc: the 2026-12-03 13:13 sample reads 231 cycles / 3661 mAh / 101%",
+      len(anchor) == 1 and int(anchor[0]["CycleCount"]) == 231
+      and int(anchor[0]["NominalChargeCapacity"]) == 3661
+      and int(anchor[0]["MaxCapacityPercent"]) == 101)
+check("bdc: the newest sample is the forecast base",
+      bdc[-1]["TimeStamp"][:10] == P["base"]["date"]
+      and int(bdc[-1]["CycleCount"]) == P["base"]["cycle"]
+      and int(bdc[-1]["NominalChargeCapacity"]) == P["base"]["ncc_mah"],
+      f'{bdc[-1]["TimeStamp"]} cycle {bdc[-1]["CycleCount"]}')
 ncc = [int(r["NominalChargeCapacity"]) for r in bdc]
 check("bdc: nominal capacity stays inside 3650-3735 mAh",
       min(ncc) >= 3650 and max(ncc) <= 3735, f"{min(ncc)}-{max(ncc)}")
@@ -562,7 +569,8 @@ check("sbc: 3548 hourly rows, unique and ascending",
 check("sbc: state of charge stays within 0-100",
       all(0 <= int(r["StateOfCharge"]) <= 100 for r in sbc))
 chg = load("devices/iphone-17/bdc/charging-sessions.csv")
-check("charging: 501 sessions from BDC_SBC", len(chg) == 501, str(len(chg)))
+check("charging: at least the 501 sessions first derived",
+      len(chg) >= 501, str(len(chg)))
 check("charging: sessions are ordered and never overlap",
       all(a["start"] < b["start"] for a, b in zip(chg, chg[1:])))
 check("charging: every session gains charge",
@@ -570,8 +578,9 @@ check("charging: every session gains charge",
 check("charging: durations stay between 5 and 120 minutes",
       5 <= min(int(r["minutes"]) for r in chg) and max(int(r["minutes"]) for r in chg) <= 120,
       f"{min(int(r['minutes']) for r in chg)}-{max(int(r['minutes']) for r in chg)} min")
-check("charging: 10946 minutes in total",
-      sum(int(r["minutes"]) for r in chg) == 10946)
+check("charging: total minutes never shrink",
+      sum(int(r["minutes"]) for r in chg) >= 10946,
+      str(sum(int(r["minutes"]) for r in chg)))
 check("charging: peak power is 24.74 W",
       abs(max(float(r["peak_w"]) for r in chg) - 24.74) < 0.01)
 check("charging: hottest session reached 49.29 C",
@@ -606,7 +615,8 @@ check("bdc: NCC falls 19 mAh across the cycle-198 to 199 boundary",
 print("\n=== ipad-mini-a17pro (BDC only) ===")
 ipad = load("devices/ipad-mini-a17pro/bdc/bdc-daily.csv")
 ipad_dev = json.load(open(os.path.join(ROOT, "devices/ipad-mini-a17pro/device.json"), encoding="utf-8"))
-check("ipad: 1501 daily samples", len(ipad) == 1501, str(len(ipad)))
+check("ipad: at least the 1501 samples the archive started with",
+      len(ipad) >= 1501, str(len(ipad)))
 check("ipad: timestamps unique and ascending",
       [r["TimeStamp"] for r in ipad] == sorted({r["TimeStamp"] for r in ipad}))
 ipad_cycles = [int(r["CycleCount"]) for r in ipad]
@@ -615,20 +625,22 @@ check("ipad: cycle count never decreases",
 check("ipad: first sample is 2024-11-13 at cycle 2",
       ipad[0]["TimeStamp"].startswith("2024-11-13") and int(ipad[0]["CycleCount"]) == 2,
       ipad[0]["TimeStamp"])
-check("ipad: latest sample is 2026-12-03, cycle 878, 4401 mAh, 86%",
-      ipad[-1]["TimeStamp"].startswith("2026-12-03")
-      and int(ipad[-1]["CycleCount"]) == 878
-      and int(ipad[-1]["NominalChargeCapacity"]) == 4401
-      and int(ipad[-1]["MaxCapacityPercent"]) == 86,
-      ipad[-1]["TimeStamp"])
-check("ipad: device.json latest matches the table",
-      ipad_dev["latest"]["cycle_count"] == 878
-      and ipad_dev["latest"]["nominal_charge_capacity_mah"] == 4401)
+ipad_anchor = [r for r in ipad if r["TimeStamp"].startswith("2026-12-03 15:30")]
+check("ipad: the 2026-12-03 15:30 sample reads 878 cycles / 4401 mAh / 86%",
+      len(ipad_anchor) == 1 and int(ipad_anchor[0]["CycleCount"]) == 878
+      and int(ipad_anchor[0]["NominalChargeCapacity"]) == 4401
+      and int(ipad_anchor[0]["MaxCapacityPercent"]) == 86)
+# device.json is edited by hand on import; it must never run ahead of the table
+# and must not fall more than a few cycles behind it.
+ipad_lag = int(ipad[-1]["CycleCount"]) - ipad_dev["latest"]["cycle_count"]
+check("ipad: device.json latest trails the table by 0 to 5 cycles",
+      0 <= ipad_lag <= 5, f"lag {ipad_lag}")
 ipad_vac = load("devices/ipad-mini-a17pro/bdc/vac-voltage-limit.csv")
 check("ipad: every BDC_OBC sample reads 4340 mV",
       {r["VacVoltageLimit"] for r in ipad_vac} == {"4340"}, str(len(ipad_vac)))
 ipad_ch = load("devices/ipad-mini-a17pro/bdc/charging-sessions.csv")
-check("ipad: 1109 charging sessions", len(ipad_ch) == 1109, str(len(ipad_ch)))
+check("ipad: at least the 1109 sessions first derived",
+      len(ipad_ch) >= 1109, str(len(ipad_ch)))
 check("ipad: peak power is 13.34 W and the hottest session 40.5 C",
       abs(max(float(r["peak_w"]) for r in ipad_ch) - 13.34) < 0.01
       and abs(max(float(r["max_temp_c"]) for r in ipad_ch) - 40.5) < 0.01)
@@ -651,8 +663,13 @@ print("\n=== app usage reports ===")
 USAGE = os.path.join(ROOT, "devices/iphone-17/usage")
 usage_days = sorted(f[:-5] for f in os.listdir(USAGE)
                     if f.endswith(".json") and f != "catalog.json")
-check("usage: 7 dates archived", usage_days == [f"2026-11-{d}" for d in range(27, 31)]
+# The archive only grows; the device keeps about a week, so any run can add a
+# date but never remove one.
+check("usage: the first 7 dates are still archived",
+      usage_days[:7] == [f"2026-11-{d}" for d in range(27, 31)]
       + [f"2026-12-0{d}" for d in range(1, 4)], ", ".join(usage_days))
+check("usage: dates are unique and ascending",
+      usage_days == sorted(set(usage_days)) and len(usage_days) >= 7)
 usage = {d: json.load(open(os.path.join(USAGE, d + ".json"), encoding="utf-8")) for d in usage_days}
 check("usage: every digest has windows and apps",
       all(u["windows"] and u["apps"] for u in usage.values()))
