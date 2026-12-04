@@ -449,11 +449,18 @@ future = [n for n in LADDER if n > fc["base"]["cycle"]]
 check("forecast: node table = future nodes on the 4460/4440/4390 ladder",
       [(n["cycle"], n["vac_voltage_limit_mv"]) for n in fc["nodes"]] ==
       [(n, LADDER[n]) for n in future])
-check("forecast: 1000-cycle lock-in = one step per future node",
+# Lock-in is cumulative: the 200-cycle step is already inside the measured
+# base NCC, so it counts too.
+PAST_STEPS = 1 if fc["base"]["cycle"] >= 200 else 0
+check("forecast: 1000-cycle lock-in counts the passed node as well",
       abs(fc["at_1000_cycles"]["reversible_lockin_mah"] -
-          len([n for n in future if n <= 1000]) *
+          (PAST_STEPS + len([n for n in future if n <= 1000])) *
           P["step_pp_per_node"] / 100 * RATED) < 0.2,
-      f"{len(future)} future nodes")
+      f"{PAST_STEPS} passed + {len(future)} future nodes")
+check("forecast: the base row reports the lock-in already in the cell",
+      abs(fc["base"]["node_lockin_mah"] - PAST_STEPS *
+          P["step_pp_per_node"] / 100 * RATED) < 0.2,
+      f'{fc["base"]["node_lockin_mah"]} mAh')
 
 # The committed outputs must equal a fresh run of forecast.py, so a new
 # snapshot cannot be imported without regenerating the forecast.

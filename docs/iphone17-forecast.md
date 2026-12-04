@@ -88,17 +88,17 @@ to fit a curve. Do not assume it follows the blue line.
 
 | Date | Cycles | Voltage | NCC health | **NCC mAh** | Lock-in mAh | Chemical-only mAh |
 |------|--------|---------|-----------|-------------|-------------|-------------------|
-| 2026-12-04 (now) | 232 | 4480 mV | **99.160%** | **3661** | 0 | 3661 |
-| **2026-12-18** | 250 | 4460 mV | **98.663%** | **3643** | 16 | 3659 |
-| **2027-01-26** | 300 | 4440 mV | **98.045%** | **3620** | 32 | 3652 |
-| **2028-07-30** | 1000 | 4390 mV | **94.992%** | **3507** | 48 | **3555** |
+| 2026-12-04 (now) | 232 | 4480 mV | **99.160%** | **3661** | 16 | 3677 |
+| **2026-12-18** | 250 | 4460 mV | **98.663%** | **3643** | 32 | 3674 |
+| **2027-01-26** | 300 | 4440 mV | **98.045%** | **3620** | 48 | 3668 |
+| **2028-07-30** | 1000 | 4390 mV | **94.992%** | **3507** | 64 | **3571** |
 
 <!--/b-->
 
 ![forecast curve](iphone17-forecast.svg)
 
-At 1000 cycles: **NCC ≈ <!--v:ncc_kilo-->3507<!--/--> mAh**, of which **<!--v:lockin_kilo-->48<!--/--> mAh is reversible
-lock-in**; genuine chemical wear is only **<!--v:wear_kilo-->137<!--/--> mAh** (3692 nameplate → <!--v:chem_kilo-->3555<!--/-->, −<!--v:wear_kilo_pct-->3.7<!--/-->%).
+At 1000 cycles: **NCC ≈ <!--v:ncc_kilo-->3507<!--/--> mAh**, of which **<!--v:lockin_kilo-->64<!--/--> mAh is reversible
+lock-in**; genuine chemical wear is only **<!--v:wear_kilo-->121<!--/--> mAh** (3692 nameplate → <!--v:chem_kilo-->3571<!--/-->, −<!--v:wear_kilo_pct-->3.3<!--/-->%).
 
 **Read it this way**: the blue line falls mainly in **small discrete steps**
 at 250 and 300 cycles, then resumes a very shallow plateau. Between nodes

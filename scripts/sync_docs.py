@@ -326,7 +326,8 @@ def blocks(P, fc):
                 "|------|--------|---------|-----------|-------------|-------------|-------------------|",
                 f"| {base['date']}{now} | {base['cycle']} | "
                 f"{P['base']['vac_voltage_limit_mv']} mV | **{base['health_pct']:.3f}%** | "
-                f"**{base['ncc_mah']}** | 0 | {base['ncc_mah']} |"]
+                f"**{base['ncc_mah']}** | {rnd(fc['base'].get('node_lockin_mah', 0))} | "
+                f"{rnd(base['ncc_mah'] + fc['base'].get('node_lockin_mah', 0))} |"]
         for i, nd in enumerate(fc["nodes"]):
             chem = rnd(nd['chemical_only_mah'])
             if i == len(fc["nodes"]) - 1:

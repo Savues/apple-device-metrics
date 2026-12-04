@@ -259,7 +259,9 @@
     add(s, "circle", { cx: X(rows[0].c), cy: Y(rows[0].n), r: 5, fill: css("--blue") });
 
     const tr = [{ cycle: D.fc.base.cycle, date: D.fc.base.date, vac_voltage_limit_mv: +D.tl[D.tl.length - 1].vac_voltage_limit_mv,
-      ncc_health_pct: D.fc.base.health_pct, ncc_mah: D.fc.base.ncc_mah, node_lockin_mah: 0, chemical_only_mah: D.fc.base.ncc_mah, now: true },
+      ncc_health_pct: D.fc.base.health_pct, ncc_mah: D.fc.base.ncc_mah,
+      node_lockin_mah: D.fc.base.node_lockin_mah,
+      chemical_only_mah: +(D.fc.base.ncc_mah + (D.fc.base.node_lockin_mah || 0)).toFixed(1), now: true },
       ...D.fc.nodes];
     $("#fc-table").innerHTML =
       `<thead><tr>${["date", "cycle", "mv", "health", "mah", "lock", "chem"].map((k) => `<th>${t("th." + k)}</th>`).join("")}</tr></thead><tbody>` +

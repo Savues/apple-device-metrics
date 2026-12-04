@@ -5,6 +5,7 @@
   "base": {
     "date": "2026-12-04",
     "cycle": 232,
+    "node_lockin_mah": 15.9,
     "ncc_mah": 3661,
     "health_pct": 99.16,
     "apple_max_capacity_percent": 101,
@@ -45,9 +46,9 @@
       "vac_voltage_limit_mv": 4460,
       "ncc_health_pct": 98.663,
       "ncc_mah": 3642.6,
-      "node_lockin_mah": 15.9,
-      "chemical_only_pct": 99.093,
-      "chemical_only_mah": 3658.5
+      "node_lockin_mah": 31.8,
+      "chemical_only_pct": 99.523,
+      "chemical_only_mah": 3674.4
     },
     {
       "cycle": 300,
@@ -56,9 +57,9 @@
       "vac_voltage_limit_mv": 4440,
       "ncc_health_pct": 98.045,
       "ncc_mah": 3619.8,
-      "node_lockin_mah": 31.8,
-      "chemical_only_pct": 98.905,
-      "chemical_only_mah": 3651.6
+      "node_lockin_mah": 47.6,
+      "chemical_only_pct": 99.335,
+      "chemical_only_mah": 3667.5
     },
     {
       "cycle": 1000,
@@ -67,18 +68,18 @@
       "vac_voltage_limit_mv": 4390,
       "ncc_health_pct": 94.992,
       "ncc_mah": 3507.1,
-      "node_lockin_mah": 47.6,
-      "chemical_only_pct": 96.282,
-      "chemical_only_mah": 3554.7
+      "node_lockin_mah": 63.5,
+      "chemical_only_pct": 96.712,
+      "chemical_only_mah": 3570.6
     }
   ],
   "at_1000_cycles": {
     "ncc_health_pct": 94.992,
     "ncc_mah": 3507.1,
-    "reversible_lockin_mah": 47.6,
-    "chemical_only_pct": 96.282,
-    "chemical_only_mah": 3554.7,
-    "total_wear_mah": 137.3
+    "reversible_lockin_mah": 63.5,
+    "chemical_only_pct": 96.712,
+    "chemical_only_mah": 3570.6,
+    "total_wear_mah": 121.4
   },
   "sensitivity_to_usage_rate": [
     {

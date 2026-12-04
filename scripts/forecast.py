@@ -21,7 +21,7 @@ import sys
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from params import NODES, FIRST_BAND_MV, RATED, ROOT, derive  # noqa: E402
+from params import NODES, FIRST_BAND_MV, RATED, ROOT, STEP_NODE, derive  # noqa: E402
 
 P = derive()
 
@@ -71,16 +71,21 @@ def derating_mv(cycle):
 
 
 # Only nodes still ahead of the base cost a future step; a node already
-# passed is contained in the measured base NCC.
+# The base already sits past its first node (200 cycles, 4500 -> 4480 mV), so
+# that step's lock-in is inside the measured NCC and must be reported, not
+# assumed away. Future nodes are the ladder entries still ahead.
+LADDER_NODES = [STEP_NODE] + [n for n, _ in NODES]
+PAST_STEPS = sum(1 for n in LADDER_NODES if n <= BASE_CYCLE)
 FUTURE_NODES = [(n, mv) for n, mv in NODES if n > BASE_CYCLE]
 
 
 def at(cycle, rate=CYCLES_PER_DAY):
     days = (cycle - BASE_CYCLE) / rate
     plateau = PLATEAU_PP_PER_DAY * days
-    steps = sum(1 for n, _ in FUTURE_NODES if cycle >= n) * STEP_PP_PER_NODE
-    health = BASE_HEALTH - plateau - steps
-    chemical = BASE_HEALTH - plateau
+    future_steps = sum(1 for n, _ in FUTURE_NODES if cycle >= n) * STEP_PP_PER_NODE
+    total_steps = future_steps + PAST_STEPS * STEP_PP_PER_NODE
+    health = BASE_HEALTH - plateau - future_steps
+    chemical = health + total_steps
     return {
         "date": (BASE_DATE + timedelta(days=days)).isoformat(),
         "days_from_base": round(days, 1),
@@ -90,8 +95,9 @@ def at(cycle, rate=CYCLES_PER_DAY):
         "ncc_mah": round(health / 100 * RATED, 1),
         "plateau_loss_pp": round(plateau, 3),
         "plateau_loss_mah": round(plateau / 100 * RATED, 1),
-        "node_lockin_pp": round(steps, 3),
-        "node_lockin_mah": round(steps / 100 * RATED, 1),
+        "node_lockin_pp": round(total_steps, 3),
+        "node_lockin_mah": round(total_steps / 100 * RATED, 1),
+        "node_lockin_future_mah": round(future_steps / 100 * RATED, 1),
         "chemical_only_pct": round(chemical, 3),
         "chemical_only_mah": round(chemical / 100 * RATED, 1),
         "apple_display": APPLE_DISPLAY if cycle == BASE_CYCLE else "",
@@ -142,6 +148,7 @@ def main():
         "generated_from": "scripts/params.py (derived from published CSV/JSON; no hand-entered constants)",
         "base": {
             "date": BASE_DATE.isoformat(), "cycle": BASE_CYCLE,
+            "node_lockin_mah": round(PAST_STEPS * STEP_PP_PER_NODE / 100 * RATED, 1),
             "ncc_mah": BASE_NCC, "health_pct": round(BASE_HEALTH, 3),
             "apple_max_capacity_percent": APPLE_DISPLAY,
             "source": P["base"]["source"],
