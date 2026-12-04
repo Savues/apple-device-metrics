@@ -45,36 +45,69 @@ month-by-month table this replaces is in git history; the live numbers are in
 
 ## Did this device step its voltage down?
 
-Probably yes, but this archive cannot show the transitions. `VacVoltageLimit`
-is the only field that carries the ceiling, and the 2,724 `BDC_OBC` samples that
-hold it start at **cycle 477** (2025-11-15) and run to cycle 878. Every one reads
-**4340 mV**. A constant value across 400 cycles inside a single band is what the
-ladder predicts whether or not the device stepped earlier, so the observation
-neither confirms nor refutes a step-down.
+Probably yes. The field that carries the ceiling, `VacVoltageLimit`, only starts
+at **cycle 477** (2025-11-15) and reads **4340 mV** in all 2,724 samples through
+cycle 878. Constant inside one band is what the ladder predicts either way, so
+that alone settles nothing. Three separate tests narrow it.
 
-Two indirect arguments point at "it stepped":
+### 1. The arithmetic lands on a rung
 
-1. **The arithmetic lands on a rung.** 4340 mV is exactly 4400 − 3×0.02, the
-   300–999 rung of a 4.40 V platform. On a 4.45 V platform the same rung would
-   read 4390 mV, and 4340 mV would require the extra −0.05 V that only applies at
-   1000 cycles — not at 878.
-2. **The charging voltage envelope falls.** The daily maximum of
-   `ChargingVoltage` is 4419 mV over cycles 0–99, 4381 mV over 100–199, 4363 mV
-   over 200–299 and at or below 4340 mV after cycle 500. Every one of the seven
-   samples above 4400 mV sits below cycle 100. That is the shape of a few 20 mV
-   steps, though `ChargingVoltage` is a sampled target, not the ceiling itself.
+4340 mV is exactly 4400 − 3×0.02, the 300–999 rung of a 4.40 V platform. On a
+4.45 V platform the same rung reads 4390 mV, and 4340 mV would need the extra
+−0.05 V that applies at 1000 cycles — not at 878.
 
-**What the five-minute telemetry adds**: the SBC family does carry terminal
-voltage, but only from 2025-11-26 (cycle ~500). Inside that window it confirms
-the ceiling independently — on 2026-03-15 the pack sits at 4340 mV from 90% to
-99% while the current tapers from 1585 to 508 mA, a textbook constant-voltage
-phase. Outside that window there is no cell-voltage record at all.
+### 2. The charging-voltage envelope falls by three rungs
 
-**What would settle it**: `VacVoltageLimit` from before cycle 300, and nothing
-in the archive can supply it — `BDC_OBC`, `BDC_SBC` and `BDC_SmartCharging` all
-rotate at about 13 months, and powerlog rolls on a similar schedule, so the
-early ceiling is gone on this device. The arithmetic above is the strongest
-evidence that will ever exist here.
+`ChargingVoltage` is recorded every day, so it reaches back before cycle 477:
+
+| Cycle band | Samples | Max | 95th percentile | Median |
+|-----------:|--------:|----:|----------------:|-------:|
+| 0–199 | 281 | 4419 | **4395** | 4330 |
+| 200–249 | 54 | 4358 | 4335 | 4327 |
+| 250–299 | 83 | 4363 | 4335 | 4327 |
+| 300–499 | 353 | 4386 | 4348 | 4327 |
+| 500–878 | 731 | 4370 | 4335 | 4323 |
+
+The 95th percentile falls from 4395 to 4335 — about 60 mV, three rungs — between
+the first band and everything after cycle 200. A flat 4340 mV ceiling from day
+one could not produce 4395 mV at cycle 99. The middle rungs (4380, 4360) are not
+resolvable: those two bands hold only 137 samples and most sessions end before
+the constant-voltage phase.
+
+### 3. The capacity curve cannot settle it
+
+Smoothing NCC and looking for step drops finds **53 steps over 876 cycles**: a
+median of **11 mAh**, an interquartile range of 9 to 17, one every 16.5 cycles.
+
+The three largest are gauge recalibrations, not nodes:
+
+| Cycle | `Qmax0` | NCC across the step |
+|------:|--------:|--------------------:|
+| 196 | 5251 → 5130 (−121) | 4988 → 4796 (**−192**) |
+| 427 | 5126 → 4984 (−142) | 4787 → 4592 (**−195**) |
+| 785 | 4918 → 4818 (−100) | 4581 → 4499 (**−82**) |
+
+Those three account for **469 of the 761 mAh** total loss, **62%**. At the nodes
+themselves the nearest steps are **14 mAh** around cycle 250 and **10 mAh**
+around cycle 300 — the median step is 11, and a step landing there by chance is
+about a **12%** event. The nodes cannot be read out of this curve.
+
+If three voltage steps cost 10 to 14 mAh each, that is 30 to 42 mAh, **4 to 6%**
+of the loss: real, but inside the noise of the gauge.
+
+### What the five-minute telemetry adds
+
+`BDC_SBC` carries terminal voltage, but only from 2025-11-26 (cycle ~500). Inside
+that window it confirms the ceiling independently: on 2026-03-15 the pack sits at
+4340 mV from 90% to 99% while the current tapers from 1585 to 508 mA, a textbook
+constant-voltage phase.
+
+### What would settle it
+
+`VacVoltageLimit` from before cycle 300. Nothing in the archive can supply it —
+`BDC_OBC`, `BDC_SBC` and `BDC_SmartCharging` all rotate at about 13 months and
+powerlog rolls on a similar schedule, so the early ceiling is gone on this
+device.
 
 ## Limits
 
