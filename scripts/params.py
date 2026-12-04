@@ -187,22 +187,35 @@ def derive(device_id=DEFAULT_DEVICE):
     export_rate = (round(_slope(ex, [int(r["cycle_count"]) for r in export]), 4)
                    if len(export) > 1 else None)
 
-    # --- ageing from the 6-row health export ------------------------------
-    # A segment whose NCC falls by more than STEP_THRESHOLD_MAH is a one-off
-    # step (126->152 and the 200-node 194->208, docs/findings.md); all other
-    # segments form the plateau. The step used for future nodes is the one
-    # that straddles the observed 200-cycle node. NCC/3692 throughout.
-    plateau, step_mah = [], None
+    # --- ageing from the BDC series (Theil-Sen) ----------------------------
+    # The six-row export this used to come from is one of the deprecated
+    # sources, and it sampled a quiet stretch: 0.00477 pp/day against 0.0140
+    # from the daily BDC record. The median of pairwise slopes ignores the
+    # gauge recalibrations, which are outliers by construction.
+    def _theil_sen(pts):
+        step = max(1, len(pts) // 400)
+        sample = pts[::step]
+        slopes = []
+        for i, (t0, v0) in enumerate(sample):
+            for t1, v1 in sample[i + 1:]:
+                if t1 - t0 >= 7:
+                    slopes.append((v1 - v0) / (t1 - t0))
+        if not slopes:
+            return None
+        slopes.sort()
+        return slopes[len(slopes) // 2]
+
+    bdc_pts = [(date.fromisoformat(r["TimeStamp"][:10]).toordinal(),
+                int(r["NominalChargeCapacity"])) for r in bdc_rows]
+    slope_mah_day = _theil_sen(bdc_pts)
+    plateau_pp_day = (round(slope_mah_day / rated * 100, 5)
+                      if slope_mah_day is not None else None)
+
+    # The step size still comes from the observed 200-cycle node.
+    step_mah = None
     for a, b in zip(export, export[1:]):
-        ca, cb = int(a["cycle_count"]), int(b["cycle_count"])
-        na, nb = int(a["nominal_capacity_mah"]), int(b["nominal_capacity_mah"])
-        days = date.fromisoformat(b["date"]).toordinal() - \
-            date.fromisoformat(a["date"]).toordinal()
-        if ca < STEP_NODE <= cb:
-            step_mah = na - nb
-        elif na - nb <= STEP_THRESHOLD_MAH:
-            plateau.append((na - nb) / rated * 100 / days)
-    plateau_pp_day = round(sum(plateau) / len(plateau), 5) if plateau else None
+        if int(a["cycle_count"]) < STEP_NODE <= int(b["cycle_count"]):
+            step_mah = int(a["nominal_capacity_mah"]) - int(b["nominal_capacity_mah"])
     step_pp = round(step_mah / rated * 100, 2) if step_mah else None
 
     return {
@@ -259,7 +272,8 @@ def derive(device_id=DEFAULT_DEVICE):
             "export_regression": export_rate,
         },
         "plateau_pp_per_day": plateau_pp_day,
-        "plateau_segments": len(plateau),
+        "plateau_segments": len(bdc_pts),
+        "plateau_source": "BDC Theil-Sen slope, recalibrations treated as outliers",
         "step_pp_per_node": step_pp,
         "step_mah_observed": step_mah,
     }

@@ -185,7 +185,7 @@ life extension of lithium-ion batteries"，*Journal of Energy Storage*，
 **中期（500–1000 次循环，约 2027–2028 年）。** 注意本节只基于
 跨设备背景。仅基于 iPhone 17 的预测
 （[`iphone17-forecast.md`](iphone17-forecast.zh.md)）给出 1000 次循环时 NCC 健康度约 94.9%
-（<!--v:ncc_kilo-->3507<!--/--> mAh），且在建模时间窗内**不会**降到 80%。
+（<!--v:ncc_kilo-->3301<!--/--> mAh），且在建模时间窗内**不会**降到 80%。
 即使显示值确实降到 80%，按 §0，其中很大一部分是可逆
 锁容而不是磨损，因此它既不是单纯的磨损指标，也不是
 寿命终点阈值。

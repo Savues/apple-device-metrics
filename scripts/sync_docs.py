@@ -310,9 +310,9 @@ def blocks(P, fc):
     out["fc_model"] = "\n".join([
         "```",
         f"health(cycle) = {base['health_pct']:.3f}",
-        f"              − {P['plateau_pp_per_day']} × days                 (plateau / chemical ageing)",
+        f"              − {abs(P['plateau_pp_per_day'])} × days                 (plateau / chemical ageing)",
         f"              − {P['step_pp_per_node']}  × (# of future nodes)   (reversible lock-in)",
-        f"chemical_only(cycle) = {base['health_pct']:.3f} − {P['plateau_pp_per_day']} × days",
+        f"chemical_only(cycle) = {base['health_pct']:.3f} − {abs(P['plateau_pp_per_day'])} × days",
         f"days = (cycle − {base['cycle']}) / {rate:.2f}                 (CURRENT usage)",
         f"mAh  = pct / 100 × {RATED}                     (fixed nameplate)",
         "```",

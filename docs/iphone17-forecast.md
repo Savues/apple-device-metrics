@@ -31,7 +31,7 @@ Reproduce: `python3 scripts/forecast.py` →
 | Base NCC / health | <!--v:base_ncc-->3661<!--/--> mAh / **<!--v:base_health-->99.160<!--/-->%** | <!--v:base_md-->12-04<!--/--> analytics, `NCC/3692` |
 | Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->25<!--/--> analytics files |
 | Cycle rate (current) | **<!--v:rate-->1.27<!--/--> /day = <!--v:mah_day-->4689<!--/--> mAh/day** | Gauge slope over the last 30 days, recorded in BDC. Cross-check: <!--v:gauge_n-->22<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→229<!--/--> over <!--v:gauge_span-->23.86<!--/--> days) = <!--v:gauge_rate-->1.23<!--/-->/day by regression. The <!--v:span_days-->153<!--/-->-day charging record (<!--v:charged_sum-->14073<!--/-->% of session SOC gains) is a behaviour log and is not used for throughput |
-| Plateau slope | **0.00476 pp/day = 0.176 mAh/day** | mean of 3 non-step segments in that export |
+| Plateau slope | **0.014 pp/day = 0.517 mAh/day** | Theil-Sen median slope over the 305 daily BDC samples, which treats the gauge recalibrations as outliers |
 | Step per 20 mV node | **−0.43 pp = −15.9 mAh** | the 200-node step (3675→3659 mAh) |
 | Voltage nodes | 250 / 300 / ≥1000 → 4460 / 4440 / 4390 mV | third-party table (≥1000 extrapolated) |
 
@@ -59,9 +59,9 @@ and is **not** a prediction for this one.
 
 ```
 health(cycle) = 99.160
-              − 0.00476 × days                 (plateau / chemical ageing)
+              − 0.014 × days                 (plateau / chemical ageing)
               − 0.43  × (# of future nodes)   (reversible lock-in)
-chemical_only(cycle) = 99.160 − 0.00476 × days
+chemical_only(cycle) = 99.160 − 0.014 × days
 days = (cycle − 232) / 1.27                 (CURRENT usage)
 mAh  = pct / 100 × 3692                     (fixed nameplate)
 ```
@@ -89,20 +89,20 @@ to fit a curve. Do not assume it follows the blue line.
 | Date | Cycles | Voltage | NCC health | **NCC mAh** | Lock-in mAh | Chemical-only mAh |
 |------|--------|---------|-----------|-------------|-------------|-------------------|
 | 2026-12-04 (now) | 232 | 4480 mV | **99.160%** | **3661** | 16 | 3677 |
-| **2026-12-18** | 250 | 4460 mV | **98.663%** | **3643** | 32 | 3674 |
-| **2027-01-26** | 300 | 4440 mV | **98.045%** | **3620** | 48 | 3668 |
-| **2028-07-30** | 1000 | 4390 mV | **94.992%** | **3507** | 64 | **3571** |
+| **2026-12-18** | 250 | 4460 mV | **98.532%** | **3638** | 32 | 3670 |
+| **2027-01-26** | 300 | 4440 mV | **97.551%** | **3602** | 48 | 3649 |
+| **2028-07-30** | 1000 | 4390 mV | **89.404%** | **3301** | 64 | **3364** |
 
 <!--/b-->
 
 ![forecast curve](iphone17-forecast.svg)
 
-At 1000 cycles: **NCC ≈ <!--v:ncc_kilo-->3507<!--/--> mAh**, of which **<!--v:lockin_kilo-->64<!--/--> mAh is reversible
-lock-in**; genuine chemical wear is only **<!--v:wear_kilo-->121<!--/--> mAh** (3692 nameplate → <!--v:chem_kilo-->3571<!--/-->, −<!--v:wear_kilo_pct-->3.3<!--/-->%).
+At 1000 cycles: **NCC ≈ <!--v:ncc_kilo-->3301<!--/--> mAh**, of which **<!--v:lockin_kilo-->64<!--/--> mAh is reversible
+lock-in**; genuine chemical wear is only **<!--v:wear_kilo-->328<!--/--> mAh** (3692 nameplate → <!--v:chem_kilo-->3364<!--/-->, −<!--v:wear_kilo_pct-->8.9<!--/-->%).
 
 **Read it this way**: the blue line falls mainly in **small discrete steps**
 at 250 and 300 cycles, then resumes a very shallow plateau. Between nodes
-the cell loses just **0.176 mAh/day ≈ 5.3 mAh/month**. Each voltage node
+the cell loses **0.517 mAh/day ≈ 15.7 mAh/month**. Each voltage node
 costs ~**16 mAh** of displayed capacity, reversibly.
 
 ### 3.1 Sensitivity to daily usage rate
@@ -114,12 +114,12 @@ health at a given cycle barely changes, but the **dates** move a lot.
 
 | Usage window | cycles/day | mAh/day | 250 node | 1000 node | NCC mAh @1000 |
 |--------------|-----------|---------|----------|-----------|---------------|
-| recent 7 days | 1.14 | 4209 | 2026-12-19 | 2028-10-07 | 3495 |
-| recent 14 days | 1.07 | 3950 | 2026-12-20 | 2028-11-20 | 3487 |
-| independent gauge snapshots (regression) | 1.23 | 4541 | 2026-12-18 | 2028-08-19 | 3504 |
-| **recent 30 days (primary)** | **1.27** | **4689** | **2026-12-18** | **2028-07-30** | **3507** |
-| recent 60 days | 1.45 | 5353 | 2026-12-16 | 2028-05-16 | 3520 |
-| old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-15 | 2028-04-16 | 3526 |
+| recent 7 days | 1.14 | 4209 | 2026-12-19 | 2028-10-07 | 3265 |
+| recent 14 days | 1.07 | 3950 | 2026-12-20 | 2028-11-20 | 3242 |
+| independent gauge snapshots (regression) | 1.23 | 4541 | 2026-12-18 | 2028-08-19 | 3291 |
+| **recent 30 days (primary)** | **1.27** | **4689** | **2026-12-18** | **2028-07-30** | **3301** |
+| recent 60 days | 1.45 | 5353 | 2026-12-16 | 2028-05-16 | 3340 |
+| old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-15 | 2028-04-16 | 3355 |
 
 <!--/b-->
 
@@ -136,7 +136,7 @@ at current usage it is **~2028-07**, three months later.
 - That is why the earlier cross-device concave curve should not be applied:
   it was shaped by `reference-01/02`, which are older phones with irregular
   usage.
-- **80% is not a deadline here.** With ~0.0048 pp/day plateau plus three
+- **80% is not a deadline here.** With ~0.014 pp/day plateau plus four
   remaining node steps, this curve does not reach 80% within the modelled
   window (to 1500 cycles). The official 1000/80 figure is a displayed-value
   commitment that contains lock-in, not a wear measurement (see

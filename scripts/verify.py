@@ -421,9 +421,9 @@ check("forecast: gauge cross-check within 10% of diary rate",
 check("forecast: old inflated rate explicitly withdrawn",
       "withdrawn" in str(fc["current_usage"]["previous_rate_withdrawn"]).lower() or
       "biased high" in str(fc["current_usage"]["previous_rate_withdrawn"]).lower())
-check("forecast: plateau/step derived from health export",
+check("forecast: plateau derived from the BDC series, step from the export",
       fc["current_usage"]["plateau_wear_mah_per_day"] ==
-      round(P["plateau_pp_per_day"] / 100 * RATED, 3) and
+      round(abs(P["plateau_pp_per_day"]) / 100 * RATED, 3) and
       fc["current_usage"]["lockin_mah_per_20mv_node"] ==
       round(P["step_pp_per_node"] / 100 * RATED, 1),
       f"{P['plateau_pp_per_day']} pp/day, {P['step_pp_per_node']} pp/node")
