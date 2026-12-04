@@ -1,5 +1,10 @@
 # iphone-17（iPhone 17）—— 电池曲线预测
 
+> **已停用。** 本文依据的是手工转写的 94 天充电日记、第三方电压表或拟合的老化曲线。
+> 仓库现在以 BatteryBDC 与每日 analytics 为数据源；实测结论见
+> [`devices.md`](devices.zh.md)。本文仅作历史保留。
+
+
 [English](iphone17-forecast.md) · **中文**
 
 > 本文为英文原文的中文翻译；数值、字段名与结论以[英文版](iphone17-forecast.md)为准。

@@ -1,5 +1,11 @@
 # Charge Limit 80% enabled, but always unplugged before 80% — what the gauge can and cannot know
 
+> **Deprecated.** This document reasons from the transcribed 94-day diary, from
+> third-party voltage tables or from a fitted ageing curve. The repository now
+> takes BatteryBDC and the daily analytics as its sources; see
+> [`devices.md`](devices.md) for the measured picture. Kept as history.
+
+
 **Status**: methodological boundary note, revised 2026-11-16 (second
 correction, see [`corrections.md` §11](corrections.md)). No repository
 conclusions are overturned; several gain an explicit condition.

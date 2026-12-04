@@ -1,5 +1,11 @@
 # iphone-17 (iPhone 17) — battery curve forecast
 
+> **Deprecated.** This document reasons from the transcribed 94-day diary, from
+> third-party voltage tables or from a fitted ageing curve. The repository now
+> takes BatteryBDC and the daily analytics as its sources; see
+> [`devices.md`](devices.md) for the measured picture. Kept as history.
+
+
 **Scope**: compute the main device's future curve from its own
 data only. The two reference devices are **excluded** from this forecast
 (irregular usage; their ageing anchors must not be fitted to this device).

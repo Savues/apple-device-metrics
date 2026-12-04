@@ -1,5 +1,11 @@
 # Findings — iPhone 17
 
+> **Deprecated.** This document reasons from the transcribed 94-day diary, from
+> third-party voltage tables or from a fitted ageing curve. The repository now
+> takes BatteryBDC and the daily analytics as its sources; see
+> [`devices.md`](devices.md) for the measured picture. Kept as history.
+
+
 All computations are reproducible with `python3 scripts/verify.py`.
 Datasets: [`health-samples.csv`](../devices/iphone-17/health-samples.csv),
 [`charging-sessions.csv`](../devices/iphone-17/charging-sessions.csv).

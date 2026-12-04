@@ -11,13 +11,18 @@
 
 </div>
 
-Battery and charging measurements from an iPhone 17 and an iPad mini, plus
-three single-snapshot reference devices, published de-identified. The numbers
-come from iOS analytics files, BatteryBDC archives and a charging log, not from
-marketing material; the scripts that turn those files into the tables below are
-in the repository.
+Battery measurements from two devices — an iPhone 17 and an iPad mini (A17 Pro)
+— plus three single-snapshot references, published de-identified. Every number
+comes from the devices themselves: `BatteryBDC` archives, and the daily
+analytics snapshots where the phone still has them. Nothing here is inferred
+from marketing material or from a second-hand voltage table.
 
-### At a glance (iPhone 17, latest gauge read <!--v:base_date-->2026-12-04<!--/-->)
+Start with [`docs/devices.md`](docs/devices.md) for the measured picture: both
+devices side by side, the charging record, and the app-usage data.
+The documents that reasoned from a transcribed diary or a fitted ageing curve
+are marked deprecated at the top of each file.
+
+### iPhone 17 at a glance (latest gauge read <!--v:base_date-->2026-12-04<!--/-->)
 
 | Cycles | NCC | NCC ÷ 3692 | Apple displayed | Voltage target | Usage |
 |:-:|:-:|:-:|:-:|:-:|:-:|

@@ -1,5 +1,11 @@
 # Lifetime projection after the voltage step-down
 
+> **Deprecated.** This document reasons from the transcribed 94-day diary, from
+> third-party voltage tables or from a fitted ageing curve. The repository now
+> takes BatteryBDC and the daily analytics as its sources; see
+> [`devices.md`](devices.md) for the measured picture. Kept as history.
+
+
 This document replaces the linear extrapolation that was withdrawn in
 [`corrections.md`](corrections.md) §4. It separates three things that are
 easy to conflate: **displayed health**, **usable capacity per charge**, and

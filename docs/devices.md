@@ -1,0 +1,61 @@
+# Devices — measured only
+
+[English](devices.md) · [中文](devices.zh.md)
+
+Everything on this page comes from the device itself: `BatteryBDC` archives and,
+where they exist, the daily analytics snapshots. The earlier documents that
+reasoned from a 94-day transcribed diary, from third-party voltage tables or
+from a fitted ageing curve are marked **deprecated** at the top of each file and
+are kept only as history.
+
+## At a glance
+
+| | iPhone 17 | iPad mini (A17 Pro) |
+|---|---:|---:|
+| Model / OS | iPhone 17 / iOS 26.4.2 | iPad16,1 / iPadOS 18.7.3 |
+| Design capacity (gauge) | 3692 mAh | 5015 mAh |
+| BDC window | 305 samples, 2026-07-05 → 2026-12-04 | 1502 samples, 2024-11-13 → 2026-12-04 |
+| Cycle count now | 232 | 878 |
+| NCC now | 3661 mAh (99.2%) | 4401 mAh (87.8%) |
+| NCC range over the window | 3657 – 3730 mAh | 4296 – 5170 mAh |
+| Voltage ceiling observed | 4500 → 4480 mV (2026-11-06) | 4340 mV throughout |
+| Charging sessions | 503 | 1109 |
+| Daily analytics | 25 snapshots, 11-09 → 12-03 | none |
+| App usage reports | 7 days, 45 apps | none |
+
+Both curves are drawn on the site and in the README chart as a share of each
+device's own design capacity, because 3692 mAh and 5015 mAh do not share a
+scale.
+
+## What each source is for
+
+`bdc/` is the primary series. It starts at the flash date, survives reboots and
+carries two gauge reads a day plus five-minute telemetry, so the cycle count,
+the capacity trajectory and the charging record all come from it.
+
+`analytics/` is a daily anchor where the device still has it. It adds four
+fields BDC does not carry — Apple's displayed percentage, `AppleRawMaxCapacity`,
+the daily average temperature and `TotalOperatingTime` — and it records the
+gauge write time, which is how a stale re-report is spotted. iOS keeps about a
+week of it, so only the iPhone 17 has any.
+
+## App usage (iPhone 17 only)
+
+The App Store telemetry reports per-app launches and foreground duration in
+12-hour windows. Seven days are archived, 2026-11-27 → 2026-12-03.
+
+| Date | Foreground hours | | Top apps over the week | Hours |
+|---|---:|---|---:|
+| 2026-11-27 | 7.2 | | Gamersky | 20.4 |
+| 2026-11-28 | 5.6 | | Minis | 11.4 |
+| 2026-11-29 | 7.5 | | WeChat | 7.6 |
+| 2026-11-30 | 12.4 | | Safari | 4.0 |
+| 2026-12-01 | 9.7 | | TIM | 4.0 |
+| 2026-12-02 | 8.4 | | | |
+| 2026-12-03 | 11.7 | | | |
+
+**Read it as an upper bound.** The windows are 12 hours wide and the report
+does not say whether overlapping apps are summed, so 5.6 to 12.4 hours a day is
+not screen-on time. It also covers App Store applications only: system apps and
+sideloaded ones never appear. What it does give is a per-app ranking that no
+other source in this repository has.

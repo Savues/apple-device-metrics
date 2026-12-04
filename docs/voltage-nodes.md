@@ -1,5 +1,11 @@
 # Cycle-node charge-voltage step-down (third-party claim)
 
+> **Deprecated.** This document reasons from the transcribed 94-day diary, from
+> third-party voltage tables or from a fitted ageing curve. The repository now
+> takes BatteryBDC and the daily analytics as its sources; see
+> [`devices.md`](devices.md) for the measured picture. Kept as history.
+
+
 > **Status: NOT Apple documentation.** This is reverse-engineered /
 > repair-community knowledge. Apple's public material only promises "80%
 > capacity retained at 1000 cycles" and documents performance management,
