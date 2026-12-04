@@ -183,7 +183,7 @@ user will notice.
 **Medium term (500–1000 cycles, ~2027–2028).** Note this section draws on
 cross-device context only. The iphone-17-only forecast
 ([`iphone17-forecast.md`](iphone17-forecast.md)) puts NCC health at ~94.9%
-(<!--v:ncc_kilo-->3301<!--/--> mAh) at 1000 cycles and does **not** reach 80% in the modelled window.
+(<!--v:ncc_kilo-->3292<!--/--> mAh) at 1000 cycles and does **not** reach 80% in the modelled window.
 Where a displayed 80% does occur, per §0 a large part of it is reversible
 lock-in rather than wear, so it is neither a pure wear measure nor an
 end-of-life threshold.

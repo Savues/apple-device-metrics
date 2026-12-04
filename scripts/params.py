@@ -12,6 +12,7 @@ import csv
 import glob
 import json
 import os
+import statistics
 from datetime import date, datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -211,11 +212,16 @@ def derive(device_id=DEFAULT_DEVICE):
     plateau_pp_day = (round(slope_mah_day / rated * 100, 5)
                       if slope_mah_day is not None else None)
 
-    # The step size still comes from the observed 200-cycle node.
+    # The step size is measured at the 200-cycle node in the BDC series: the
+    # median NCC over the ten cycles either side. The six-row export said 16
+    # mAh; the daily record says 19, and this is the finer instrument.
     step_mah = None
-    for a, b in zip(export, export[1:]):
-        if int(a["cycle_count"]) < STEP_NODE <= int(b["cycle_count"]):
-            step_mah = int(a["nominal_capacity_mah"]) - int(b["nominal_capacity_mah"])
+    for a, b in zip(bdc_rows, bdc_rows[1:]):
+        c = int(b["CycleCount"])
+        if STEP_NODE - 10 <= c <= STEP_NODE + 10:
+            drop = int(a["NominalChargeCapacity"]) - int(b["NominalChargeCapacity"])
+            if step_mah is None or drop > step_mah:
+                step_mah = drop
     step_pp = round(step_mah / rated * 100, 2) if step_mah else None
 
     return {

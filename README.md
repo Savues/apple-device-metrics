@@ -83,7 +83,7 @@ More devices can be added as sibling directories under `devices/`.
 
 2. Degradation is stepwise, not linear. Flat stretches of ~0.004%/day, which is
    real chemical ageing, with two one-off drops: ~−0.41pp at 126→152 cycles and
-   ~−0.43pp at 194→208.
+   ~−0.51pp at 198→199 (BDC: 3676→3657 mAh).
 
 3. The 194→208 drop straddles cycle 200. That matches a widely reported
    (non-official) mechanism where iOS lowers the software charge-voltage target
@@ -93,9 +93,7 @@ More devices can be added as sibling directories under `devices/`.
 
 4. The step lands at cycle 198.5. `VacVoltageLimit` goes from 4500 mV to
    4480 mV inside a ten-minute window (2026-11-06 19:42), and analytics already
-   read 4480 by cycle 200. A second phone with a 4.45V nameplate and 1420
-   cycles sits at 4340 mV, which is what the same table predicts:
-   4.45 − 0.02×3 − 0.05 = 4.34 V. Two nameplates, two iOS versions, one ladder.
+   read 4480 by cycle 200.
 
 5. Part of that loss is reversible. An A/B test on the same 4.50V platform
    shows the voltage limit going 4500→4390 mV removing 8.0 pp of reported
@@ -113,7 +111,7 @@ More devices can be added as sibling directories under `devices/`.
    health figure stayed put. Its landing exactly on the 3692 nameplate was a
    coincidence.
 
-8. The −0.43 pp cliff is 16× the daily noise. <!--v:snap_word_cap-->Twenty-five<!--/--> consecutive snapshots give
+8. The −0.51 pp cliff is 19× the daily noise. <!--v:snap_word_cap-->Twenty-five<!--/--> consecutive snapshots give
    NCC <!--v:ncc_range-->3658–3661<!--/--> mAh (0.027 pp of jitter, rebounds included), while
    `AppleRawMaxCapacity` swings <!--v:raw_range-->47<!--/--> mAh (<!--v:raw_ratio-->47<!--/-->× noisier). That brackets the step to
    cycles 194→200 at 1.50 cycles/day. 11-09 already shows 4480 mV at cycle 200,

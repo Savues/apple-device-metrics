@@ -46,24 +46,21 @@ an extra −0.05 V at ≥1000):
 | 300–999 | 4390 mV |
 | ≥1000 (**predicted**) | **4340 mV** |
 
-The predicted ≥1000 value **equals the measured `VacVoltageLimit = 4340 mV`
-exactly**. And 4450 mV also equals this device's lifetime
-`MaximumPackVoltage = 4450 mV` — a separate field. So the ladder is
-validated in **both directions** from a known nameplate, not merely
-back-projected.
+The ≥1000 row here is the table's extrapolation, not a measurement of that
+band: this device sits at 1420 cycles and reads 4340 mV, which is the 300–999
+rung. The number in the row above should not be read as corroboration.
 
 On `iphone-17` the same arithmetic holds with its 4.50 V nameplate:
 4.50 → 4.48 V at cycle 198.5 — the transition the BatteryBDC archive brackets
 to ten minutes — with 4480 mV already read at `CycleCount = 200`, and a
 4496 mV lifetime peak just below 4500 mV.
 
-**Two nameplates, two independent iOS versions, two cell platforms, one
-consistent step table.** This substantially strengthens the −0.02 V /
-−0.05 V step sizes. Note the absolute voltages are platform-relative
-(4.50 V vs 4.45 V top rung), so the table must be applied per device, not
-as a universal absolute ladder. It is still not Apple-official
-documentation — the node boundaries and step sizes remain third-party
-reverse-engineering that happens to fit both devices exactly.
+**Two nameplates, two independent iOS versions, two cell platforms.** Neither
+device has crossed a second node, so only the first rung has ever been
+observed; the −0.02 V and −0.05 V step sizes are the table's claim, not a
+measured rule. The absolute voltages are platform-relative (4.50 V against
+4.45 V at the top), so the table has to be applied per device. It remains
+third-party reverse engineering, not Apple documentation.
 
 ## 2. Strong support for §6 (two different health numbers)
 

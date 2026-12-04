@@ -57,7 +57,7 @@ Consequences:
   the same gauge state, not an independent observation.
 - **Noise scale**: over the <!--v:snap_word-->twenty-five<!--/--> archived files NCC is <!--v:ncc_range-->3658–3661<!--/--> mAh,
   i.e. 1 mAh = 0.027 pp of jitter (the file set spans <!--v:ncc_chain-->3658→3659→3660→3661<!--/-->), while
-  `AppleRawMaxCapacity` swings <!--v:raw_list-->3707 → 3708 → 3678 → 3678 → 3690 → 3683 → 3692 → 3708 → 3681 → 3681 → 3692 → 3667 → 3688 → 3700 → 3705 → 3679 → 3679 → 3693 → 3687 → 3698 → 3695 → 3700 → 3684 → 3714 → 3697<!--/--> (<!--v:raw_range-->47<!--/--> mAh = <!--v:raw_range_pp-->1.273<!--/--> pp, **<!--v:raw_ratio-->47<!--/-->× noisier**). The −0.43 pp cliff is ~<!--v:cliff_over_ncc-->5.3<!--/-->× the whole
+  `AppleRawMaxCapacity` swings <!--v:raw_list-->3707 → 3708 → 3678 → 3678 → 3690 → 3683 → 3692 → 3708 → 3681 → 3681 → 3692 → 3667 → 3688 → 3700 → 3705 → 3679 → 3679 → 3693 → 3687 → 3698 → 3695 → 3700 → 3684 → 3714 → 3697<!--/--> (<!--v:raw_range-->47<!--/--> mAh = <!--v:raw_range_pp-->1.273<!--/--> pp, **<!--v:raw_ratio-->47<!--/-->× noisier**). The −0.43 pp cliff is ~<!--v:cliff_over_ncc-->6.3<!--/-->× the whole
   NCC spread observed across those files — a genuine step, not sampling jitter. NCC is *not* strictly
   monotonic day-to-day, even though the sparse <!--v:export_n-->6<!--/-->-row export is.
 - The >100% readings early on are normal pre-calibration overshoot.

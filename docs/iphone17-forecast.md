@@ -32,7 +32,7 @@ Reproduce: `python3 scripts/forecast.py` →
 | Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->25<!--/--> analytics files |
 | Cycle rate (current) | **<!--v:rate-->1.27<!--/--> /day = <!--v:mah_day-->4689<!--/--> mAh/day** | Gauge slope over the last 30 days, recorded in BDC. Cross-check: <!--v:gauge_n-->22<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→229<!--/--> over <!--v:gauge_span-->23.86<!--/--> days) = <!--v:gauge_rate-->1.23<!--/-->/day by regression. The <!--v:span_days-->153<!--/-->-day charging record (<!--v:charged_sum-->14073<!--/-->% of session SOC gains) is a behaviour log and is not used for throughput |
 | Plateau slope | **0.014 pp/day = 0.517 mAh/day** | Theil-Sen median slope over the 305 daily BDC samples, which treats the gauge recalibrations as outliers |
-| Step per 20 mV node | **−0.43 pp = −15.9 mAh** | the 200-node step (3675→3659 mAh) |
+| Step per 20 mV node | **−0.51 pp = −18.8 mAh** | the 200-node step in BDC (3676→3657 mAh) |
 | Voltage nodes | 250 / 300 / ≥1000 → 4460 / 4440 / 4390 mV | third-party table (≥1000 extrapolated) |
 
 **Base caveat**: the 11-16 NCC (3660 mAh) is **+1 mAh above** 11-15 (3659).
@@ -60,7 +60,7 @@ and is **not** a prediction for this one.
 ```
 health(cycle) = 99.160
               − 0.014 × days                 (plateau / chemical ageing)
-              − 0.43  × (# of future nodes)   (reversible lock-in)
+              − 0.51  × (# of future nodes)   (reversible lock-in)
 chemical_only(cycle) = 99.160 − 0.014 × days
 days = (cycle − 232) / 1.27                 (CURRENT usage)
 mAh  = pct / 100 × 3692                     (fixed nameplate)
@@ -88,22 +88,22 @@ to fit a curve. Do not assume it follows the blue line.
 
 | Date | Cycles | Voltage | NCC health | **NCC mAh** | Lock-in mAh | Chemical-only mAh |
 |------|--------|---------|-----------|-------------|-------------|-------------------|
-| 2026-12-04 (now) | 232 | 4480 mV | **99.160%** | **3661** | 16 | 3677 |
-| **2026-12-18** | 250 | 4460 mV | **98.532%** | **3638** | 32 | 3670 |
-| **2027-01-26** | 300 | 4440 mV | **97.551%** | **3602** | 48 | 3649 |
-| **2028-07-30** | 1000 | 4390 mV | **89.404%** | **3301** | 64 | **3364** |
+| 2026-12-04 (now) | 232 | 4480 mV | **99.160%** | **3661** | 19 | 3680 |
+| **2026-12-18** | 250 | 4460 mV | **98.452%** | **3635** | 38 | 3673 |
+| **2027-01-26** | 300 | 4440 mV | **97.391%** | **3596** | 57 | 3652 |
+| **2028-07-30** | 1000 | 4390 mV | **89.164%** | **3292** | 75 | **3367** |
 
 <!--/b-->
 
 ![forecast curve](iphone17-forecast.svg)
 
-At 1000 cycles: **NCC ≈ <!--v:ncc_kilo-->3301<!--/--> mAh**, of which **<!--v:lockin_kilo-->64<!--/--> mAh is reversible
-lock-in**; genuine chemical wear is only **<!--v:wear_kilo-->328<!--/--> mAh** (3692 nameplate → <!--v:chem_kilo-->3364<!--/-->, −<!--v:wear_kilo_pct-->8.9<!--/-->%).
+At 1000 cycles: **NCC ≈ <!--v:ncc_kilo-->3292<!--/--> mAh**, of which **<!--v:lockin_kilo-->75<!--/--> mAh is reversible
+lock-in**; genuine chemical wear is only **<!--v:wear_kilo-->325<!--/--> mAh** (3692 nameplate → <!--v:chem_kilo-->3367<!--/-->, −<!--v:wear_kilo_pct-->8.8<!--/-->%).
 
 **Read it this way**: the blue line falls mainly in **small discrete steps**
 at 250 and 300 cycles, then resumes a very shallow plateau. Between nodes
 the cell loses **0.517 mAh/day ≈ 15.7 mAh/month**. Each voltage node
-costs ~**16 mAh** of displayed capacity, reversibly.
+costs ~**19 mAh** of displayed capacity, reversibly.
 
 ### 3.1 Sensitivity to daily usage rate
 
@@ -114,12 +114,12 @@ health at a given cycle barely changes, but the **dates** move a lot.
 
 | Usage window | cycles/day | mAh/day | 250 node | 1000 node | NCC mAh @1000 |
 |--------------|-----------|---------|----------|-----------|---------------|
-| recent 7 days | 1.14 | 4209 | 2026-12-19 | 2028-10-07 | 3265 |
-| recent 14 days | 1.07 | 3950 | 2026-12-20 | 2028-11-20 | 3242 |
-| independent gauge snapshots (regression) | 1.23 | 4541 | 2026-12-18 | 2028-08-19 | 3291 |
-| **recent 30 days (primary)** | **1.27** | **4689** | **2026-12-18** | **2028-07-30** | **3301** |
-| recent 60 days | 1.45 | 5353 | 2026-12-16 | 2028-05-16 | 3340 |
-| old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-15 | 2028-04-16 | 3355 |
+| recent 7 days | 1.14 | 4209 | 2026-12-19 | 2028-10-07 | 3256 |
+| recent 14 days | 1.07 | 3950 | 2026-12-20 | 2028-11-20 | 3234 |
+| independent gauge snapshots (regression) | 1.23 | 4541 | 2026-12-18 | 2028-08-19 | 3282 |
+| **recent 30 days (primary)** | **1.27** | **4689** | **2026-12-18** | **2028-07-30** | **3292** |
+| recent 60 days | 1.45 | 5353 | 2026-12-16 | 2028-05-16 | 3331 |
+| old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-15 | 2028-04-16 | 3347 |
 
 <!--/b-->
 
@@ -150,7 +150,7 @@ at current usage it is **~2028-07**, three months later.
 | Plateau slope | **High** — measured on this device |
 | Base NCC (<!--v:base_ncc-->3661<!--/--> mAh, <!--v:base_md-->12-04<!--/--> single point) | Medium — daily jitter ±1–2 mAh; a 3-day mean would be steadier |
 | 250 / 300 node dates | Medium — assumes <!--v:rate-->1.27<!--/-->/day continues; see §3.1 sensitivity |
-| −0.43 pp (−15.9 mAh) per node | Medium — one node observed; assumes later nodes same size |
+| −0.51 pp (−18.8 mAh) per node | Medium — one node observed; assumes later nodes same size |
 | ≥1000 band (4390 mV) | **Low** — extrapolated from the iPhone 13 series |
 | Long-term plateau staying linear | **Low** — real cells can accelerate with heat/high SOC; not modelled |
 | Apple displayed health | **Not modelled** — no observed variation |
@@ -161,7 +161,7 @@ extrapolation, not a prediction.
 
 Revisit at the 250-cycle node (~<!--v:date_next-->2026-12-18<!--/--> at current usage): one new
 analytics file will confirm `VacVoltageLimit = 4460 mV`, show whether the
-step is again −0.43 pp / −15.9 mAh, and whether Apple's displayed 101
+step is again −0.51 pp / −18.8 mAh, and whether Apple's displayed 101
 finally moves. These are registered in advance in
 [`predictions.json`](predictions.json) (voltage exact; step 16 ± 6 mAh;
 date 2026-12-12 … 12-28) and `verify.py` prints HIT / MISS once a
