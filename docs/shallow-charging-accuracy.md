@@ -69,10 +69,10 @@ is configured but pre-empted.
 
 | Evidence | Value | Weight |
 |---|---|---|
-| `DailyMaxSoc` in all <!--v:snap_n-->25<!--/--> analytics files | <!--v:maxsoc_list-->`42, 72, 72, 72, 74, 59, 63, 71, 69, 69, 75, 74, 77, 75, 41, 58, 58, 75, 74, 76, 75, 74, 72, 74, 56`<!--/-->: **max <!--v:maxsoc_max-->77<!--/-->%, never ≥80%** | weak: field semantics unverified (`corrections.md` §13); covers <!--v:snap_n-->25<!--/--> days |
+| `DailyMaxSoc` in all <!--v:snap_n-->26<!--/--> analytics files | <!--v:maxsoc_list-->`42, 72, 72, 72, 74, 59, 63, 71, 69, 69, 75, 74, 77, 75, 41, 58, 58, 75, 74, 76, 75, 74, 72, 74, 56, 55`<!--/-->: **max <!--v:maxsoc_max-->77<!--/-->%, never ≥80%** | weak: field semantics unverified (`corrections.md` §13); covers <!--v:snap_n-->26<!--/--> days |
 | BDC charging record, <!--v:sessions-->503<!--/--> sessions / <!--v:span_days-->153<!--/--> days | `soc_end` max **<!--v:soc_end_max-->96<!--/-->%**; **<!--v:ge80_n-->5<!--/-->** sessions ≥80% | covers the whole window |
 | `MaximumPackVoltage` | **4496 mV**, constant, lifetime peak from before 09-01 under the ~4.50 V ceiling | confirms a full charge once existed before the window; a lifetime max cannot by itself prove none happened later |
-| `CycleCountLastQmax` | **138**, identical in all <!--v:snap_n-->25<!--/--> files; `QmaxCell0 = 3824` unchanged | no Qmax learning event during the <!--v:snap_n-->25<!--/--> analytics days |
+| `CycleCountLastQmax` | **138**, identical in all <!--v:snap_n-->26<!--/--> files; `QmaxCell0 = 3824` unchanged | no Qmax learning event during the <!--v:snap_n-->26<!--/--> analytics days |
 
 Caveats kept explicit:
 
@@ -89,7 +89,7 @@ Caveats kept explicit:
 
 | Layer | Driven by | Effect of always stopping below 80% |
 |---|---|---|
-| `CycleCount` | accumulated charge throughput, not "full charges" | **unaffected**: 121→<!--v:base_cycle-->232<!--/--> with no full charge |
+| `CycleCount` | accumulated charge throughput, not "full charges" | **unaffected**: 121→<!--v:base_cycle-->233<!--/--> with no full charge |
 | `VacVoltageLimit` step table | CycleCount | **unaffected**: 4500→4480 fired at cycle 198.5 |
 | `NominalChargeCapacity` | slow model value | noise stays small (±1 mAh), but a **bias** cannot be excluded |
 | `AppleRawMaxCapacity` | instantaneous voltage/SOC estimate | **precision degraded**: 3678→3708 (30 mAh), 30× NCC jitter |
@@ -119,7 +119,7 @@ it.
 - `AppleRawMaxCapacity`, `QmaxCell0`, `CycleCountLastQmax` and the constant
   `MaximumCapacityPercent = 101` as ground truth. All were observed with **no
   completed calibration** in the window.
-- **The usage rate `<!--v:rate-->1.27<!--/--> cycles/day = <!--v:mah_day-->4689<!--/--> mAh/day`, and therefore the
+- **The usage rate `<!--v:rate-->1.30<!--/--> cycles/day = <!--v:mah_day-->4800<!--/--> mAh/day`, and therefore the
   forecast's calendar dates.** It comes from `sum(charged_pct) = <!--v:charged_sum-->14073<!--/-->%`.
   `charged_pct` is a difference of *displayed* SOC integers, so a **gain
   error** in SOC estimation scales it proportionally (a pure offset error
