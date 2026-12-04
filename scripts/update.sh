@@ -28,5 +28,8 @@ python3 scripts/verify.py > "$log" 2>&1 || {
 }
 tail -n 1 "$log"
 rm -f "$log"
-git status --short
+# Android collectors have no git binary; the caller commits with dulwich.
+if command -v git >/dev/null 2>&1; then
+    git status --short
+fi
 echo "Marked numbers in the docs were refreshed by sync_docs.py; review unmarked prose (e.g. new findings) by hand."
