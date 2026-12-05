@@ -711,8 +711,12 @@ check("usage: every catalog entry has an item id and a version",
 check("usage: no raw report reached the repository",
       not any("resource" in f or f.endswith(".ips") or f.endswith(".ips.gz")
               for f in os.listdir(USAGE)) and "raw" not in os.listdir(USAGE))
-check("usage: catalog last_seen is the newest digest",
-      catalog["updated"] == usage_days[-1])
+# The catalog tracks installs, and a report can carry usage without an
+# inventory snapshot, so its date may lag the newest digest. What must hold is
+# that it never runs ahead of the digests and never predates the first one.
+check("usage: catalog date sits inside the digest range",
+      usage_days[0] <= catalog["updated"] <= usage_days[-1],
+      f'{catalog["updated"]} vs {usage_days[0]}..{usage_days[-1]}')
 check("usage: foreground stays below a full day on every date",
       all(u["total_foreground_seconds"] < 86400 for u in usage.values()))
 
