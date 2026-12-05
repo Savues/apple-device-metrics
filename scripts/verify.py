@@ -512,6 +512,26 @@ check("forecast: first CSV row matches base",
       int(frows[0]["cycle"]) == P["base"]["cycle"] and
       float(frows[0]["ncc_mah"]) == float(P["base"]["ncc_mah"]))
 
+print("\n=== collector freshness ===")
+# sync.py rewrites this file on every run and commits it, so a failed run turns
+# CI red the same day rather than after a tolerance window. A run that never
+# starts is caught by the age backstop. ADM_SKIP_FRESHNESS=1 for machines that
+# do not carry the collector.
+fresh_skip = os.environ.get("ADM_SKIP_FRESHNESS") == "1"
+try:
+    fresh = json.load(open(os.path.join(ROOT, "docs/pull-status.json"), encoding="utf-8"))
+    age = (date.today() - date.fromisoformat(fresh["last_success"])).days
+    check("collector: the last run reported success",
+          fresh_skip or fresh.get("ok") is True,
+          f'ok={fresh.get("ok")} reason={fresh.get("reason")}')
+    check("collector: last success is under 2 days old",
+          fresh_skip or age <= 2, f"{age} days (skip={int(fresh_skip)})")
+    check("collector: the status file records both devices",
+          set(fresh.get("devices", {})) == {"iphone-17", "ipad-mini-a17pro"},
+          str(sorted(fresh.get("devices", {}))))
+except (OSError, ValueError, KeyError) as exc:
+    check("collector: pull-status.json present and valid", False, f"{type(exc).__name__}: {exc}")
+
 print("\n=== docs: marked numbers match the data (sync_docs.py) ===")
 # Every .zh.md must still mirror its English original. The check lives in
 # scripts/check_i18n.py and exits non-zero on any drift.
