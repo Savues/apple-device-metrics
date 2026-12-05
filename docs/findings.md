@@ -46,8 +46,8 @@ Consequences:
   only 3659 → 3660 (+1 mAh, a rebound) — the two gauges are independent.
 - Therefore the −0.43 pp drop is a real **−16 mAh** reduction in reported
   nominal capacity (3675→3659), not an artefact of a moving denominator or
-  rounding noise. <!--v:snap_word_cap-->Twenty-six<!--/--> consecutive analytics snapshots (<!--v:first_md-->11-09<!--/-->…<!--v:base_md-->12-05<!--/-->,
-  cycles <!--v:cycle_list-->200/202/203/203/205/207/208/209/212/212/213/215/216/217/219/220/220/222/223/224/225/226/227/228/229/230<!--/-->) all report NCC <!--v:ncc_range-->3658–3661<!--/-->, so the drop
+  rounding noise. <!--v:snap_word_cap-->Twenty-seven<!--/--> consecutive analytics snapshots (<!--v:first_md-->11-09<!--/-->…<!--v:base_md-->12-05<!--/-->,
+  cycles <!--v:cycle_list-->200/202/203/203/205/207/208/209/212/212/213/215/216/217/219/220/220/222/223/224/225/226/227/228/229/230/233<!--/-->) all report NCC <!--v:ncc_range-->3658–3661<!--/-->, so the drop
   is bracketed to **cycles 194 → 200** — 6 cycles over 4 days (1.50
   cycles/day). **The 11-09 file shows `VacVoltageLimit = 4480 mV` at cycle
   200**, so the step had already happened. BatteryBDC dates the switch itself
@@ -55,9 +55,9 @@ Consequences:
   local** is only when the gauge wrote that state down. The 11-11/11-12 files share the later `UpdateTime`
   (11-10 22:03) with identical payloads, so 11-12 is a stale re-report of
   the same gauge state, not an independent observation.
-- **Noise scale**: over the <!--v:snap_word-->twenty-six<!--/--> archived files NCC is <!--v:ncc_range-->3658–3661<!--/--> mAh,
+- **Noise scale**: over the <!--v:snap_word-->twenty-seven<!--/--> archived files NCC is <!--v:ncc_range-->3658–3661<!--/--> mAh,
   i.e. 1 mAh = 0.027 pp of jitter (the file set spans <!--v:ncc_chain-->3658→3659→3660→3661<!--/-->), while
-  `AppleRawMaxCapacity` swings <!--v:raw_list-->3707 → 3708 → 3678 → 3678 → 3690 → 3683 → 3692 → 3708 → 3681 → 3681 → 3692 → 3667 → 3688 → 3700 → 3705 → 3679 → 3679 → 3693 → 3687 → 3698 → 3695 → 3700 → 3684 → 3714 → 3697 → 3704<!--/--> (<!--v:raw_range-->47<!--/--> mAh = <!--v:raw_range_pp-->1.273<!--/--> pp, **<!--v:raw_ratio-->47<!--/-->× noisier**). The −0.43 pp cliff is ~<!--v:cliff_over_ncc-->6.3<!--/-->× the whole
+  `AppleRawMaxCapacity` swings <!--v:raw_list-->3707 → 3708 → 3678 → 3678 → 3690 → 3683 → 3692 → 3708 → 3681 → 3681 → 3692 → 3667 → 3688 → 3700 → 3705 → 3679 → 3679 → 3693 → 3687 → 3698 → 3695 → 3700 → 3684 → 3714 → 3697 → 3704 → 3710<!--/--> (<!--v:raw_range-->47<!--/--> mAh = <!--v:raw_range_pp-->1.273<!--/--> pp, **<!--v:raw_ratio-->47<!--/-->× noisier**). The −0.43 pp cliff is ~<!--v:cliff_over_ncc-->6.3<!--/-->× the whole
   NCC spread observed across those files — a genuine step, not sampling jitter. NCC is *not* strictly
   monotonic day-to-day, even though the sparse <!--v:export_n-->6<!--/-->-row export is.
 - The >100% readings early on are normal pre-calibration overshoot.
@@ -71,7 +71,7 @@ Nameplate energy: 3.887 V × 3.692 Ah = **14.351 Wh**; current nominal
 
 > Every percentage in this section is the **export tool's
 > NCC-derived ratio**. Apple's `MaximumCapacityPercent` remained 101 on all
-> <!--v:snap_word-->twenty-six<!--/--> analytics files and shows no step. See
+> <!--v:snap_word-->twenty-seven<!--/--> analytics files and shows no step. See
 > [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md) §6.
 
 | Interval | Days | +Cycles | Δ health | %/day | %/cycle |
@@ -88,7 +88,7 @@ ageing does not behave this way. Plateau mean: **0.0041 %/day**.
 Full span: 57 days, +86 cycles (1.51 cycles/day over that historical
 window), 100.05% → 99.11% (−0.94 pp, 0.0165 %/day, 0.0109 %/cycle).
 Note this is a historical average, **not** the current usage rate used for
-forecasts (<!--v:rate-->1.23<!--/--> cycles/day — see
+forecasts (<!--v:rate-->1.27<!--/--> cycles/day — see
 [`iphone17-forecast.md`](iphone17-forecast.md)).
 
 ### The 200-cycle node — CONFIRMED
@@ -104,9 +104,9 @@ one rather than a coincidental voltage match. The 2026-11-09 analytics
 file reports `last_value_VacVoltageLimit = 4480 mV` at
 **`CycleCount = 200`** — the step is already active at the node itself, not
 after it. The 4.50 V nameplate is the hardware ceiling, so the software
-target is exactly 0.02 V below it, matching the 200–249 row. <!--v:further_word_cap-->Twenty-five<!--/--> further
-snapshots (<!--v:further_range-->202–230<!--/--> cycles) all show 4480 mV. The earliest independent gauge
-write is 2026-11-08 17:08 local; the latest is <!--v:gauge_last_local-->2026-12-03 19:30<!--/--> local.
+target is exactly 0.02 V below it, matching the 200–249 row. <!--v:further_word_cap-->Twenty-six<!--/--> further
+snapshots (<!--v:further_range-->202–233<!--/--> cycles) all show 4480 mV. The earliest independent gauge
+write is 2026-11-08 17:08 local; the latest is <!--v:gauge_last_local-->2026-12-04 19:31<!--/--> local.
 See [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md)
 and [`voltage-nodes.md`](voltage-nodes.md).
 
@@ -159,16 +159,16 @@ value (4390 mV) is extrapolated.
 
 ### Predicted upcoming nodes
 
-At the **current measured usage of <!--v:rate-->1.23<!--/--> cycles/day = <!--v:mah_day-->4541<!--/--> mAh/day** (gauge slope
-over the last 30 days, cross-checked by <!--v:gauge_n-->23<!--/--> non-stale gauge writes = <!--v:gauge_rate-->1.215<!--/-->/day) from <!--v:base_cycle-->233<!--/-->
+At the **current measured usage of <!--v:rate-->1.27<!--/--> cycles/day = <!--v:mah_day-->4689<!--/--> mAh/day** (gauge slope
+over the last 30 days, cross-checked by <!--v:gauge_n-->24<!--/--> non-stale gauge writes = <!--v:gauge_rate-->1.219<!--/-->/day) from <!--v:base_cycle-->234<!--/-->
 cycles on <!--v:base_date-->2026-12-05<!--/-->. Full forecast with mAh and rate sensitivity:
 [`iphone17-forecast.md`](iphone17-forecast.md).
 
 | Node | Expected date | Expected effect |
 |------|---------------|-----------------|
-| 250 | ~<!--v:date_next-->2026-12-18<!--/--> | another ~−0.43 pp / −15.9 mAh step |
-| 300 | ~<!--v:date_after-->2027-01-28<!--/--> | another ~−0.43 pp / −15.9 mAh step |
-| 1000 | ~<!--v:date_kilo-->2028-08-19<!--/--> | ≥1000 step (extrapolated 4390 mV) |
+| 250 | ~<!--v:date_next-->2026-12-17<!--/--> | another ~−0.43 pp / −15.9 mAh step |
+| 300 | ~<!--v:date_after-->2027-01-25<!--/--> | another ~−0.43 pp / −15.9 mAh step |
+| 1000 | ~<!--v:date_kilo-->2028-07-30<!--/--> | ≥1000 step (extrapolated 4390 mV) |
 
 The earlier 1.51–1.54 cycles/day estimate came from a regression on sparse
 export rows and was inflated by a heavy 30-day stretch; see the sensitivity
@@ -272,7 +272,7 @@ See [`voltage-reading.md`](../devices/iphone-17/voltage-reading.md).
    3824 at cycle 139 and `NCC` follows with a 15 mAh staircase. An earlier
    recalibration at cycle 87 does the same (3865 → 3839). See
    [`bdc-findings.md`](bdc-findings.md) §2.
-4. **Next observable node — cycle 250 (~<!--v:date_next-->2026-12-18<!--/--> at current usage)**: expect
+4. **Next observable node — cycle 250 (~<!--v:date_next-->2026-12-17<!--/--> at current usage)**: expect
    `VacVoltageLimit = 4460 mV` and another ~−0.43 pp / −15.9 mAh step. This is
    fully within reach of the rolling 7-day window.
 5. Meaning of the `hrs_soc` column (always 0) is still unknown — no matching
@@ -287,8 +287,8 @@ See [`voltage-reading.md`](../devices/iphone-17/voltage-reading.md).
 
 ## 6. Bottom line
 
-At <!--v:base_cycle-->233<!--/--> cycles / <!--v:base_health_two-->99.16<!--/-->%, the cell is in excellent condition and is not the
+At <!--v:base_cycle-->234<!--/--> cycles / <!--v:base_health_two-->99.19<!--/-->%, the cell is in excellent condition and is not the
 bottleneck. The November drop is best explained by a cycle-node policy
 adjustment rather than sudden chemical failure. Mid-term linear lifetime
 extrapolation is invalid here; the next verifiable event is the 250-cycle
-node around <!--v:date_next-->2026-12-18<!--/--> (at the measured current usage of <!--v:rate-->1.23<!--/--> cycles/day).
+node around <!--v:date_next-->2026-12-17<!--/--> (at the measured current usage of <!--v:rate-->1.27<!--/--> cycles/day).

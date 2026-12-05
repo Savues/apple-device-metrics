@@ -22,12 +22,12 @@ analytics 快照。没有任何一项是从宣传材料或二手电压表推断�
 
 | 循环 | NCC | NCC ÷ 3692 | 苹果显示值 | 充电电压上限 | 用量 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| **<!--v:base_cycle-->233<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.23<!--/--> 次循环/天** |
+| **<!--v:base_cycle-->234<!--/-->** | **<!--v:base_ncc-->3662<!--/--> mAh** | **<!--v:base_health_two-->99.19<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.27<!--/--> 次循环/天** |
 
-下一个节点：250 次循环 → 4460 mV，点估计约 <!--v:date_next-->2026-12-18<!--/-->；按数据里现有的几种用量口径，落在
-<!--v:date_next_lo-->2026-12-16<!--/--> … <!--v:date_next_hi-->2026-12-20<!--/-->（已事前登记在
-[`docs/predictions.json`](docs/predictions.json)）。1000 次循环那一行同样是 <!--v:date_kilo-->2028-08-19<!--/-->，区间也一样宽：
-<!--v:date_kilo_lo-->2028-05-16<!--/--> … <!--v:date_kilo_hi-->2028-11-20<!--/-->。单个日期只是点估计，不是承诺
+下一个节点：250 次循环 → 4460 mV，点估计约 <!--v:date_next-->2026-12-17<!--/-->；按数据里现有的几种用量口径，落在
+<!--v:date_next_lo-->2026-12-15<!--/--> … <!--v:date_next_hi-->2026-12-19<!--/-->（已事前登记在
+[`docs/predictions.json`](docs/predictions.json)）。1000 次循环那一行同样是 <!--v:date_kilo-->2028-07-30<!--/-->，区间也一样宽：
+<!--v:date_kilo_lo-->2028-05-09<!--/--> … <!--v:date_kilo_hi-->2028-10-06<!--/-->。单个日期只是点估计，不是承诺
 （见 [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md)）。
 
 <p align="center"><img src="docs/iphone17-forecast.svg" alt="iPhone 17 与 iPad mini 的实测曲线，以及 iPhone 17 的预测" width="760"></p>
@@ -45,7 +45,7 @@ analytics 快照。没有任何一项是从宣传材料或二手电压表推断�
 
 | 设备 | 平台 | 数据 | 覆盖 |
 |----|----------|------|------|
-| [**iPhone 17**](devices/iphone-17/) | iOS 26.4.2，3.887V / 3692mAh / 4.50V 上限 | <!--v:snap_n-->26<!--/--> 份 analytics 快照 + <!--v:export_n-->6<!--/--> 行健康导出、<!--v:sessions-->503<!--/--> 次充电会话、1 次电压读数 | BDC 记录自 2026-07-05 起 <!--v:span_days-->153<!--/--> 天 |
+| [**iPhone 17**](devices/iphone-17/) | iOS 26.4.2，3.887V / 3692mAh / 4.50V 上限 | <!--v:snap_n-->27<!--/--> 份 analytics 快照 + <!--v:export_n-->6<!--/--> 行健康导出、<!--v:sessions-->503<!--/--> 次充电会话、1 次电压读数 | BDC 记录自 2026-07-05 起 <!--v:span_days-->153<!--/--> 天 |
 | [**iPad mini (A17 Pro)**](devices/ipad-mini-a17pro/) | iPadOS 18.7.3，设计容量 5015 mAh，目标 4.34 V | 1,501 条 BDC 日采样 + 1,109 次充电会话，无 analytics 导入 | 2024-11-13 → 2026-12-03 |
 | [reference-01](devices/reference-01/README.zh.md) | 型号未识别，iOS 17.6.1，1420 循环，3.83V / 2815mAh / 4.45V | 单份 analytics 快照，仅作参考 | 2026-11-15 |
 | [reference-02](devices/reference-02/README.zh.md) | 型号未识别，iOS 15.1，3.83V / 3110mAh / 4.45V | 铭牌 + 一份电量计快照（2919 循环，67%）；无 `VacVoltageLimit` | 2026-11-15 |
@@ -63,7 +63,7 @@ analytics 快照。没有任何一项是从宣传材料或二手电压表推断�
 
 ## 数据说明了什么
 
-1. "电池健康度"有两个不同的数字。`nominal_health_pct`（<!--v:base_health_two-->99.16<!--/-->%）是
+1. "电池健康度"有两个不同的数字。`nominal_health_pct`（<!--v:base_health_two-->99.19<!--/-->%）是
    `NominalChargeCapacity / 3692`，导出工具按固定铭牌算出的比值；苹果自己的
    `MaximumCapacityPercent` 读数是 101，而且跨过 200 次循环的阶跃时没有动。下面
    所有衰减数字说的都是 NCC 比值，不是 iOS 显示的值。见
@@ -93,7 +93,7 @@ analytics 快照。没有任何一项是从宣传材料或二手电压表推断�
    3683 走到 3692 mAh，而 `NominalChargeCapacity` 和健康度都没动。它最后正好落在
    3692 铭牌上，是巧合。
 
-8. −0.51 pp 这个断崖是日常噪声的 19 倍。<!--v:snap_zh-->二十六<!--/-->份连续快照给出的 NCC 是
+8. −0.51 pp 这个断崖是日常噪声的 19 倍。<!--v:snap_zh-->二十七<!--/-->份连续快照给出的 NCC 是
    <!--v:ncc_range-->3658–3661<!--/--> mAh（抖动 0.027 pp，回弹也算在内），而 `AppleRawMaxCapacity` 摆动了
    <!--v:raw_range-->47<!--/--> mAh（噪声大 <!--v:raw_ratio-->47<!--/--> 倍）。这把阶跃限定在 194→200 次循环之间，速率
    1.50 次循环/天。11-09 那份在第 200 次循环已经是 4480 mV，说明台阶早就发生过；
@@ -146,7 +146,7 @@ python3 scripts/derive_charging_sessions.py
 | [`devices/iphone-17/voltage-reading.md`](devices/iphone-17/voltage-reading.zh.md) | 一次 4.04V @ 70% 读数与 OCV 核对 |
 | [`docs/findings.md`](docs/findings.zh.md) | 完整分析 |
 | [`docs/lifetime-projection.md`](docs/lifetime-projection.zh.md) | 跨设备的寿命推理，不是 iPhone 17 的预测 |
-| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md) | 仅用 iPhone 17 数据的曲线，按当前用量（<!--v:rate-->1.23<!--/--> 次循环/天 = <!--v:mah_day-->4541<!--/--> mAh/天） |
+| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md) | 仅用 iPhone 17 数据的曲线，按当前用量（<!--v:rate-->1.27<!--/--> 次循环/天 = <!--v:mah_day-->4689<!--/--> mAh/天） |
 | `docs/iphone17-forecast.csv` / `.json` / `.svg` | 预测数据与图表 |
 | [`docs/voltage-capacity-experiment.json`](docs/voltage-capacity-experiment.json) | A/B 测量：电压上限与报告容量 |
 | [`scripts/forecast.py`](scripts/forecast.py) | 重新生成 iPhone 17 的预测 |
@@ -180,7 +180,7 @@ python3 scripts/derive_charging_sessions.py
 按这个前提标注。
 
 200 次循环这个阶跃在本机得到了确认：2026-11-09 的 analytics 里，`VacVoltageLimit = 4480 mV`
-恰好出现在 `CycleCount = 200`；之后 <!--v:further_zh-->二十五<!--/-->份快照覆盖 <!--v:further_range-->202–230<!--/--> 次循环，读到的都是
+恰好出现在 `CycleCount = 200`；之后 <!--v:further_zh-->二十六<!--/-->份快照覆盖 <!--v:further_range-->202–233<!--/--> 次循环，读到的都是
 4480 mV。见 [`devices/iphone-17/ANALYTICS-EVIDENCE.md`](devices/iphone-17/ANALYTICS-EVIDENCE.zh.md)。
 
 iOS 只保留大约 7–8 天的 analytics，所以从 analytics 够不到 4500 mV 的快照。

@@ -109,7 +109,7 @@ numbers should be treated as an empirical hypothesis, not a specification.
 that happens to share the same 4.50 V limit. Its 1–199 row (4.50 V) matches
 the nameplate, and the 200–249 row (4.48 V) is what the 2026-11-09 analytics
 file reports at **`CycleCount = 200` exactly** — the step is active at the
-node itself, not after it. <!--v:further_word_cap-->Twenty-five<!--/--> further snapshots (<!--v:further_range-->202–230<!--/--> cycles) confirm
+node itself, not after it. <!--v:further_word_cap-->Twenty-six<!--/--> further snapshots (<!--v:further_range-->202–233<!--/--> cycles) confirm
 4480 mV throughout. This is direct device-level confirmation of both the
 applicable table and the −0.02 V magnitude.
 
@@ -145,13 +145,13 @@ python3 scripts/extract_analytics.py /path/to/Analytics-YYYY-MM-DD.ips
 Remaining checks:
 
 1. ~~**Pre-200 snapshot**~~ **Obtained from BatteryBDC** — the analytics window
-   cannot reach it (all <!--v:snap_word-->twenty-six<!--/--> files sit at <!--v:cycle_range-->200–230<!--/--> cycles), but
+   cannot reach it (all <!--v:snap_word-->twenty-seven<!--/--> files sit at <!--v:cycle_range-->200–233<!--/--> cycles), but
    `BDC_OBC` records `VacVoltageLimit` itself: 1,154 samples at **4500 mV** from
    2026-07-05 to 2026-11-06 19:32, then 4480 mV from 19:42. The step is
    bracketed to ten minutes and lands at cycle **198.5**, so it fires about a
    cycle and a half *before* the node rather than at it. See
    [`bdc-findings.md`](bdc-findings.md) §1.
-2. **Cycle 250 (~<!--v:date_next-->2026-12-18<!--/--> at current usage)**: expect `VacVoltageLimit =
+2. **Cycle 250 (~<!--v:date_next-->2026-12-17<!--/--> at current usage)**: expect `VacVoltageLimit =
    4460` — the next node, fully observable with the rolling window.
 3. ~~**Qmax hypothesis**~~ **Confirmed** from `BDC_Daily`: `Qmax0` drops 3839 →
    3824 at cycle 139, and `NCC` follows with a 15 mAh staircase over six days.
@@ -159,7 +159,7 @@ Remaining checks:
    (3865 → 3839, `NCC` −20 mAh over four days). See
    [`bdc-findings.md`](bdc-findings.md) §2.
 4. Watch for another ~−0.43 pp / −15.9 mAh health step at 250 and 300
-   (~<!--v:date_after-->2027-01-28<!--/-->), with flat plateaus between. See
+   (~<!--v:date_after-->2027-01-25<!--/-->), with flat plateaus between. See
    [`iphone17-forecast.md`](iphone17-forecast.md) for the rate basis.
 
 ## References

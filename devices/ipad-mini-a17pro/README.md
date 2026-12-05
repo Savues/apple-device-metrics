@@ -12,9 +12,9 @@ the comparison `iphone-17` could never make on its own.
 | Path | Contents |
 |------|----------|
 | `device.json` | model, setup date, design capacity, the latest gauge reading |
-| `bdc/bdc-daily.csv` | <!--v:ipad-mini-a17pro:bdc_n-->1503<!--/--> daily samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> to <!--v:ipad-mini-a17pro:base_date-->2026-12-04<!--/--> |
+| `bdc/bdc-daily.csv` | <!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> daily samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> to <!--v:ipad-mini-a17pro:base_date-->2026-12-05<!--/--> |
 | `bdc/sbc-hourly.csv` | 5-minute telemetry downsampled to one sample per hour |
-| `bdc/charging-sessions.csv` | <!--v:ipad-mini-a17pro:bdc_sessions-->1111<!--/--> charging sessions derived from `IsCharging` |
+| `bdc/charging-sessions.csv` | <!--v:ipad-mini-a17pro:bdc_sessions-->1113<!--/--> charging sessions derived from `IsCharging` |
 | `bdc/vac-voltage-limit.csv` | `BDC_OBC` samples, all at <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 
 Source: a sysdiagnose captured over the LAN pairing connection
@@ -23,9 +23,9 @@ Source: a sysdiagnose captured over the LAN pairing connection
 
 ## The curve
 
-Current state: <!--v:ipad-mini-a17pro:base_cycle-->879<!--/--> cycles, NCC <!--v:ipad-mini-a17pro:base_ncc-->4400<!--/--> mAh
-(<!--v:ipad-mini-a17pro:health_one-->87.7<!--/-->% of the <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh design capacity), range
-<!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh across <!--v:ipad-mini-a17pro:bdc_n-->1503<!--/--> samples. The
+Current state: <!--v:ipad-mini-a17pro:base_cycle-->880<!--/--> cycles, NCC <!--v:ipad-mini-a17pro:base_ncc-->4391<!--/--> mAh
+(<!--v:ipad-mini-a17pro:health_one-->87.6<!--/-->% of the <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh design capacity), range
+<!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh across <!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> samples. The
 month-by-month table this replaces is in git history; the live numbers are in
 [`docs/devices.md`](../../docs/devices.md).
 

@@ -13,9 +13,9 @@
 | 路径 | 内容 |
 |------|----------|
 | `device.json` | 型号、初始化日期、设计容量、最新电量计读数 |
-| `bdc/bdc-daily.csv` | <!--v:ipad-mini-a17pro:bdc_n-->1503<!--/--> 条日采样，<!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> 到 <!--v:ipad-mini-a17pro:base_date-->2026-12-04<!--/--> |
+| `bdc/bdc-daily.csv` | <!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> 条日采样，<!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> 到 <!--v:ipad-mini-a17pro:base_date-->2026-12-05<!--/--> |
 | `bdc/sbc-hourly.csv` | 5 分钟遥测，按小时降采样 |
-| `bdc/charging-sessions.csv` | 由 `IsCharging` 切出的 <!--v:ipad-mini-a17pro:bdc_sessions-->1111<!--/--> 次充电会话 |
+| `bdc/charging-sessions.csv` | 由 `IsCharging` 切出的 <!--v:ipad-mini-a17pro:bdc_sessions-->1113<!--/--> 次充电会话 |
 | `bdc/vac-voltage-limit.csv` | `BDC_OBC` 采样，全部为 <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 
 来源：通过局域网配对连接抓取的 sysdiagnose（`com.apple.coredevice.diagnosticsservice`），
@@ -23,9 +23,9 @@
 
 ## 曲线
 
-当前状态：<!--v:ipad-mini-a17pro:base_cycle-->879<!--/--> 循环，NCC <!--v:ipad-mini-a17pro:base_ncc-->4400<!--/--> mAh
-（占 <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh 设计容量的 <!--v:ipad-mini-a17pro:health_one-->87.7<!--/-->%），
-<!--v:ipad-mini-a17pro:bdc_n-->1503<!--/--> 条采样内区间 <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh。
+当前状态：<!--v:ipad-mini-a17pro:base_cycle-->880<!--/--> 循环，NCC <!--v:ipad-mini-a17pro:base_ncc-->4391<!--/--> mAh
+（占 <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh 设计容量的 <!--v:ipad-mini-a17pro:health_one-->87.6<!--/-->%），
+<!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> 条采样内区间 <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh。
 被替换的逐月表在 git 历史里；实时数字见 [`docs/devices.md`](../../docs/devices.zh.md)。
 
 ## 这台设备确认的三件事

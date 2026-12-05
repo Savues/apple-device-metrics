@@ -89,7 +89,7 @@ analytics 那 7 天保留期限制：起点是刷机日（2026-07-05），每次
 | `iOS` | 文件头 `os_version` |
 | `Hrs Soc` | 未找到对应字段 |
 
-注意 analytics 中的 `MaximumCapacityPercent` 为 **101**，而不是 <!--v:base_health_two-->99.16<!--/--> —— 导出工具的 `Nominal Health` 是它自己计算的比值，并非该系统字段。
+注意 analytics 中的 `MaximumCapacityPercent` 为 **101**，而不是 <!--v:base_health_two-->99.19<!--/--> —— 导出工具的 `Nominal Health` 是它自己计算的比值，并非该系统字段。
 见 [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.zh.md) §6：
 本仓库中所有阶跃式衰减的结论描述的都是基于 NCC 推导的比值，而 Apple 自己的健康度字段在跨越 200 循环阶跃时始终保持 101。
 
