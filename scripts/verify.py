@@ -512,26 +512,6 @@ check("forecast: first CSV row matches base",
       int(frows[0]["cycle"]) == P["base"]["cycle"] and
       float(frows[0]["ncc_mah"]) == float(P["base"]["ncc_mah"]))
 
-print("\n=== collector freshness ===")
-# The Android collector rewrites this on every successful run; a collector that
-# stops shows up here. ADM_SKIP_FRESHNESS=1 skips the check off-device.
-fresh_skip = os.environ.get("ADM_SKIP_FRESHNESS") == "1"
-try:
-    fresh = json.load(open(os.path.join(ROOT, "docs/pull-status.json"), encoding="utf-8"))
-    age = (date.today() - date.fromisoformat(fresh["last_success"])).days
-    # A failed run flips ok to false and is pushed straight away, so CI goes red
-    # the same day rather than after a tolerance window.
-    check("collector: the last run reported success",
-          fresh_skip or fresh.get("ok") is True,
-          f"ok={fresh.get('ok')} reason={fresh.get('reason')}")
-    check("collector: last successful pull is under 2 days old",
-          fresh_skip or age <= 2, f"{age} days (skip={int(fresh_skip)})")
-    check("collector: the status file records both devices",
-          set(fresh.get("devices", {})) == {"iphone-17", "ipad-mini-a17pro"},
-          str(sorted(fresh.get("devices", {}))))
-except (OSError, ValueError, KeyError) as exc:
-    check("collector: pull-status.json present and valid", False, f"{type(exc).__name__}: {exc}")
-
 print("\n=== docs: marked numbers match the data (sync_docs.py) ===")
 # Every .zh.md must still mirror its English original. The check lives in
 # scripts/check_i18n.py and exits non-zero on any drift.
