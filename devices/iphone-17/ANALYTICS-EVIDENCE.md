@@ -115,8 +115,8 @@ There are **two** percentages in this dataset. conflating them is wrong.
 |---|---|---|
 | Source | third-party export tool | Apple's own gauge field (`last_value_MaximumCapacityPercent`) |
 | Formula | `NominalChargeCapacity / 3692 × 100` (verified ≤0.005 pp over 6 rows) | Apple internal algorithm, uses its own design-capacity / calibration baseline — **not** a simple division by 3692 |
-| <!--v:base_md-->12-04<!--/--> value | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->** (integer) |
-| <!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-04<!--/--> | 99.079 → <!--v:base_health-->99.160<!--/--> (and 99.54 → 99.11 across the 6-row export) | **101 on all <!--v:snap_word-->twenty-six<!--/--> days, unchanged** |
+| <!--v:base_md-->12-05<!--/--> value | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->** (integer) |
+| <!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-05<!--/--> | 99.079 → <!--v:base_health-->99.160<!--/--> (and 99.54 → 99.11 across the 6-row export) | **101 on all <!--v:snap_word-->twenty-six<!--/--> days, unchanged** |
 | Granularity | 0.01 pp, derived from mAh | coarse integer, only moves on recalibration |
 | What it is | a ratio of two published numbers | the value Apple's battery-health feature uses (per multiple iOS analytics references) |
 
@@ -231,7 +231,7 @@ aggregated files are fine as long as those records are present. The header
 timestamp determines the archive filename — no manual naming needed.
 
 **Retention limit**: iOS keeps only about 7 days of analytics. The <!--v:snap_word-->twenty-six<!--/-->
-files archived here (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-04<!--/-->) are the complete obtainable *analytics*
+files archived here (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-05<!--/-->) are the complete obtainable *analytics*
 window. No pre-200 analytics snapshot exists, and none near cycle 138 either;
 both gaps are covered by the BatteryBDC archive instead (`BDC_OBC` for the
 4500 mV period, `BDC_Daily` for the `Qmax0` step at cycle 139). See §1.1 and

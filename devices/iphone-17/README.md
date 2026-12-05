@@ -15,7 +15,7 @@ only, and the reference devices are single snapshots.
 | `analytics-timeline.csv` | date / cycle / voltage / health, one row per snapshot |
 | `health-samples.csv` | 6 rows from the plain-text health export |
 | `charging-sessions.csv` | <!--v:iphone-17:sessions-->503<!--/--> sessions, de-identified from BDC |
-| `bdc/` | <!--v:iphone-17:bdc_n-->306<!--/--> daily BDC samples, <!--v:iphone-17:bdc_sessions-->506<!--/--> derived charging sessions, the OBC voltage ceiling |
+| `bdc/` | <!--v:iphone-17:bdc_n-->307<!--/--> daily BDC samples, <!--v:iphone-17:bdc_sessions-->506<!--/--> derived charging sessions, the OBC voltage ceiling |
 | `usage/` | App Store telemetry: per-app launches and foreground time |
 | `ANALYTICS-EVIDENCE.md` | raw analytics fields and the confirmed voltage step |
 | `voltage-reading.md` | the single terminal-voltage measurement |

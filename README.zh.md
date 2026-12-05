@@ -18,16 +18,16 @@ analytics 快照。没有任何一项是从宣传材料或二手电压表推断�
 实测全貌见 [`docs/devices.md`](docs/devices.zh.md)：两台设备并列、充电记录、应用用量数据。
 凡依据手工日记或拟合老化曲线的文档，均已在各自文件顶部标注停用。
 
-### iPhone 17 速览（最新电量计读数 <!--v:base_date-->2026-12-04<!--/-->）
+### iPhone 17 速览（最新电量计读数 <!--v:base_date-->2026-12-05<!--/-->）
 
 | 循环 | NCC | NCC ÷ 3692 | 苹果显示值 | 充电电压上限 | 用量 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| **<!--v:base_cycle-->233<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.30<!--/--> 次循环/天** |
+| **<!--v:base_cycle-->233<!--/-->** | **<!--v:base_ncc-->3661<!--/--> mAh** | **<!--v:base_health_two-->99.16<!--/-->%** | **<!--v:apple-->101<!--/-->%** | **<!--v:vac-->4480<!--/--> mV** | **<!--v:rate-->1.23<!--/--> 次循环/天** |
 
-下一个节点：250 次循环 → 4460 mV，点估计约 <!--v:date_next-->2026-12-17<!--/-->；按数据里现有的几种用量口径，落在
-<!--v:date_next_lo-->2026-12-15<!--/--> … <!--v:date_next_hi-->2026-12-18<!--/-->（已事前登记在
-[`docs/predictions.json`](docs/predictions.json)）。1000 次循环那一行同样是 <!--v:date_kilo-->2028-07-16<!--/-->，区间也一样宽：
-<!--v:date_kilo_lo-->2028-05-08<!--/--> … <!--v:date_kilo_hi-->2028-10-06<!--/-->。单个日期只是点估计，不是承诺
+下一个节点：250 次循环 → 4460 mV，点估计约 <!--v:date_next-->2026-12-18<!--/-->；按数据里现有的几种用量口径，落在
+<!--v:date_next_lo-->2026-12-16<!--/--> … <!--v:date_next_hi-->2026-12-20<!--/-->（已事前登记在
+[`docs/predictions.json`](docs/predictions.json)）。1000 次循环那一行同样是 <!--v:date_kilo-->2028-08-19<!--/-->，区间也一样宽：
+<!--v:date_kilo_lo-->2028-05-16<!--/--> … <!--v:date_kilo_hi-->2028-11-20<!--/-->。单个日期只是点估计，不是承诺
 （见 [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md)）。
 
 <p align="center"><img src="docs/iphone17-forecast.svg" alt="iPhone 17 与 iPad mini 的实测曲线，以及 iPhone 17 的预测" width="760"></p>
@@ -146,7 +146,7 @@ python3 scripts/derive_charging_sessions.py
 | [`devices/iphone-17/voltage-reading.md`](devices/iphone-17/voltage-reading.zh.md) | 一次 4.04V @ 70% 读数与 OCV 核对 |
 | [`docs/findings.md`](docs/findings.zh.md) | 完整分析 |
 | [`docs/lifetime-projection.md`](docs/lifetime-projection.zh.md) | 跨设备的寿命推理，不是 iPhone 17 的预测 |
-| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md) | 仅用 iPhone 17 数据的曲线，按当前用量（<!--v:rate-->1.30<!--/--> 次循环/天 = <!--v:mah_day-->4800<!--/--> mAh/天） |
+| [`docs/iphone17-forecast.md`](docs/iphone17-forecast.zh.md) | 仅用 iPhone 17 数据的曲线，按当前用量（<!--v:rate-->1.23<!--/--> 次循环/天 = <!--v:mah_day-->4541<!--/--> mAh/天） |
 | `docs/iphone17-forecast.csv` / `.json` / `.svg` | 预测数据与图表 |
 | [`docs/voltage-capacity-experiment.json`](docs/voltage-capacity-experiment.json) | A/B 测量：电压上限与报告容量 |
 | [`scripts/forecast.py`](scripts/forecast.py) | 重新生成 iPhone 17 的预测 |

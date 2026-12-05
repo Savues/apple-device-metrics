@@ -114,12 +114,12 @@ python3 scripts/extract_analytics.py /path/to/Analytics-YYYY-MM-DD.ips
    `VacVoltageLimit`：1,154 个样本为 **4500 mV**，时间从 2026-07-05 到 2026-11-06 19:32，
    19:42 起为 4480 mV。台阶被压缩到十分钟以内，落在循环 **198.5**，也就是说它比节点
    早约一个半循环生效，而不是在节点上才生效。见 [`bdc-findings.md`](bdc-findings.zh.md) §1。
-2. **第 250 循环（按当前使用强度约 <!--v:date_next-->2026-12-17<!--/-->）**：预计 `VacVoltageLimit =
+2. **第 250 循环（按当前使用强度约 <!--v:date_next-->2026-12-18<!--/-->）**：预计 `VacVoltageLimit =
    4460` —— 下一个节点，在滚动窗口内可以完整观测。
 3. ~~**Qmax 假设**~~ **已由 `BDC_Daily` 证实**：`Qmax0` 在循环 139 从 3839 降到 3824，
    `NCC` 随后在六天内走出 15 mAh 的阶梯。更早一次的循环 87 重算行为相同
    （3865 → 3839，`NCC` 四天掉 −20 mAh）。见 [`bdc-findings.md`](bdc-findings.zh.md) §2。
-4. 关注在 250 和 300（约 <!--v:date_after-->2027-01-24<!--/-->）处是否再出现约 −0.43 pp / −15.9 mAh 的健康度阶跃，其间为平坦的平台期。速率依据见
+4. 关注在 250 和 300（约 <!--v:date_after-->2027-01-28<!--/-->）处是否再出现约 −0.43 pp / −15.9 mAh 的健康度阶跃，其间为平坦的平台期。速率依据见
    [`iphone17-forecast.md`](iphone17-forecast.zh.md)。
 
 ## 参考资料

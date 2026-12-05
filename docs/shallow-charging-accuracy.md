@@ -119,7 +119,7 @@ it.
 - `AppleRawMaxCapacity`, `QmaxCell0`, `CycleCountLastQmax` and the constant
   `MaximumCapacityPercent = 101` as ground truth. All were observed with **no
   completed calibration** in the window.
-- **The usage rate `<!--v:rate-->1.30<!--/--> cycles/day = <!--v:mah_day-->4800<!--/--> mAh/day`, and therefore the
+- **The usage rate `<!--v:rate-->1.23<!--/--> cycles/day = <!--v:mah_day-->4541<!--/--> mAh/day`, and therefore the
   forecast's calendar dates.** It comes from `sum(charged_pct) = <!--v:charged_sum-->14073<!--/-->%`.
   `charged_pct` is a difference of *displayed* SOC integers, so a **gain
   error** in SOC estimation scales it proportionally (a pure offset error
