@@ -16,7 +16,7 @@
 | `analytics-timeline.csv` | 日期 / 循环 / 电压 / 健康度，快照一行 |
 | `health-samples.csv` | 纯文本健康导出的 6 行 |
 | `charging-sessions.csv` | <!--v:iphone-17:sessions-->503<!--/--> 次会话，由 BDC 去标识化生成 |
-| `bdc/` | <!--v:iphone-17:bdc_n-->308<!--/--> 条 BDC 日采样、<!--v:iphone-17:bdc_sessions-->509<!--/--> 次派生充电会话、OBC 电压上限 |
+| `bdc/` | <!--v:iphone-17:bdc_n-->309<!--/--> 条 BDC 日采样、<!--v:iphone-17:bdc_sessions-->509<!--/--> 次派生充电会话、OBC 电压上限 |
 | `usage/` | App Store 遥测：按应用的启动次数与前台时长 |
 | `ANALYTICS-EVIDENCE.md` | analytics 原始字段与已确认的电压台阶 |
 | `voltage-reading.md` | 唯一一次端电压实测 |

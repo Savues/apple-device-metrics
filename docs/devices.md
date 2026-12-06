@@ -14,8 +14,8 @@ are kept only as history.
 |---|---:|---:|
 | Model / OS | iPhone 17 / iOS 26.4.2 | iPad16,1 / iPadOS 18.7.3 |
 | Design capacity (gauge) | <!--v:iphone-17:rated-->3692<!--/--> mAh | <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh |
-| BDC window | <!--v:iphone-17:bdc_n-->308<!--/--> samples, <!--v:iphone-17:bdc_first-->2026-07-05<!--/--> → <!--v:iphone-17:base_date-->2026-12-05<!--/--> | <!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> → <!--v:ipad-mini-a17pro:base_date-->2026-12-05<!--/--> |
-| Cycle count now | <!--v:iphone-17:base_cycle-->234<!--/--> | <!--v:ipad-mini-a17pro:base_cycle-->880<!--/--> |
+| BDC window | <!--v:iphone-17:bdc_n-->309<!--/--> samples, <!--v:iphone-17:bdc_first-->2026-07-05<!--/--> → <!--v:iphone-17:base_date-->2026-12-06<!--/--> | <!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> → <!--v:ipad-mini-a17pro:base_date-->2026-12-05<!--/--> |
+| Cycle count now | <!--v:iphone-17:base_cycle-->235<!--/--> | <!--v:ipad-mini-a17pro:base_cycle-->880<!--/--> |
 | NCC now | <!--v:iphone-17:base_ncc-->3662<!--/--> mAh (<!--v:iphone-17:health_one-->99.2<!--/-->%) | <!--v:ipad-mini-a17pro:base_ncc-->4391<!--/--> mAh (<!--v:ipad-mini-a17pro:health_one-->87.6<!--/-->%) |
 | NCC range over the window | <!--v:iphone-17:ncc_lo-->3657<!--/--> – <!--v:iphone-17:ncc_hi-->3730<!--/--> mAh | <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh |
 | Voltage ceiling observed | <!--v:iphone-17:vac-->4500 → 4480<!--/--> mV | <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |

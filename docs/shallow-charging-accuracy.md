@@ -89,7 +89,7 @@ Caveats kept explicit:
 
 | Layer | Driven by | Effect of always stopping below 80% |
 |---|---|---|
-| `CycleCount` | accumulated charge throughput, not "full charges" | **unaffected**: 121→<!--v:base_cycle-->234<!--/--> with no full charge |
+| `CycleCount` | accumulated charge throughput, not "full charges" | **unaffected**: 121→<!--v:base_cycle-->235<!--/--> with no full charge |
 | `VacVoltageLimit` step table | CycleCount | **unaffected**: 4500→4480 fired at cycle 198.5 |
 | `NominalChargeCapacity` | slow model value | noise stays small (±1 mAh), but a **bias** cannot be excluded |
 | `AppleRawMaxCapacity` | instantaneous voltage/SOC estimate | **precision degraded**: 3678→3708 (30 mAh), 30× NCC jitter |
@@ -119,7 +119,7 @@ it.
 - `AppleRawMaxCapacity`, `QmaxCell0`, `CycleCountLastQmax` and the constant
   `MaximumCapacityPercent = 101` as ground truth. All were observed with **no
   completed calibration** in the window.
-- **The usage rate `<!--v:rate-->1.27<!--/--> cycles/day = <!--v:mah_day-->4689<!--/--> mAh/day`, and therefore the
+- **The usage rate `<!--v:rate-->1.23<!--/--> cycles/day = <!--v:mah_day-->4541<!--/--> mAh/day`, and therefore the
   forecast's calendar dates.** It comes from `sum(charged_pct) = <!--v:charged_sum-->14073<!--/-->%`.
   `charged_pct` is a difference of *displayed* SOC integers, so a **gain
   error** in SOC estimation scales it proportionally (a pure offset error
