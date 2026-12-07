@@ -12,7 +12,7 @@
 | 路径 | 内容 |
 |------|------|
 | `device.json` | 铭牌、刷机日、充电策略 |
-| `analytics/YYYY-MM-DD.json` | 每份每日 analytics 文件一份白名单抽取，共 <!--v:iphone-17:snap_n-->28<!--/--> 个日期 |
+| `analytics/YYYY-MM-DD.json` | 每份每日 analytics 文件一份白名单抽取，共 <!--v:iphone-17:snap_n-->29<!--/--> 个日期 |
 | `analytics-timeline.csv` | 日期 / 循环 / 电压 / 健康度，快照一行 |
 | `health-samples.csv` | 纯文本健康导出的 6 行 |
 | `charging-sessions.csv` | <!--v:iphone-17:sessions-->503<!--/--> 次会话，由 BDC 去标识化生成 |

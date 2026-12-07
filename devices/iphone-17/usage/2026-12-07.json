@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "date": "2026-12-07",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-07-002001.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-07-002001.ips",
+   "start": 1796530644,
+   "end": 1796574001,
+   "span_hours": 12.04,
+   "events": {
+    "installs": 4,
+    "launches": 22
+   }
+  }
+ ],
+ "total_foreground_seconds": 26454,
+ "total_launches": 343,
+ "apps": {
+  "com.360buy.jdmobile": {
+   "launches": 1,
+   "foreground_seconds": 19,
+   "events": 1
+  },
+  "com.alipay.iphoneclient": {
+   "launches": 7,
+   "foreground_seconds": 92,
+   "events": 1
+  },
+  "com.apple.AppStore": {
+   "launches": 1,
+   "foreground_seconds": 27,
+   "events": 1
+  },
+  "com.apple.camera": {
+   "launches": 6,
+   "foreground_seconds": 57,
+   "events": 1
+  },
+  "com.apple.mobilemail": {
+   "launches": 2,
+   "foreground_seconds": 18,
+   "events": 1
+  },
+  "com.apple.mobilesafari": {
+   "launches": 31,
+   "foreground_seconds": 905,
+   "events": 1
+  },
+  "com.apple.mobileslideshow": {
+   "launches": 15,
+   "foreground_seconds": 66,
+   "events": 1
+  },
+  "com.bilibili.inter": {
+   "launches": 11,
+   "foreground_seconds": 571,
+   "events": 1
+  },
+  "com.huami.watch": {
+   "launches": 1,
+   "foreground_seconds": 110,
+   "events": 1
+  },
+  "com.openai.chat": {
+   "launches": 1,
+   "foreground_seconds": 221,
+   "events": 1
+  },
+  "com.openminis.app": {
+   "launches": 96,
+   "foreground_seconds": 16450,
+   "events": 1
+  },
+  "com.ruanmei.ithome": {
+   "launches": 4,
+   "foreground_seconds": 83,
+   "events": 1
+  },
+  "com.ruikq.decar": {
+   "launches": 19,
+   "foreground_seconds": 135,
+   "events": 1
+  },
+  "com.taobao.fleamarket": {
+   "launches": 7,
+   "foreground_seconds": 290,
+   "events": 1
+  },
+  "com.tencent.tim": {
+   "launches": 51,
+   "foreground_seconds": 3154,
+   "events": 1
+  },
+  "com.tencent.xin": {
+   "launches": 28,
+   "foreground_seconds": 1102,
+   "events": 1
+  },
+  "com.tuya.smart": {
+   "launches": 3,
+   "foreground_seconds": 65,
+   "events": 1
+  },
+  "com.xingin.discover": {
+   "launches": 36,
+   "foreground_seconds": 1331,
+   "events": 1
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 19,
+   "foreground_seconds": 1678,
+   "events": 1
+  },
+  "net.colorfulclouds.app.pro": {
+   "launches": 1,
+   "foreground_seconds": 11,
+   "events": 1
+  },
+  "org.localsend.localsendApp": {
+   "launches": 2,
+   "foreground_seconds": 50,
+   "events": 1
+  },
+  "tech.baye.placeholder": {
+   "launches": 1,
+   "foreground_seconds": 19,
+   "events": 1
+  }
+ },
+ "resources": []
+}

@@ -69,10 +69,10 @@ is configured but pre-empted.
 
 | Evidence | Value | Weight |
 |---|---|---|
-| `DailyMaxSoc` in all <!--v:snap_n-->28<!--/--> analytics files | <!--v:maxsoc_list-->`42, 72, 72, 72, 74, 59, 63, 71, 69, 69, 75, 74, 77, 75, 41, 58, 58, 75, 74, 76, 75, 74, 72, 74, 56, 55, 72, 75`<!--/-->: **max <!--v:maxsoc_max-->77<!--/-->%, never ≥80%** | weak: field semantics unverified (`corrections.md` §13); covers <!--v:snap_n-->28<!--/--> days |
+| `DailyMaxSoc` in all <!--v:snap_n-->29<!--/--> analytics files | <!--v:maxsoc_list-->`42, 72, 72, 72, 74, 59, 63, 71, 69, 69, 75, 74, 77, 75, 41, 58, 58, 75, 74, 76, 75, 74, 72, 74, 56, 55, 72, 75, 70`<!--/-->: **max <!--v:maxsoc_max-->77<!--/-->%, never ≥80%** | weak: field semantics unverified (`corrections.md` §13); covers <!--v:snap_n-->29<!--/--> days |
 | BDC charging record, <!--v:sessions-->503<!--/--> sessions / <!--v:span_days-->153<!--/--> days | `soc_end` max **<!--v:soc_end_max-->96<!--/-->%**; **<!--v:ge80_n-->5<!--/-->** sessions ≥80% | covers the whole window |
 | `MaximumPackVoltage` | **4496 mV**, constant, lifetime peak from before 09-01 under the ~4.50 V ceiling | confirms a full charge once existed before the window; a lifetime max cannot by itself prove none happened later |
-| `CycleCountLastQmax` | **138**, identical in all <!--v:snap_n-->28<!--/--> files; `QmaxCell0 = 3824` unchanged | no Qmax learning event during the <!--v:snap_n-->28<!--/--> analytics days |
+| `CycleCountLastQmax` | **138**, identical in all <!--v:snap_n-->29<!--/--> files; `QmaxCell0 = 3824` unchanged | no Qmax learning event during the <!--v:snap_n-->29<!--/--> analytics days |
 
 Caveats kept explicit:
 

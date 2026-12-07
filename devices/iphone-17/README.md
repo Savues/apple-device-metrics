@@ -11,7 +11,7 @@ only, and the reference devices are single snapshots.
 | Path | Contents |
 |------|----------|
 | `device.json` | nameplate, flash date, charging regime |
-| `analytics/YYYY-MM-DD.json` | one whitelisted extraction per daily analytics file, <!--v:iphone-17:snap_n-->28<!--/--> dates |
+| `analytics/YYYY-MM-DD.json` | one whitelisted extraction per daily analytics file, <!--v:iphone-17:snap_n-->29<!--/--> dates |
 | `analytics-timeline.csv` | date / cycle / voltage / health, one row per snapshot |
 | `health-samples.csv` | 6 rows from the plain-text health export |
 | `charging-sessions.csv` | <!--v:iphone-17:sessions-->503<!--/--> sessions, de-identified from BDC |
