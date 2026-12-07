@@ -6,7 +6,12 @@ Input is the flat directory that ``ish-idevice battery-archive`` extracts into
 time). Output:
 
   bdc-daily.csv        one row per BDC_Daily sample, deduplicated by TimeStamp
-  sbc-hourly.csv       one row per hour, last BDC_SBC sample of that hour
+  sbc-5min.csv         every BDC_SBC sample, untrimmed
+
+  The five-minute series is published in full: the discharge current between
+  samples is what makes an energy-per-hour-of-use figure possible, and an hourly
+  downsample destroys exactly that signal. It costs about 2 MB for five months
+  on the phone and 4 MB for two years on the tablet.
   charging-sessions.csv  one row per charging session found in BDC_SBC
   vac-voltage-limit.csv  BDC_OBC samples: the charge voltage ceiling over time
 
@@ -66,12 +71,9 @@ def write_csv(path, cols, rows):
     return len(rows)
 
 
-def downsample_hourly(rows):
-    """Keep the last sample of each hour: 5-minute data would be 105k rows a year."""
-    hourly = {}
-    for ts in sorted(rows):
-        hourly[ts[:13] + ":00" if len(ts) >= 13 else ts] = rows[ts]
-    return hourly
+def sorted_samples(rows):
+    """Every sample, in time order. No downsampling — see the module docstring."""
+    return {ts: rows[ts] for ts in sorted(rows)}
 
 
 def charging_sessions(rows):
@@ -153,8 +155,8 @@ def main():
     nc = 0
     if sbc_files:
         sbc_rows = read_rows(sbc_files, SBC_COLS)
-        sbc = downsample_hourly(sbc_rows)
-        ns = write_csv(os.path.join(out, "sbc-hourly.csv"), SBC_COLS, sbc)
+        sbc = sorted_samples(sbc_rows)
+        ns = write_csv(os.path.join(out, "sbc-5min.csv"), SBC_COLS, sbc)
         sessions = charging_sessions(sbc_rows)
         with open(os.path.join(out, "charging-sessions.csv"), "w", newline="",
                   encoding="utf-8") as f:
@@ -170,7 +172,7 @@ def main():
 
     first, last = min(daily), max(daily)
     print("daily {} rows ({} -> {})".format(nd, first, last))
-    print("hourly {} rows from {} SBC files".format(ns, len(sbc_files)))
+    print("sbc {} rows from {} files".format(ns, len(sbc_files)))
     print("charging {} sessions".format(nc))
     print("obc {} samples".format(no))
     print("latest: cycle {} ncc {} max% {}".format(

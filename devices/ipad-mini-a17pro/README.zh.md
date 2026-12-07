@@ -14,7 +14,7 @@
 |------|----------|
 | `device.json` | 型号、初始化日期、设计容量、最新电量计读数 |
 | `bdc/bdc-daily.csv` | <!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> 条日采样，<!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> 到 <!--v:ipad-mini-a17pro:base_date-->2026-12-05<!--/--> |
-| `bdc/sbc-hourly.csv` | 5 分钟遥测，按小时降采样 |
+| `bdc/sbc-5min.csv` | 全部 5 分钟遥测样本 |
 | `bdc/charging-sessions.csv` | 由 `IsCharging` 切出的 <!--v:ipad-mini-a17pro:bdc_sessions-->1113<!--/--> 次充电会话 |
 | `bdc/vac-voltage-limit.csv` | `BDC_OBC` 采样，全部为 <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 

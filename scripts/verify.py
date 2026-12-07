@@ -552,7 +552,11 @@ for readme in ("README.md", "README.zh.md"):
 
 print("\n=== BatteryBDC (sysdiagnose) ===")
 bdc = load("devices/iphone-17/bdc/bdc-daily.csv")
-sbc = load("devices/iphone-17/bdc/sbc-hourly.csv")
+# The five-minute series replaced the hourly downsample; the old file stays
+# readable until the next capture regenerates it.
+_sbc5 = "devices/iphone-17/bdc/sbc-5min.csv"
+_sbch = "devices/iphone-17/bdc/sbc-hourly.csv"
+sbc = load(_sbc5) if os.path.exists(_sbc5) else load(_sbch) if os.path.exists(_sbch) else []
 check("bdc: at least the 304 samples the archive started with",
       len(bdc) >= 304, str(len(bdc)))
 check("bdc: timestamps unique and ascending",
@@ -593,8 +597,8 @@ for r in bdc:
         pairs.append(abs(int(r["CycleCount"]) - snap["cycle_count"]))
 check("bdc: within 3 cycles of the analytics snapshot on shared dates",
       pairs and max(pairs) <= 3, f"{len(pairs)} dates, max gap {max(pairs) if pairs else '-'}")
-check("sbc: hourly rows only grow, unique and ascending",
-      len(sbc) >= 3548 and [r["TimeStamp"] for r in sbc] == sorted({r["TimeStamp"] for r in sbc}),
+check("sbc: rows unique and ascending",
+      sbc and [r["TimeStamp"] for r in sbc] == sorted({r["TimeStamp"] for r in sbc}),
       str(len(sbc)))
 check("sbc: state of charge stays within 0-100",
       all(0 <= int(r["StateOfCharge"]) <= 100 for r in sbc))

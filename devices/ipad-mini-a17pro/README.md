@@ -13,7 +13,7 @@ the comparison `iphone-17` could never make on its own.
 |------|----------|
 | `device.json` | model, setup date, design capacity, the latest gauge reading |
 | `bdc/bdc-daily.csv` | <!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> daily samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> to <!--v:ipad-mini-a17pro:base_date-->2026-12-05<!--/--> |
-| `bdc/sbc-hourly.csv` | 5-minute telemetry downsampled to one sample per hour |
+| `bdc/sbc-5min.csv` | every five-minute telemetry sample |
 | `bdc/charging-sessions.csv` | <!--v:ipad-mini-a17pro:bdc_sessions-->1113<!--/--> charging sessions derived from `IsCharging` |
 | `bdc/vac-voltage-limit.csv` | `BDC_OBC` samples, all at <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 

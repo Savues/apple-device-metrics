@@ -61,7 +61,7 @@ devices/<id>/
   analytics-timeline.csv
   health-samples.csv   optional, only if a health export exists
   charging-sessions.csv optional, only if there is a diary
-  bdc/*.csv            bdc-daily, sbc-hourly, charging-sessions, vac-voltage-limit
+  bdc/*.csv            bdc-daily, sbc-5min, charging-sessions, vac-voltage-limit
 ```
 
 Then:

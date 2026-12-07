@@ -61,7 +61,7 @@ directory on every capture, deduplicated by `TimeStamp`.
 | File | Rows | Fields |
 |------|-----:|--------|
 | `bdc-daily.csv` | 304 | `TimeStamp`, `CycleCount`, `NominalChargeCapacity`, `MaxCapacityPercent`, `Qmax0`, `WeightedRa`, `ChargingVoltage` |
-| `sbc-hourly.csv` | 3,548 | `TimeStamp`, `Voltage`, `Amperage`, `InstantAmperage`, `Temperature`, `StateOfCharge`, `IsCharging`, `PresentDOD0` |
+| `sbc-5min.csv` | every sample | `TimeStamp`, `Voltage`, `Amperage`, `InstantAmperage`, `Temperature`, `StateOfCharge`, `IsCharging`, `PresentDOD0` |
 | `charging-sessions.csv` | 501 | session boundaries derived from `IsCharging`, 30-minute gap rule |
 | `vac-voltage-limit.csv` | 1,329 | `BDC_OBC` samples: `VacVoltageLimit`, `ExternalConnected`, `NotChargingReason` |
 

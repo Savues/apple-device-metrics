@@ -56,7 +56,7 @@ analytics 那 7 天保留期限制：起点是刷机日（2026-07-05），每次
 | 文件 | 行数 | 字段 |
 |------|-----:|------|
 | `bdc-daily.csv` | 304 | `TimeStamp`、`CycleCount`、`NominalChargeCapacity`、`MaxCapacityPercent`、`Qmax0`、`WeightedRa`、`ChargingVoltage` |
-| `sbc-hourly.csv` | 3,548 | `TimeStamp`、`Voltage`、`Amperage`、`InstantAmperage`、`Temperature`、`StateOfCharge`、`IsCharging`、`PresentDOD0` |
+| `sbc-5min.csv` | 全部样本 | `TimeStamp`、`Voltage`、`Amperage`、`InstantAmperage`、`Temperature`、`StateOfCharge`、`IsCharging`、`PresentDOD0` |
 | `charging-sessions.csv` | 501 | 由 `IsCharging` 切出的会话边界，30 分钟间隔规则 |
 | `vac-voltage-limit.csv` | 1,329 | `BDC_OBC` 采样：`VacVoltageLimit`、`ExternalConnected`、`NotChargingReason` |
 
