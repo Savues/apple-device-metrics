@@ -20,7 +20,7 @@ are kept only as history.
 | NCC range over the window | <!--v:iphone-17:ncc_lo-->3657<!--/--> – <!--v:iphone-17:ncc_hi-->3730<!--/--> mAh | <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh |
 | Voltage ceiling observed | <!--v:iphone-17:vac-->4500 → 4480<!--/--> mV | <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 | Charging sessions | <!--v:iphone-17:sessions-->503<!--/--> | <!--v:ipad-mini-a17pro:sessions-->1109<!--/--> |
-| Daily analytics | <!--v:iphone-17:snap_n-->27<!--/--> snapshots, 11-09 → 12-03 | none |
+| Daily analytics | <!--v:iphone-17:snap_n-->28<!--/--> snapshots, 11-09 → 12-03 | none |
 | App usage reports | 7 days, 45 apps | none |
 
 Both curves are drawn on the site and in the README chart as a share of each

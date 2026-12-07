@@ -109,7 +109,7 @@ numbers should be treated as an empirical hypothesis, not a specification.
 that happens to share the same 4.50 V limit. Its 1–199 row (4.50 V) matches
 the nameplate, and the 200–249 row (4.48 V) is what the 2026-11-09 analytics
 file reports at **`CycleCount = 200` exactly** — the step is active at the
-node itself, not after it. <!--v:further_word_cap-->Twenty-six<!--/--> further snapshots (<!--v:further_range-->202–233<!--/--> cycles) confirm
+node itself, not after it. <!--v:further_word_cap-->Twenty-seven<!--/--> further snapshots (<!--v:further_range-->202–235<!--/--> cycles) confirm
 4480 mV throughout. This is direct device-level confirmation of both the
 applicable table and the −0.02 V magnitude.
 
@@ -145,7 +145,7 @@ python3 scripts/extract_analytics.py /path/to/Analytics-YYYY-MM-DD.ips
 Remaining checks:
 
 1. ~~**Pre-200 snapshot**~~ **Obtained from BatteryBDC** — the analytics window
-   cannot reach it (all <!--v:snap_word-->twenty-seven<!--/--> files sit at <!--v:cycle_range-->200–233<!--/--> cycles), but
+   cannot reach it (all <!--v:snap_word-->twenty-eight<!--/--> files sit at <!--v:cycle_range-->200–235<!--/--> cycles), but
    `BDC_OBC` records `VacVoltageLimit` itself: 1,154 samples at **4500 mV** from
    2026-07-05 to 2026-11-06 19:32, then 4480 mV from 19:42. The step is
    bracketed to ten minutes and lands at cycle **198.5**, so it fires about a
