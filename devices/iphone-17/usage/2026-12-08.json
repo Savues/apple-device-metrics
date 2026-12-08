@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "date": "2026-12-08",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-08-001220.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-08-001220.ips",
+   "start": 1796617550,
+   "end": 1796659940,
+   "span_hours": 11.78,
+   "events": {
+    "installs": 7,
+    "launches": 20
+   }
+  }
+ ],
+ "total_foreground_seconds": 37062,
+ "total_launches": 398,
+ "apps": {
+  "app.locallyai.Locally": {
+   "launches": 2,
+   "foreground_seconds": 43,
+   "events": 1
+  },
+  "com.adguard.AdguardExtension": {
+   "launches": 17,
+   "foreground_seconds": 289,
+   "events": 1
+  },
+  "com.apple.AppStore": {
+   "launches": 1,
+   "foreground_seconds": 13,
+   "events": 1
+  },
+  "com.apple.DocumentsApp": {
+   "launches": 1,
+   "foreground_seconds": 39,
+   "events": 1
+  },
+  "com.apple.camera": {
+   "launches": 9,
+   "foreground_seconds": 208,
+   "events": 1
+  },
+  "com.apple.mobilemail": {
+   "launches": 1,
+   "foreground_seconds": 12,
+   "events": 1
+  },
+  "com.apple.mobilesafari": {
+   "launches": 44,
+   "foreground_seconds": 801,
+   "events": 1
+  },
+  "com.bilibili.inter": {
+   "launches": 4,
+   "foreground_seconds": 208,
+   "events": 1
+  },
+  "com.huami.watch": {
+   "launches": 1,
+   "foreground_seconds": 6,
+   "events": 1
+  },
+  "com.meituan.imeituan": {
+   "launches": 6,
+   "foreground_seconds": 506,
+   "events": 2
+  },
+  "com.openai.chat": {
+   "launches": 1,
+   "foreground_seconds": 36,
+   "events": 1
+  },
+  "com.openminis.app": {
+   "launches": 165,
+   "foreground_seconds": 27631,
+   "events": 1
+  },
+  "com.ruanmei.ithome": {
+   "launches": 5,
+   "foreground_seconds": 297,
+   "events": 1
+  },
+  "com.ruikq.decar": {
+   "launches": 8,
+   "foreground_seconds": 53,
+   "events": 1
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 1,
+   "foreground_seconds": 14,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 89,
+   "foreground_seconds": 4668,
+   "events": 1
+  },
+  "com.tencent.xin": {
+   "launches": 33,
+   "foreground_seconds": 1925,
+   "events": 1
+  },
+  "com.xingin.discover": {
+   "launches": 4,
+   "foreground_seconds": 163,
+   "events": 1
+  },
+  "net.colorfulclouds.app.pro": {
+   "launches": 1,
+   "foreground_seconds": 20,
+   "events": 1
+  },
+  "xyz.nextalone.nagram": {
+   "launches": 5,
+   "foreground_seconds": 130,
+   "events": 1
+  }
+ },
+ "resources": []
+}
