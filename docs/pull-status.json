@@ -1,6 +1,6 @@
 {
-  "last_success": "2026-12-07",
-  "ok": false,
+  "last_success": "2026-12-08",
+  "ok": true,
   "source": "android collector",
   "devices": {
     "iphone-17": {
