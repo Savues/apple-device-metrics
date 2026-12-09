@@ -1,0 +1,70 @@
+{
+ "schema": 1,
+ "date": "2026-12-09",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-09-122152.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-09-122152.ips",
+   "start": 1796746627,
+   "end": 1796790111,
+   "span_hours": 12.08,
+   "events": {
+    "installs": 144,
+    "launches": 9
+   }
+  }
+ ],
+ "total_foreground_seconds": 15892,
+ "total_launches": 106,
+ "apps": {
+  "com.apple.mobilesafari": {
+   "launches": 4,
+   "foreground_seconds": 127,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 1,
+   "foreground_seconds": 57,
+   "events": 2
+  },
+  "com.openai.chat": {
+   "launches": 1,
+   "foreground_seconds": 620,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 52,
+   "foreground_seconds": 12074,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 1,
+   "foreground_seconds": 17,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 1,
+   "foreground_seconds": 179,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 6,
+   "foreground_seconds": 351,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 14,
+   "foreground_seconds": 1607,
+   "events": 2
+  },
+  "net.whatsapp.WhatsApp": {
+   "launches": 26,
+   "foreground_seconds": 860,
+   "events": 2
+  }
+ },
+ "resources": []
+}
