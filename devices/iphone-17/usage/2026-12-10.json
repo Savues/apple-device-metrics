@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "date": "2026-12-10",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-10-122424.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-10-122424.ips",
+   "start": 1796833787,
+   "end": 1796876663,
+   "span_hours": 11.91,
+   "events": {
+    "installs": 154,
+    "launches": 20
+   }
+  }
+ ],
+ "total_foreground_seconds": 7454,
+ "total_launches": 99,
+ "apps": {
+  "com.360buy.jdmobile": {
+   "launches": 1,
+   "foreground_seconds": 35,
+   "events": 2
+  },
+  "com.alipay.iphoneclient": {
+   "launches": 7,
+   "foreground_seconds": 132,
+   "events": 2
+  },
+  "com.apple.AppStore": {
+   "launches": 2,
+   "foreground_seconds": 60,
+   "events": 2
+  },
+  "com.apple.camera": {
+   "launches": 5,
+   "foreground_seconds": 149,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 9,
+   "foreground_seconds": 930,
+   "events": 2
+  },
+  "com.chinatelecom.tygq": {
+   "launches": 4,
+   "foreground_seconds": 166,
+   "events": 3
+  },
+  "com.dataoke.union": {
+   "launches": 5,
+   "foreground_seconds": 194,
+   "events": 2
+  },
+  "com.google.Authenticator": {
+   "launches": 2,
+   "foreground_seconds": 16,
+   "events": 2
+  },
+  "com.google.photos": {
+   "launches": 6,
+   "foreground_seconds": 574,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 8,
+   "foreground_seconds": 667,
+   "events": 2
+  },
+  "com.ruanmei.ithome": {
+   "launches": 2,
+   "foreground_seconds": 59,
+   "events": 2
+  },
+  "com.ruikq.decar": {
+   "launches": 14,
+   "foreground_seconds": 250,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 1,
+   "foreground_seconds": 5,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 3,
+   "foreground_seconds": 526,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 1,
+   "foreground_seconds": 9,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 4,
+   "foreground_seconds": 242,
+   "events": 2
+  },
+  "com.xiaomi.mihome": {
+   "launches": 1,
+   "foreground_seconds": 9,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 2,
+   "foreground_seconds": 459,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 19,
+   "foreground_seconds": 2910,
+   "events": 2
+  },
+  "net.whatsapp.WhatsApp": {
+   "launches": 3,
+   "foreground_seconds": 62,
+   "events": 2
+  }
+ },
+ "resources": []
+}
