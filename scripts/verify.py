@@ -728,8 +728,10 @@ check("usage: every window is a whole number of 12 h periods",
 check("usage: no window exceeds three days",
       max(spans) <= 72, f"max {max(spans)} h")
 catalog = json.load(open(os.path.join(USAGE, "catalog.json"), encoding="utf-8"))
-check("usage: catalog holds 142 applications",
-      len(catalog["apps"]) == 142, str(len(catalog["apps"])))
+# The catalog only grows as apps are installed; pinning the exact count breaks
+# the suite the first time the phone gains an app.
+check("usage: catalog never shrinks below its first snapshot",
+      len(catalog["apps"]) >= 142, str(len(catalog["apps"])))
 check("usage: every catalog entry has an item id and a version",
       all(a["item_id"] and a["versions"] for a in catalog["apps"].values()))
 check("usage: no raw report reached the repository",
