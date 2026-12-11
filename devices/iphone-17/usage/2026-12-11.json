@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "date": "2026-12-11",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-11-121136.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-11-121136.ips",
+   "start": 1796918674,
+   "end": 1796962295,
+   "span_hours": 12.12,
+   "events": {
+    "installs": 152,
+    "launches": 19
+   }
+  }
+ ],
+ "total_foreground_seconds": 13131,
+ "total_launches": 205,
+ "apps": {
+  "CtClient": {
+   "launches": 5,
+   "foreground_seconds": 140,
+   "events": 2
+  },
+  "com.360buy.jdmobile": {
+   "launches": 2,
+   "foreground_seconds": 32,
+   "events": 3
+  },
+  "com.apple.DocumentsApp": {
+   "launches": 1,
+   "foreground_seconds": 21,
+   "events": 2
+  },
+  "com.apple.camera": {
+   "launches": 1,
+   "foreground_seconds": 16,
+   "events": 2
+  },
+  "com.apple.mobilesafari": {
+   "launches": 15,
+   "foreground_seconds": 901,
+   "events": 2
+  },
+  "com.apple.mobileslideshow": {
+   "launches": 5,
+   "foreground_seconds": 197,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 26,
+   "foreground_seconds": 1208,
+   "events": 2
+  },
+  "com.chinatelecom.tygq": {
+   "launches": 11,
+   "foreground_seconds": 246,
+   "events": 2
+  },
+  "com.coolapk.app": {
+   "launches": 2,
+   "foreground_seconds": 449,
+   "events": 3
+  },
+  "com.google.photos": {
+   "launches": 19,
+   "foreground_seconds": 702,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 46,
+   "foreground_seconds": 2177,
+   "events": 2
+  },
+  "com.ruanmei.ithome": {
+   "launches": 1,
+   "foreground_seconds": 17,
+   "events": 2
+  },
+  "com.ruikq.decar": {
+   "launches": 5,
+   "foreground_seconds": 36,
+   "events": 2
+  },
+  "com.smzdm.client.ios": {
+   "launches": 3,
+   "foreground_seconds": 121,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 16,
+   "foreground_seconds": 1738,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 10,
+   "foreground_seconds": 414,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 11,
+   "foreground_seconds": 2385,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 3,
+   "foreground_seconds": 167,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 23,
+   "foreground_seconds": 2164,
+   "events": 2
+  }
+ },
+ "resources": []
+}
