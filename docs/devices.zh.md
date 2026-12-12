@@ -20,7 +20,7 @@
 | 窗口内 NCC 区间 | <!--v:iphone-17:ncc_lo-->3657<!--/--> – <!--v:iphone-17:ncc_hi-->3730<!--/--> mAh | <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh |
 | 实测充电电压上限 | <!--v:iphone-17:vac-->4500 → 4480<!--/--> mV | <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 | 充电会话 | <!--v:iphone-17:sessions-->503<!--/--> | <!--v:ipad-mini-a17pro:sessions-->1109<!--/--> |
-| 每日 analytics | <!--v:iphone-17:snap_n-->33<!--/--> 份快照，11-09 → 12-03 | 无 |
+| 每日 analytics | <!--v:iphone-17:snap_n-->34<!--/--> 份快照，11-09 → 12-03 | 无 |
 | 应用用量报告 | 7 天，45 个应用 | 无 |
 
 两条曲线在站点与 README 图上都按各自设计容量的百分比绘制，因为 3692 mAh 与 5015 mAh
