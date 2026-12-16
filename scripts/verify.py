@@ -464,7 +464,9 @@ check("forecast: node table = future nodes on the 4460/4440/4390 ladder",
       [(n, LADDER[n]) for n in future])
 # Lock-in is cumulative: the 200-cycle step is already inside the measured
 # base NCC, so it counts too.
-PAST_STEPS = 1 if fc["base"]["cycle"] >= 200 else 0
+# Count every node the base has crossed, not a pinned 1.
+_PASSED_NODES = [200, 250, 300, 1000]
+PAST_STEPS = len([n for n in _PASSED_NODES if fc["base"]["cycle"] >= n])
 check("forecast: 1000-cycle lock-in counts the passed node as well",
       abs(fc["at_1000_cycles"]["reversible_lockin_mah"] -
           (PAST_STEPS + len([n for n in future if n <= 1000])) *

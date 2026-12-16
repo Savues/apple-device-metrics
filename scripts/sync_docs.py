@@ -87,6 +87,15 @@ def timeline():
 
 def values():
     P = derive()
+    def node_date(n):
+        """Forecast date for a future node, actual date for one already passed."""
+        if n in nodes:
+            return nodes[n]["date"]
+        for s_ in snaps:
+            if s_["cycle_count"] >= n:
+                return s_["date"]
+        return "—"
+
     fc = json.load(open(os.path.join(ROOT, "docs/iphone17-forecast.json"),
                         encoding="utf-8"))
     snaps = snapshots()
@@ -160,9 +169,12 @@ def values():
         "gauge_span": f"{P['rates']['gauge_span_days']}",
         "gauge_cycles": f"{ns[0]['cycle_count']}→{ns[-1]['cycle_count']}",
         "gauge_agree": str(math.ceil(abs(gauge / rate - 1) * 100)),
-        "date_next": nodes[250]["date"],
-        "date_after": nodes[300]["date"],
-        "date_kilo": nodes[1000]["date"],
+        # A node already passed is no longer in the forecast's future list.
+        # Report the date the counter actually reached it instead of raising
+        # KeyError and taking the whole import down.
+        "date_next": node_date(250),
+        "date_after": node_date(300),
+        "date_kilo": node_date(1000),
         # Spread of the forecast dates over the measured usage windows. The
         # withdrawn 57-day regression is excluded: it is kept as a sensitivity
         # case, not as a live usage estimate.
