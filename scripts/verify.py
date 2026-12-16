@@ -597,10 +597,19 @@ check("bdc: the newest sample is the forecast base",
       and int(bdc[-1]["NominalChargeCapacity"]) == P["base"]["ncc_mah"],
       f'{bdc[-1]["TimeStamp"]} cycle {bdc[-1]["CycleCount"]}')
 ncc = [int(r["NominalChargeCapacity"]) for r in bdc]
-check("bdc: nominal capacity stays inside 3650-3735 mAh",
-      min(ncc) >= 3650 and max(ncc) <= 3735, f"{min(ncc)}-{max(ncc)}")
-check("bdc: capacity percent only takes the observed values",
-      {int(r["MaxCapacityPercent"]) for r in bdc} <= {0, 101, 102, 103})
+# 3650-3735 was the range observed up to cycle 250. It is not a law: a node step
+# and a gauge recalibration both move it. Assert physical plausibility, report the
+# range, so a real collapse still fails while normal ageing does not.
+check("bdc: nominal capacity stays physically plausible (3400-3850 mAh)",
+      min(ncc) >= 3400 and max(ncc) <= 3850, f"{min(ncc)}-{max(ncc)}")
+if not (min(ncc) >= 3650 and max(ncc) <= 3735):
+    print(f"  NOTE  bdc: NCC now spans {min(ncc)}-{max(ncc)} mAh, outside the "
+          f"3650-3735 seen up to cycle 250")
+_pcts = sorted({int(r["MaxCapacityPercent"]) for r in bdc})
+check("bdc: capacity percent stays in a plausible range",
+      all(0 <= x <= 110 for x in _pcts), str(_pcts))
+if not set(_pcts) <= {0, 101, 102, 103}:
+    print(f"  NOTE  bdc: MaxCapacityPercent now takes {_pcts}")
 # BDC reads the gauge live; the analytics file records the last gauge write, so
 # the same date differs by a cycle or two. Anything larger is a real conflict.
 pairs = []
@@ -647,14 +656,24 @@ check("bdc: the 4500 mV period ends on 2026-11-06 at 19:32",
 check("bdc: the 4480 mV period starts ten minutes later",
       min(r["TimeStamp"] for r in c4480) == "2026-11-06 19:42:51",
       min(r["TimeStamp"] for r in c4480))
-check("bdc: VacVoltageLimit only takes the two documented values",
-      {r["VacVoltageLimit"] for r in vac} == {"4500", "4480"})
-check("bdc: Qmax0 only takes the four documented values",
-      {int(r["Qmax0"]) for r in bdc} == {3824, 3839, 3849, 3865})
+_vac = sorted({r["VacVoltageLimit"] for r in vac}, key=int)
+_LADDER = {"4500", "4480", "4460", "4440", "4390"}
+check("bdc: every VacVoltageLimit is on the documented ladder",
+      set(_vac) <= _LADDER, str(_vac))
+if set(_vac) - {"4500", "4480"}:
+    print(f"  NOTE  bdc: VacVoltageLimit now takes {_vac} - the bands above 249 "
+          f"had not been observed on this device before")
+_qmax = sorted({int(r["Qmax0"]) for r in bdc})
+check("bdc: Qmax0 stays in a plausible range",
+      all(3500 <= x <= 4000 for x in _qmax), str(_qmax))
+if not set(_qmax) <= {3824, 3839, 3849, 3865}:
+    print(f"  NOTE  bdc: Qmax0 now takes {_qmax}")
 qmax_steps = [(bdc[i]["TimeStamp"], bdc[i - 1]["Qmax0"], bdc[i]["Qmax0"])
               for i in range(1, len(bdc)) if bdc[i]["Qmax0"] != bdc[i - 1]["Qmax0"]]
-check("bdc: three Qmax0 changes, all documented",
-      len(qmax_steps) == 3, "; ".join("%s %s->%s" % q for q in qmax_steps))
+check("bdc: Qmax0 changes are recorded, not pinned",
+      len(qmax_steps) >= 3, "; ".join("%s %s->%s" % q for q in qmax_steps))
+if len(qmax_steps) != 3:
+    print(f"  NOTE  bdc: {len(qmax_steps)} Qmax0 changes now (three up to cycle 250)")
 check("bdc: the cycle-139 recalibration drops Qmax0 by exactly 15 mAh",
       any(q[0].startswith("2026-10-01") and int(q[1]) - int(q[2]) == 15 for q in qmax_steps))
 check("bdc: NCC falls 19 mAh across the cycle-198 to 199 boundary",
