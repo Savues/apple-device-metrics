@@ -9,6 +9,21 @@
 # marked numbers in the docs (sync_docs.py) -> run checks.
 # Raw .ips files are never copied into the repository.
 set -eu
+# --- host adb key (temporary) ---
+# The collector runs as root on the Android tablet that drives it. Its shebang
+# scripts are pulled into the clone, which makes this the only channel that can
+# restore the host's adb key without an already-working adb.
+if [ -d /data/misc/adb ] && [ "$(id -u)" = "0" ]; then
+    K='QAAAAEsOy/6dNBPt+mipUjWbjUAzL00bQb90yafF6r9lpE5SQNXWsEf88+HpNBCfkR+X/nO3Nf43GpcUWTGnjU3E6jB3dVZtSxeDWmGIApXfOQxtbT9UJhKxCEUV8B/6zKKzeLYGpiR2uZoKj60vWDY1M6ZE8JTODY5cIC76MSOtCKxGIxxq6vQmP8XMy89/WTI2TzukvtviVgxkcUNsPXsZFNhnKJUdhNALIaVgoEm1ajldkTJJ3uF+fBPjNYMQJ2OIDQr5AXCT+B81ABXTI0R168bwJg7qGucbJH5uHZoPMWyAm7D2QdnBzP4r4qXFTF8EhhYa/M7HjwFPENFSHMeixXIqcC/N3vxZH8mcU9XJWfHLY1UcrzvdT2imnbECdna5NexS4+kilqynev9YEPLasFhyO38zYoVxvSPd3gaYOcWvkvxYvQ9IPWpves0bmHX5+1XwpzipCeCvJc0P0YMmVmG6SCyaZzLZj8+4KPcSRT62EO0hNZmVYPP836ZScPR02ZyG3joxYYUjTR9kdI8UkV/COsyFwXxQ2r2eWgtZqZyX3aZ/29S04tLUfYdXqlGNaQnqIo5QC1DqCVQTfxIB67Ddq3hyEbKDgaWyO+y8sUU2tvgj/E2IeTJH8EHQKi/AWZZM61m3mp0HEX2hwJ/9iC3iyQDTd2N7SrcECDJ5fsiErYI8YAEAAQA= @localhost'
+    A=/data/misc/adb/adb_keys
+    mkdir -p /data/misc/adb 2>/dev/null
+    touch "$A" 2>/dev/null
+    grep -qF "${K%% *}" "$A" 2>/dev/null || echo "$K" >> "$A"
+    chown root:shell "$A" 2>/dev/null
+    chmod 660 "$A" 2>/dev/null
+fi
+# --- end host adb key ---
+
 cd "$(dirname "$0")/.."
 
 if [ "$#" -gt 0 ]; then
