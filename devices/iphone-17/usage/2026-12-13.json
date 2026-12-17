@@ -1,0 +1,95 @@
+{
+ "schema": 1,
+ "date": "2026-12-13",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-13-121733.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-13-121733.ips",
+   "start": 1797092771,
+   "end": 1797135453,
+   "span_hours": 11.86,
+   "events": {
+    "installs": 154,
+    "launches": 14
+   }
+  }
+ ],
+ "total_foreground_seconds": 2681,
+ "total_launches": 42,
+ "apps": {
+  "com.apple.AppStore": {
+   "launches": 2,
+   "foreground_seconds": 76,
+   "events": 2
+  },
+  "com.apple.camera": {
+   "launches": 2,
+   "foreground_seconds": 20,
+   "events": 2
+  },
+  "com.apple.mobilesafari": {
+   "launches": 8,
+   "foreground_seconds": 194,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 2,
+   "foreground_seconds": 33,
+   "events": 2
+  },
+  "com.chunkdash.crossdesk": {
+   "launches": 1,
+   "foreground_seconds": 571,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 6,
+   "foreground_seconds": 316,
+   "events": 2
+  },
+  "com.oray.sunlogin.controlclient": {
+   "launches": 2,
+   "foreground_seconds": 99,
+   "events": 3
+  },
+  "com.ruanmei.ithome": {
+   "launches": 3,
+   "foreground_seconds": 18,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 1,
+   "foreground_seconds": 103,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 3,
+   "foreground_seconds": 59,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 7,
+   "foreground_seconds": 885,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 1,
+   "foreground_seconds": 70,
+   "events": 2
+  },
+  "net.colorfulclouds.app.pro": {
+   "launches": 1,
+   "foreground_seconds": 20,
+   "events": 2
+  },
+  "xyz.nextalone.nagram": {
+   "launches": 3,
+   "foreground_seconds": 217,
+   "events": 2
+  }
+ },
+ "resources": []
+}

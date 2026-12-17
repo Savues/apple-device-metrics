@@ -1,0 +1,110 @@
+{
+ "schema": 1,
+ "date": "2026-12-15",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-15-120634.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-15-120634.ips",
+   "start": 1797265736,
+   "end": 1797307593,
+   "span_hours": 11.63,
+   "events": {
+    "installs": 154,
+    "launches": 18
+   }
+  }
+ ],
+ "total_foreground_seconds": 5530,
+ "total_launches": 90,
+ "apps": {
+  "com.360buy.jdmobile": {
+   "launches": 2,
+   "foreground_seconds": 20,
+   "events": 2
+  },
+  "com.alimama.moon": {
+   "launches": 3,
+   "foreground_seconds": 123,
+   "events": 2
+  },
+  "com.apple.camera": {
+   "launches": 1,
+   "foreground_seconds": 15,
+   "events": 2
+  },
+  "com.apple.mobilesafari": {
+   "launches": 1,
+   "foreground_seconds": 1,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 3,
+   "foreground_seconds": 345,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 26,
+   "foreground_seconds": 3151,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 4,
+   "foreground_seconds": 77,
+   "events": 4
+  },
+  "com.taobao.live": {
+   "launches": 1,
+   "foreground_seconds": 4,
+   "events": 2
+  },
+  "com.taobao.special": {
+   "launches": 2,
+   "foreground_seconds": 11,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 9,
+   "foreground_seconds": 263,
+   "events": 2
+  },
+  "com.taobao.tmall": {
+   "launches": 15,
+   "foreground_seconds": 87,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 9,
+   "foreground_seconds": 592,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 5,
+   "foreground_seconds": 89,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 1,
+   "foreground_seconds": 93,
+   "events": 2
+  },
+  "com.xunmeng.ddjinbao": {
+   "launches": 1,
+   "foreground_seconds": 1,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 5,
+   "foreground_seconds": 616,
+   "events": 2
+  },
+  "org.localsend.localsendApp": {
+   "launches": 2,
+   "foreground_seconds": 42,
+   "events": 2
+  }
+ },
+ "resources": []
+}
