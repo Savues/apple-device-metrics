@@ -102,7 +102,7 @@ This file confirms the exact source of each health-table column:
 | `iOS` | header `os_version` |
 | `Hrs Soc` | no matching field found |
 
-Note `MaximumCapacityPercent` in the analytics is **101**, not <!--v:base_health_two-->99.19<!--/--> — the
+Note `MaximumCapacityPercent` in the analytics is **101**, not <!--v:base_health_two-->96.97<!--/--> — the
 export tool's `Nominal Health` is its own ratio, not that system field.
 See [`ANALYTICS-EVIDENCE.md`](../devices/iphone-17/ANALYTICS-EVIDENCE.md) §6:
 all stepwise-decay conclusions in this repo describe the NCC-derived ratio,
@@ -186,7 +186,7 @@ Source-log integrity: <!--v:sessions-->503<!--/-->/<!--v:sessions-->503<!--/--> 
   final analysis — the curve is steep near full charge. An earlier linear
   estimate of 4.132 V at 70% was wrong (see `corrections.md`).
 - **Retention ceiling**: iOS keeps only ~7–8 days of daily analytics. The
-  archive (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-06<!--/-->) is the complete obtainable *analytics* window; no
+  archive (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-17<!--/-->) is the complete obtainable *analytics* window; no
   pre-200 or ~138-cycle snapshot exists there. Both gaps are covered from the
   BatteryBDC archive instead: `BDC_OBC` gives the 4500 mV period and dates the
   step to cycle 198.5, and `BDC_Daily` shows the `Qmax0` change at cycle 139.
