@@ -22,7 +22,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Publishing must not depend on the collector's own health. A failed sync
+      # leaves pull-status.json at ok=false, and gating the build on it froze the
+      # site at the last good data for days. Data correctness is still checked
+      # here; the freshness gate stays in the verify workflow.
       - run: python3 scripts/verify.py
+        env:
+          ADM_SKIP_FRESHNESS: "1"
       - run: python3 scripts/build_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
