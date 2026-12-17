@@ -63,6 +63,16 @@ def read_rows(files, wanted):
 
 
 def write_csv(path, cols, rows):
+    # The capture only reaches back as far as the device's rolling window. A
+    # plain rewrite therefore drops rows that have rotated out - the iPad's
+    # session count fell from 1109 to 1093 that way. Merge with what is already
+    # published: the raw files are the source of truth only for their window.
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for old in csv.DictReader(f):
+                key = old.get(cols[0])
+                if key and key not in rows:
+                    rows[key] = old
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -158,7 +168,17 @@ def main():
         sbc = sorted_samples(sbc_rows)
         ns = write_csv(os.path.join(out, "sbc-5min.csv"), SBC_COLS, sbc)
         sessions = charging_sessions(sbc_rows)
-        with open(os.path.join(out, "charging-sessions.csv"), "w", newline="",
+        sess_path = os.path.join(out, "charging-sessions.csv")
+        if os.path.exists(sess_path):
+            # Same reason as write_csv: keep sessions whose raw samples have
+            # already rotated off the device.
+            seen = {r["start"] for r in sessions}
+            with open(sess_path, newline="", encoding="utf-8") as f:
+                for old in csv.DictReader(f):
+                    if old.get("start") and old["start"] not in seen:
+                        sessions.append(old)
+            sessions.sort(key=lambda r: r["start"])
+        with open(sess_path, "w", newline="",
                   encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=CHARGE_COLS)
             w.writeheader()

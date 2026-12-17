@@ -14,9 +14,9 @@ are kept only as history.
 |---|---:|---:|
 | Model / OS | iPhone 17 / iOS 26.4.2 | iPad16,1 / iPadOS 18.7.3 |
 | Design capacity (gauge) | <!--v:iphone-17:rated-->3692<!--/--> mAh | <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh |
-| BDC window | <!--v:iphone-17:bdc_n-->331<!--/--> samples, <!--v:iphone-17:bdc_first-->2026-07-05<!--/--> → <!--v:iphone-17:base_date-->2026-12-17<!--/--> | <!--v:ipad-mini-a17pro:bdc_n-->1505<!--/--> samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> → <!--v:ipad-mini-a17pro:base_date-->2026-12-05<!--/--> |
-| Cycle count now | <!--v:iphone-17:base_cycle-->254<!--/--> | <!--v:ipad-mini-a17pro:base_cycle-->880<!--/--> |
-| NCC now | <!--v:iphone-17:base_ncc-->3580<!--/--> mAh (<!--v:iphone-17:health_one-->97.0<!--/-->%) | <!--v:ipad-mini-a17pro:base_ncc-->4391<!--/--> mAh (<!--v:ipad-mini-a17pro:health_one-->87.6<!--/-->%) |
+| BDC window | <!--v:iphone-17:bdc_n-->331<!--/--> samples, <!--v:iphone-17:bdc_first-->2026-07-05<!--/--> → <!--v:iphone-17:base_date-->2026-12-17<!--/--> | <!--v:ipad-mini-a17pro:bdc_n-->1528<!--/--> samples, <!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> → <!--v:ipad-mini-a17pro:base_date-->2026-12-17<!--/--> |
+| Cycle count now | <!--v:iphone-17:base_cycle-->254<!--/--> | <!--v:ipad-mini-a17pro:base_cycle-->890<!--/--> |
+| NCC now | <!--v:iphone-17:base_ncc-->3580<!--/--> mAh (<!--v:iphone-17:health_one-->97.0<!--/-->%) | <!--v:ipad-mini-a17pro:base_ncc-->4380<!--/--> mAh (<!--v:ipad-mini-a17pro:health_one-->87.3<!--/-->%) |
 | NCC range over the window | <!--v:iphone-17:ncc_lo-->3580<!--/--> – <!--v:iphone-17:ncc_hi-->3730<!--/--> mAh | <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh |
 | Voltage ceiling observed | <!--v:iphone-17:vac-->4500 → 4480 → 4460<!--/--> mV | <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 | Charging sessions | <!--v:iphone-17:sessions-->503<!--/--> | <!--v:ipad-mini-a17pro:sessions-->1109<!--/--> |
@@ -34,9 +34,9 @@ measured rather than transcribed.
 
 | | iPhone 17 | iPad mini (A17 Pro) |
 |---|---:|---:|
-| Sessions | <!--v:iphone-17:bdc_sessions-->556<!--/--> | <!--v:ipad-mini-a17pro:bdc_sessions-->1113<!--/--> |
-| Total time on the charger | <!--v:iphone-17:bdc_hours-->204.2<!--/--> h | <!--v:ipad-mini-a17pro:bdc_hours-->649.5<!--/--> h |
-| Mean session | <!--v:iphone-17:bdc_avg_min-->22.0<!--/--> min | <!--v:ipad-mini-a17pro:bdc_avg_min-->35.0<!--/--> min |
+| Sessions | <!--v:iphone-17:bdc_sessions-->556<!--/--> | <!--v:ipad-mini-a17pro:bdc_sessions-->1151<!--/--> |
+| Total time on the charger | <!--v:iphone-17:bdc_hours-->204.2<!--/--> h | <!--v:ipad-mini-a17pro:bdc_hours-->668.2<!--/--> h |
+| Mean session | <!--v:iphone-17:bdc_avg_min-->22.0<!--/--> min | <!--v:ipad-mini-a17pro:bdc_avg_min-->34.8<!--/--> min |
 | Peak power | <!--v:iphone-17:peak_w-->24.74<!--/--> W | <!--v:ipad-mini-a17pro:peak_w-->13.34<!--/--> W |
 | Hottest session | <!--v:iphone-17:max_temp-->49.29<!--/--> °C | <!--v:ipad-mini-a17pro:max_temp-->40.5<!--/--> °C |
 
