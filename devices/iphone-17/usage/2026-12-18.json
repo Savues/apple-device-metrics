@@ -1,0 +1,80 @@
+{
+ "schema": 1,
+ "date": "2026-12-18",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-18-120352.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-18-120352.ips",
+   "start": 1797524765,
+   "end": 1797566631,
+   "span_hours": 11.63,
+   "events": {
+    "installs": 152,
+    "launches": 11
+   }
+  }
+ ],
+ "total_foreground_seconds": 11862,
+ "total_launches": 20,
+ "apps": {
+  "com.apple.mobilesafari": {
+   "launches": 2,
+   "foreground_seconds": 390,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 3,
+   "foreground_seconds": 3859,
+   "events": 2
+  },
+  "com.dataoke.union": {
+   "launches": 1,
+   "foreground_seconds": 397,
+   "events": 2
+  },
+  "com.gamersky.gamersky": {
+   "launches": 3,
+   "foreground_seconds": 2051,
+   "events": 2
+  },
+  "com.janitor.ai": {
+   "launches": 1,
+   "foreground_seconds": 889,
+   "events": 2
+  },
+  "com.ruanmei.ithome": {
+   "launches": 1,
+   "foreground_seconds": 551,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 1,
+   "foreground_seconds": 91,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 1,
+   "foreground_seconds": 626,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 1,
+   "foreground_seconds": 26,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 2,
+   "foreground_seconds": 371,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 4,
+   "foreground_seconds": 2611,
+   "events": 2
+  }
+ },
+ "resources": []
+}

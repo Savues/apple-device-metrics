@@ -26,13 +26,13 @@ are marked deprecated at the top of each file.
 
 | Cycles | NCC | NCC ÷ 3692 | Apple displayed | Voltage target | Usage |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| **<!--v:base_cycle-->254<!--/-->** | **<!--v:base_ncc-->3580<!--/--> mAh** | **<!--v:base_health_two-->96.97<!--/-->%** | **<!--v:apple-->100<!--/-->%** | **<!--v:vac-->4460<!--/--> mV** | **<!--v:rate-->1.37<!--/--> cycles/day** |
+| **<!--v:base_cycle-->254<!--/-->** | **<!--v:base_ncc-->3580<!--/--> mAh** | **<!--v:base_health_two-->96.97<!--/-->%** | **<!--v:apple-->99<!--/-->%** | **<!--v:vac-->4460<!--/--> mV** | **<!--v:rate-->1.37<!--/--> cycles/day** |
 
 Next node: 250 cycles → 4460 mV, point estimate ~<!--v:date_next-->2026-12-15<!--/-->, i.e.
 <!--v:date_next_lo-->2026-12-14<!--/--> … <!--v:date_next_hi-->2026-12-14<!--/--> across the usage windows present in the data
 (pre-registered in [`docs/predictions.json`](docs/predictions.json)). The 1000-cycle row is
 <!--v:date_kilo-->2028-06-13<!--/--> by the same arithmetic and spreads just as widely,
-<!--v:date_kilo_lo-->2028-03-15<!--/--> … <!--v:date_kilo_hi-->2028-06-14<!--/-->; treat the single date as a point estimate, not a
+<!--v:date_kilo_lo-->2028-03-15<!--/--> … <!--v:date_kilo_hi-->2028-06-13<!--/-->; treat the single date as a point estimate, not a
 promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 
 <p align="center"><img src="docs/iphone17-forecast.svg" alt="Measured iPhone 17 and iPad mini curves, plus the iPhone 17 forecast" width="760"></p>
@@ -53,7 +53,7 @@ is iPhone 17 only. `ipad-mini-a17pro` has no forecast — it is BDC-only.*
 
 | Device | Platform | Data | Coverage |
 |--------|----------|------|----------|
-| [**iPhone 17**](devices/iphone-17/) | iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->39<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->503<!--/--> charge sessions, 1 voltage reading | BDC record since 2026-07-05, <!--v:span_days-->153<!--/--> days |
+| [**iPhone 17**](devices/iphone-17/) | iOS 26.4.2, 3.887V / 3692mAh / 4.50V limit | <!--v:snap_n-->40<!--/--> analytics snapshots + <!--v:export_n-->6<!--/-->-row health export, <!--v:sessions-->503<!--/--> charge sessions, 1 voltage reading | BDC record since 2026-07-05, <!--v:span_days-->153<!--/--> days |
 | [**iPad mini (A17 Pro)**](devices/ipad-mini-a17pro/) | iPadOS 18.7.3, 5015 mAh design, 4.34 V target | 1,501 BDC daily samples + 1,109 charging sessions, no analytics import | 2024-11-13 → 2026-12-03 |
 | [reference-01](devices/reference-01/) | model not identified, iOS 17.6.1, 1420 cycles, 3.83V / 2815mAh / 4.45V | single analytics snapshot, reference only | 2026-11-15 |
 | [reference-02](devices/reference-02/) | model not identified, iOS 15.1, 3.83V / 3110mAh / 4.45V | nameplate + one gauge snapshot (2919 cycles, 67%); no `VacVoltageLimit` | 2026-11-15 |
@@ -111,7 +111,7 @@ More devices can be added as sibling directories under `devices/`.
    health figure stayed put. Its landing exactly on the 3692 nameplate was a
    coincidence.
 
-8. The −0.51 pp cliff is 19× the daily noise. <!--v:snap_word_cap-->Thirty-nine<!--/--> consecutive snapshots give
+8. The −0.51 pp cliff is 19× the daily noise. <!--v:snap_word_cap-->Forty<!--/--> consecutive snapshots give
    NCC <!--v:ncc_range-->3580–3662<!--/--> mAh (0.027 pp of jitter, rebounds included), while
    `AppleRawMaxCapacity` swings <!--v:raw_range-->154<!--/--> mAh (<!--v:raw_ratio-->154<!--/-->× noisier). That brackets the step to
    cycles 194→200 at 1.50 cycles/day. 11-09 already shows 4480 mV at cycle 200,
@@ -204,8 +204,8 @@ performance-management and optimised-charging behaviour, and nothing about a
 step-down ladder, so every derived claim here is labelled as inference.
 
 The 200-cycle step is confirmed on this phone: `VacVoltageLimit = 4480 mV` at
-exactly `CycleCount = 200` in the 2026-11-09 analytics, and <!--v:further_word-->thirty-eight<!--/--> more
-snapshots between <!--v:further_range-->202–253<!--/--> cycles all read 4480 mV. See
+exactly `CycleCount = 200` in the 2026-11-09 analytics, and <!--v:further_word-->thirty-nine<!--/--> more
+snapshots between <!--v:further_range-->202–255<!--/--> cycles all read 4480 mV. See
 [`devices/iphone-17/ANALYTICS-EVIDENCE.md`](devices/iphone-17/ANALYTICS-EVIDENCE.md).
 iOS keeps only about 7–8 days of analytics, so the analytics window cannot
 reach a 4500 mV snapshot. `BDC_OBC` can: it holds 1,154 samples at 4500 mV from
