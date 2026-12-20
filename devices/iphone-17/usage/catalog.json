@@ -12,11 +12,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "ai.pocketpal": {
    "bundle_id": "ai.pocketpal",
@@ -29,12 +29,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "ai.popagent.app": {
    "bundle_id": "ai.popagent.app",
@@ -66,12 +66,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 6
    },
-   "installs": 20,
+   "installs": 21,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "app.bitbear.tav": {
    "bundle_id": "app.bitbear.tav",
@@ -80,16 +80,18 @@
    "versions": [
     "1.12.2 (1122)",
     "1.15.0 (1150)",
-    "1.16.0 (1160)"
+    "1.16.0 (1160)",
+    "1.17.0 (1170)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15,
+    "update": 1
    },
-   "installs": 14,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "app.ish.iSH-AOK": {
    "bundle_id": "app.ish.iSH-AOK",
@@ -103,11 +105,11 @@
    "is_beta": null,
    "install_types": {
     "buy": 1,
-    "prior": 5
+    "prior": 6
    },
-   "installs": 6,
+   "installs": 7,
    "first_seen": "2026-12-12",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "app.locallyai.Locally": {
    "bundle_id": "app.locallyai.Locally",
@@ -119,11 +121,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "app.openminis.bot": {
    "bundle_id": "app.openminis.bot",
@@ -137,11 +139,11 @@
    "is_system": null,
    "is_beta": true,
    "install_types": {
-    "prior": 5
+    "prior": 6
    },
-   "installs": 5,
+   "installs": 6,
    "first_seen": "2026-12-12",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "cn.10086.app": {
    "bundle_id": "cn.10086.app",
@@ -154,12 +156,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "cn.codeloverme.AgentPhoto": {
    "bundle_id": "cn.codeloverme.AgentPhoto",
@@ -170,16 +172,17 @@
     "1.4 (512)",
     "1.4 (521)",
     "1.4 (526)",
-    "1.5 (562)"
+    "1.5 (562)",
+    "1.5 (609)"
    ],
    "is_system": null,
    "is_beta": true,
    "install_types": {
-    "prior": 7
+    "prior": 8
    },
-   "installs": 7,
+   "installs": 8,
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "cn.com.gf.etj": {
    "bundle_id": "cn.com.gf.etj",
@@ -192,11 +195,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "cn.jsbchina.iphone": {
    "bundle_id": "cn.jsbchina.iphone",
@@ -209,12 +212,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.115.personal": {
    "bundle_id": "com.115.personal",
@@ -227,11 +230,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 6
+    "prior": 7
    },
-   "installs": 6,
+   "installs": 7,
    "first_seen": "2026-12-11",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.360buy.jdmobile": {
    "bundle_id": "com.360buy.jdmobile",
@@ -245,12 +248,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.adguard.AdguardExtension": {
    "bundle_id": "com.adguard.AdguardExtension",
@@ -263,11 +266,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.alimama.moon": {
    "bundle_id": "com.alimama.moon",
@@ -280,11 +283,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.alipay.iphoneclient": {
    "bundle_id": "com.alipay.iphoneclient",
@@ -299,12 +302,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.anthropic.claude": {
    "bundle_id": "com.anthropic.claude",
@@ -321,12 +324,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 4
    },
-   "installs": 18,
+   "installs": 19,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.appcobber.ovpnspider": {
    "bundle_id": "com.appcobber.ovpnspider",
@@ -338,11 +341,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.AppStore": {
    "bundle_id": "com.apple.AppStore",
@@ -354,11 +357,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Bridge": {
    "bundle_id": "com.apple.Bridge",
@@ -370,11 +373,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.DocumentsApp": {
    "bundle_id": "com.apple.DocumentsApp",
@@ -386,11 +389,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Fitness": {
    "bundle_id": "com.apple.Fitness",
@@ -402,11 +405,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Health": {
    "bundle_id": "com.apple.Health",
@@ -418,11 +421,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Magnifier": {
    "bundle_id": "com.apple.Magnifier",
@@ -434,11 +437,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Maps": {
    "bundle_id": "com.apple.Maps",
@@ -450,11 +453,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.MobileSMS": {
    "bundle_id": "com.apple.MobileSMS",
@@ -466,11 +469,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Music": {
    "bundle_id": "com.apple.Music",
@@ -482,11 +485,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Passbook": {
    "bundle_id": "com.apple.Passbook",
@@ -498,11 +501,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Passwords": {
    "bundle_id": "com.apple.Passwords",
@@ -514,11 +517,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Preview": {
    "bundle_id": "com.apple.Preview",
@@ -530,11 +533,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.TestFlight": {
    "bundle_id": "com.apple.TestFlight",
@@ -546,11 +549,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.Translate": {
    "bundle_id": "com.apple.Translate",
@@ -562,11 +565,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.VoiceMemos": {
    "bundle_id": "com.apple.VoiceMemos",
@@ -578,11 +581,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.calculator": {
    "bundle_id": "com.apple.calculator",
@@ -594,11 +597,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.camera": {
    "bundle_id": "com.apple.camera",
@@ -610,11 +613,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.compass": {
    "bundle_id": "com.apple.compass",
@@ -626,11 +629,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.facetime": {
    "bundle_id": "com.apple.facetime",
@@ -642,11 +645,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.findmy": {
    "bundle_id": "com.apple.findmy",
@@ -658,11 +661,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.games": {
    "bundle_id": "com.apple.games",
@@ -674,11 +677,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.measure": {
    "bundle_id": "com.apple.measure",
@@ -690,11 +693,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.mobilecal": {
    "bundle_id": "com.apple.mobilecal",
@@ -706,11 +709,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.mobilemail": {
    "bundle_id": "com.apple.mobilemail",
@@ -722,11 +725,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.mobilenotes": {
    "bundle_id": "com.apple.mobilenotes",
@@ -738,11 +741,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.mobilesafari": {
    "bundle_id": "com.apple.mobilesafari",
@@ -754,11 +757,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.mobileslideshow": {
    "bundle_id": "com.apple.mobileslideshow",
@@ -770,11 +773,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.mobiletimer": {
    "bundle_id": "com.apple.mobiletimer",
@@ -786,11 +789,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.news": {
    "bundle_id": "com.apple.news",
@@ -802,11 +805,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.reminders": {
    "bundle_id": "com.apple.reminders",
@@ -818,11 +821,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.shortcuts": {
    "bundle_id": "com.apple.shortcuts",
@@ -834,11 +837,28 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
+  },
+  "com.apple.supportapp": {
+   "bundle_id": "com.apple.supportapp",
+   "item_id": "1130498044",
+   "storefront": 143441,
+   "versions": [
+    "5.17.1 (203329)"
+   ],
+   "is_system": null,
+   "is_beta": null,
+   "install_types": {
+    "prior": 1,
+    "redownload": 1
+   },
+   "installs": 2,
+   "first_seen": "2026-12-20",
+   "last_seen": "2026-12-20"
   },
   "com.apple.tv": {
    "bundle_id": "com.apple.tv",
@@ -850,11 +870,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.apple.weather": {
    "bundle_id": "com.apple.weather",
@@ -866,11 +886,11 @@
    "is_system": true,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.atebits.Tweetie2": {
    "bundle_id": "com.atebits.Tweetie2",
@@ -888,12 +908,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 5
    },
-   "installs": 19,
+   "installs": 20,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.bankabc.iphonerelease": {
    "bundle_id": "com.bankabc.iphonerelease",
@@ -905,11 +925,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.bankcomm.Bankcomm": {
    "bundle_id": "com.bankcomm.Bankcomm",
@@ -921,11 +941,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.bilibili.inter": {
    "bundle_id": "com.bilibili.inter",
@@ -937,11 +957,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.boc.BOCMBCI": {
    "bundle_id": "com.boc.BOCMBCI",
@@ -950,17 +970,18 @@
    "versions": [
     "9.9.39 (5.0.0)",
     "9.9.40 (5.0.0)",
-    "9.9.41 (5.0.0)"
+    "9.9.41 (5.0.0)",
+    "9.9.43 (5.0.0)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
-    "update": 2
+    "prior": 15,
+    "update": 3
    },
-   "installs": 16,
+   "installs": 18,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.ccb.ccbDemo": {
    "bundle_id": "com.ccb.ccbDemo",
@@ -973,11 +994,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.chinatelecom.tygq": {
    "bundle_id": "com.chinatelecom.tygq",
@@ -989,12 +1010,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 7,
+    "prior": 8,
     "buy": 1
    },
-   "installs": 8,
+   "installs": 9,
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.chunkdash.crossdesk": {
    "bundle_id": "com.chunkdash.crossdesk",
@@ -1009,12 +1030,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 7,
+    "prior": 8,
     "update": 3
    },
-   "installs": 10,
+   "installs": 11,
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.cib.cibmb": {
    "bundle_id": "com.cib.cibmb",
@@ -1027,12 +1048,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.citic.mobile": {
    "bundle_id": "com.citic.mobile",
@@ -1045,12 +1066,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.cjccb.MobileBank": {
    "bundle_id": "com.cjccb.MobileBank",
@@ -1063,12 +1084,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.cmbc.cn.iphone": {
    "bundle_id": "com.cmbc.cn.iphone",
@@ -1081,12 +1102,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.cmbchina.MPBBank": {
    "bundle_id": "com.cmbchina.MPBBank",
@@ -1100,12 +1121,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.cn.csii.JiLinMobileBank": {
    "bundle_id": "com.cn.csii.JiLinMobileBank",
@@ -1119,11 +1140,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.coolapk.app": {
    "bundle_id": "com.coolapk.app",
@@ -1138,12 +1159,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.crystalnix.ServerAuditor": {
    "bundle_id": "com.crystalnix.ServerAuditor",
@@ -1156,11 +1177,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.csmobilebank.cn": {
    "bundle_id": "com.csmobilebank.cn",
@@ -1173,27 +1194,29 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.czbank.mbank": {
    "bundle_id": "com.czbank.mbank",
    "item_id": "487994173",
    "storefront": 143441,
    "versions": [
-    "6.2.7 (6.2.8)"
+    "6.2.7 (6.2.8)",
+    "6.2.9 (6.3.0)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15,
+    "update": 1
    },
-   "installs": 14,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.dataoke.union": {
    "bundle_id": "com.dataoke.union",
@@ -1206,11 +1229,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.deepseek.chat": {
    "bundle_id": "com.deepseek.chat",
@@ -1225,12 +1248,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.douban.frodo": {
    "bundle_id": "com.douban.frodo",
@@ -1244,11 +1267,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.efunds.jqb": {
    "bundle_id": "com.efunds.jqb",
@@ -1261,12 +1284,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.esurfingpay.bestpay": {
    "bundle_id": "com.esurfingpay.bestpay",
@@ -1279,11 +1302,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.facebook.hatch": {
    "bundle_id": "com.facebook.hatch",
@@ -1298,17 +1321,18 @@
     "19.0.0 (1131934163)",
     "19.1.0 (1135092941)",
     "19.2.0 (1136963031)",
-    "20.1.0 (1140585153)"
+    "20.1.0 (1140585153)",
+    "20.2.0 (1141576682)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
-    "update": 7
+    "prior": 15,
+    "update": 8
    },
-   "installs": 21,
+   "installs": 23,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.fan.volix": {
    "bundle_id": "com.fan.volix",
@@ -1321,12 +1345,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.gamersky.gamersky": {
    "bundle_id": "com.gamersky.gamersky",
@@ -1341,12 +1365,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.google.Authenticator": {
    "bundle_id": "com.google.Authenticator",
@@ -1359,12 +1383,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.google.ios.youtube": {
    "bundle_id": "com.google.ios.youtube",
@@ -1378,11 +1402,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.google.photos": {
    "bundle_id": "com.google.photos",
@@ -1397,12 +1421,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.hammerandchisel.discord": {
    "bundle_id": "com.hammerandchisel.discord",
@@ -1413,17 +1437,18 @@
     "356.0 (125033)",
     "357.0 (125982)",
     "357.1 (126959)",
-    "358.0 (127177)"
+    "358.0 (127177)",
+    "359.0 (127764)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
-    "update": 4
+    "prior": 15,
+    "update": 5
    },
-   "installs": 18,
+   "installs": 20,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.hannes.vidi": {
    "bundle_id": "com.hannes.vidi",
@@ -1435,11 +1460,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.hfbank.mobile": {
    "bundle_id": "com.hfbank.mobile",
@@ -1452,11 +1477,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.huami.watch": {
    "bundle_id": "com.huami.watch",
@@ -1470,12 +1495,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.hxb.mobile.client": {
    "bundle_id": "com.hxb.mobile.client",
@@ -1488,11 +1513,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.icbc.iphoneclient": {
    "bundle_id": "com.icbc.iphoneclient",
@@ -1505,11 +1530,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.janitor.ai": {
    "bundle_id": "com.janitor.ai",
@@ -1522,12 +1547,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.jingdong.jxj": {
    "bundle_id": "com.jingdong.jxj",
@@ -1539,11 +1564,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.jkcoxson.LocalDevVPN": {
    "bundle_id": "com.jkcoxson.LocalDevVPN",
@@ -1555,11 +1580,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.jsnx.JSNXMobileBank": {
    "bundle_id": "com.jsnx.JSNXMobileBank",
@@ -1572,12 +1597,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.jy.screenTools": {
    "bundle_id": "com.jy.screenTools",
@@ -1589,11 +1614,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.kt.HzVoluntee": {
    "bundle_id": "com.kt.HzVoluntee",
@@ -1605,11 +1630,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.laifen.smart": {
    "bundle_id": "com.laifen.smart",
@@ -1621,11 +1646,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.lalve.qingli": {
    "bundle_id": "com.lalve.qingli",
@@ -1633,16 +1658,17 @@
    "storefront": 143441,
    "versions": [
     "2.0.1 (82)",
-    "2.0.1 (83)"
+    "2.0.1 (83)",
+    "2.0.1 (87)"
    ],
    "is_system": null,
    "is_beta": true,
    "install_types": {
-    "prior": 2
+    "prior": 3
    },
-   "installs": 2,
+   "installs": 3,
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.leica-camera.camera": {
    "bundle_id": "com.leica-camera.camera",
@@ -1657,12 +1683,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.ll.btplayer": {
    "bundle_id": "com.ll.btplayer",
@@ -1674,11 +1700,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.max.xiaoheihe": {
    "bundle_id": "com.max.xiaoheihe",
@@ -1693,12 +1719,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.meituan.imeituan": {
    "bundle_id": "com.meituan.imeituan",
@@ -1714,12 +1740,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 3
    },
-   "installs": 17,
+   "installs": 18,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.midea.msmart.appstore": {
    "bundle_id": "com.midea.msmart.appstore",
@@ -1731,11 +1757,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.njcb.NJCBMobileBank": {
    "bundle_id": "com.njcb.NJCBMobileBank",
@@ -1747,11 +1773,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.onething.nast": {
    "bundle_id": "com.onething.nast",
@@ -1763,11 +1789,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.openai.chat": {
    "bundle_id": "com.openai.chat",
@@ -1782,12 +1808,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 3
    },
-   "installs": 17,
+   "installs": 18,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.openminis.app": {
    "bundle_id": "com.openminis.app",
@@ -1799,11 +1825,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.oray.sunlogin.controlclient": {
    "bundle_id": "com.oray.sunlogin.controlclient",
@@ -1815,12 +1841,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 5,
+    "prior": 6,
     "redownload": 1
    },
-   "installs": 6,
+   "installs": 7,
    "first_seen": "2026-12-13",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.pingan.creditcard": {
    "bundle_id": "com.pingan.creditcard",
@@ -1834,12 +1860,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.playstation.eu.playstationadhoc": {
    "bundle_id": "com.playstation.eu.playstationadhoc",
@@ -1852,12 +1878,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.psbc.mobilebank": {
    "bundle_id": "com.psbc.mobilebank",
@@ -1871,12 +1897,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.readdle.ReaddleDocsIPad": {
    "bundle_id": "com.readdle.ReaddleDocsIPad",
@@ -1889,12 +1915,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.resilio.sync": {
    "bundle_id": "com.resilio.sync",
@@ -1906,11 +1932,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.ruanmei.ithome": {
    "bundle_id": "com.ruanmei.ithome",
@@ -1923,12 +1949,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.ruikq.decar": {
    "bundle_id": "com.ruikq.decar",
@@ -1957,12 +1983,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.smzdm.client.ios": {
    "bundle_id": "com.smzdm.client.ios",
@@ -1975,11 +2001,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.spdb.retail.bank": {
    "bundle_id": "com.spdb.retail.bank",
@@ -1993,12 +2019,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.splashtop.splashtop2iphone": {
    "bundle_id": "com.splashtop.splashtop2iphone",
@@ -2010,11 +2036,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.spotify.client": {
    "bundle_id": "com.spotify.client",
@@ -2030,12 +2056,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.ss.iphone.ugc.Aweme": {
    "bundle_id": "com.ss.iphone.ugc.Aweme",
@@ -2051,12 +2077,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.superlogical.rex": {
    "bundle_id": "com.superlogical.rex",
@@ -2070,28 +2096,30 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 7,
+    "prior": 8,
     "update": 1
    },
-   "installs": 8,
+   "installs": 9,
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.suzhoubank.SZBank": {
    "bundle_id": "com.suzhoubank.SZBank",
    "item_id": "791490969",
    "storefront": 143441,
    "versions": [
-    "7.6.5 (2026110901)"
+    "7.6.5 (2026110901)",
+    "7.7.0 (2026121501)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15,
+    "update": 1
    },
-   "installs": 14,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.taobao.etaocoupon": {
    "bundle_id": "com.taobao.etaocoupon",
@@ -2104,11 +2132,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.taobao.fleamarket": {
    "bundle_id": "com.taobao.fleamarket",
@@ -2123,12 +2151,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.taobao.live": {
    "bundle_id": "com.taobao.live",
@@ -2143,12 +2171,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.taobao.special": {
    "bundle_id": "com.taobao.special",
@@ -2162,12 +2190,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.taobao.taobao4iphone": {
    "bundle_id": "com.taobao.taobao4iphone",
@@ -2182,11 +2210,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.taobao.tmall": {
    "bundle_id": "com.taobao.tmall",
@@ -2195,17 +2223,18 @@
    "versions": [
     "15.94.1 (60050977)",
     "15.95.0 (60539296)",
-    "15.96.0 (61065690)"
+    "15.96.0 (61065690)",
+    "15.96.2 (61262093)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
-    "update": 1
+    "prior": 15,
+    "update": 2
    },
-   "installs": 15,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.tencent.tim": {
    "bundle_id": "com.tencent.tim",
@@ -2217,11 +2246,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.tencent.xin": {
    "bundle_id": "com.tencent.xin",
@@ -2234,11 +2263,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.tuya.smart": {
    "bundle_id": "com.tuya.smart",
@@ -2253,12 +2282,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.unionpay.chsp": {
    "bundle_id": "com.unionpay.chsp",
@@ -2271,11 +2300,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.uvov.Lenna": {
    "bundle_id": "com.uvov.Lenna",
@@ -2288,12 +2317,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.valvesoftware.Steam": {
    "bundle_id": "com.valvesoftware.Steam",
@@ -2305,11 +2334,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.wakdev.wdnfc": {
    "bundle_id": "com.wakdev.wdnfc",
@@ -2321,11 +2350,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 4
+    "prior": 5
    },
-   "installs": 4,
+   "installs": 5,
    "first_seen": "2026-12-14",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.wsw.dsh-ios": {
    "bundle_id": "com.wsw.dsh-ios",
@@ -2334,16 +2363,17 @@
    "versions": [
     "1.2.3 (130)",
     "1.2.5 (138)",
-    "1.2.6 (142)"
+    "1.2.6 (142)",
+    "1.2.7 (144)"
    ],
    "is_system": null,
    "is_beta": true,
    "install_types": {
-    "prior": 5
+    "prior": 6
    },
-   "installs": 5,
+   "installs": 6,
    "first_seen": "2026-12-12",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.xiaoduotou.yjb": {
    "bundle_id": "com.xiaoduotou.yjb",
@@ -2357,12 +2387,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.xiaomi.mihome": {
    "bundle_id": "com.xiaomi.mihome",
@@ -2374,11 +2404,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.xiaomi.miwifi": {
    "bundle_id": "com.xiaomi.miwifi",
@@ -2390,11 +2420,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.xingin.discover": {
    "bundle_id": "com.xingin.discover",
@@ -2411,12 +2441,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.xunmeng.ddjinbao": {
    "bundle_id": "com.xunmeng.ddjinbao",
@@ -2429,11 +2459,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.xunmeng.pinduoduo": {
    "bundle_id": "com.xunmeng.pinduoduo",
@@ -2448,12 +2478,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "com.yuchuncai.picsew": {
    "bundle_id": "com.yuchuncai.picsew",
@@ -2466,12 +2496,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "gemini.ProCam-2": {
    "bundle_id": "gemini.ProCam-2",
@@ -2483,11 +2513,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "io.bigmoeonedge.app": {
    "bundle_id": "io.bigmoeonedge.app",
@@ -2513,11 +2543,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "lfb.com.Netlight": {
    "bundle_id": "lfb.com.Netlight",
@@ -2530,12 +2560,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "net.appraven.app": {
    "bundle_id": "net.appraven.app",
@@ -2547,11 +2577,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "net.colorfulclouds.app.pro": {
    "bundle_id": "net.colorfulclouds.app.pro",
@@ -2563,11 +2593,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "net.neuro9.lmmini": {
    "bundle_id": "net.neuro9.lmmini",
@@ -2584,12 +2614,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 5
    },
-   "installs": 19,
+   "installs": 20,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "net.tampermonkey.SafariWebExt": {
    "bundle_id": "net.tampermonkey.SafariWebExt",
@@ -2601,11 +2631,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "net.whatsapp.WhatsApp": {
    "bundle_id": "net.whatsapp.WhatsApp",
@@ -2622,12 +2652,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 4
    },
-   "installs": 18,
+   "installs": 19,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "org.localsend.localsendApp": {
    "bundle_id": "org.localsend.localsendApp",
@@ -2640,12 +2670,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 1
    },
-   "installs": 15,
+   "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "ph.telegra.Telegraph": {
    "bundle_id": "ph.telegra.Telegraph",
@@ -2660,12 +2690,12 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14,
+    "prior": 15,
     "update": 2
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "psyche.kelivo": {
    "bundle_id": "psyche.kelivo",
@@ -2699,7 +2729,7 @@
    },
    "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "tech.baye.placeholder": {
    "bundle_id": "tech.baye.placeholder",
@@ -2712,11 +2742,11 @@
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   },
   "xyz.nextalone.nagram": {
    "bundle_id": "xyz.nextalone.nagram",
@@ -2727,17 +2757,18 @@
     "13.2.1 (283365)",
     "13.2.1 (283367)",
     "13.2.1 (283368)",
-    "13.5 (283672)"
+    "13.5 (283672)",
+    "13.5 (283674)"
    ],
    "is_system": null,
    "is_beta": true,
    "install_types": {
-    "prior": 14
+    "prior": 15
    },
-   "installs": 14,
+   "installs": 15,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-19"
+   "last_seen": "2026-12-20"
   }
  },
- "updated": "2026-12-19"
+ "updated": "2026-12-20"
 }

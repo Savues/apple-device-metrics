@@ -27,10 +27,10 @@ Reproduce: `python3 scripts/forecast.py` →
 
 | Parameter | Value | Source on `iphone-17` |
 |-----------|-------|------------------------|
-| Base date / cycle | <!--v:base_date-->2026-12-17<!--/--> / <!--v:base_cycle-->254<!--/--> | latest BDC sample (analytics snapshot that day at <!--v:analytics_cycle-->256<!--/-->) |
+| Base date / cycle | <!--v:base_date-->2026-12-17<!--/--> / <!--v:base_cycle-->254<!--/--> | latest BDC sample (analytics snapshot that day at <!--v:analytics_cycle-->258<!--/-->) |
 | Base NCC / health | <!--v:base_ncc-->3580<!--/--> mAh / **<!--v:base_health-->96.966<!--/-->%** | <!--v:base_md-->12-17<!--/--> analytics, `NCC/3692` |
-| Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->41<!--/--> analytics files |
-| Cycle rate (current) | **<!--v:rate-->1.37<!--/--> /day = <!--v:mah_day-->5058<!--/--> mAh/day** | Gauge slope over the last 30 days, recorded in BDC. Cross-check: <!--v:gauge_n-->37<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→256<!--/--> over <!--v:gauge_span-->40.19<!--/--> days) = <!--v:gauge_rate-->1.383<!--/-->/day by regression. The <!--v:span_days-->153<!--/-->-day charging record (<!--v:charged_sum-->14073<!--/-->% of session SOC gains) is a behaviour log and is not used for throughput |
+| Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->42<!--/--> analytics files |
+| Cycle rate (current) | **<!--v:rate-->1.37<!--/--> /day = <!--v:mah_day-->5058<!--/--> mAh/day** | Gauge slope over the last 30 days, recorded in BDC. Cross-check: <!--v:gauge_n-->38<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→258<!--/--> over <!--v:gauge_span-->41.2<!--/--> days) = <!--v:gauge_rate-->1.39<!--/-->/day by regression. The <!--v:span_days-->153<!--/-->-day charging record (<!--v:charged_sum-->14073<!--/-->% of session SOC gains) is a behaviour log and is not used for throughput |
 | Plateau slope | **0.014 pp/day = 0.517 mAh/day** | Theil-Sen median slope over the 305 daily BDC samples, which treats the gauge recalibrations as outliers |
 | Step per 20 mV node | **−0.51 pp = −18.8 mAh** | the 200-node step in BDC (3676→3657 mAh) |
 | Voltage nodes | 250 / 300 / ≥1000 → 4460 / 4440 / 4390 mV | third-party table (≥1000 extrapolated) |
@@ -78,7 +78,7 @@ Two curves are drawn:
 The SVG's **right axis is mAh**, so both curves can be read as real capacity.
 
 `MaximumCapacityPercent` (Apple's displayed health) is **not modelled**:
-this device has shown a constant 101 across all <!--v:snap_word-->forty-one<!--/--> analytics files,
+this device has shown a constant 101 across all <!--v:snap_word-->forty-two<!--/--> analytics files,
 including across the 200-cycle step. There is no observed change from which
 to fit a curve. Do not assume it follows the blue line.
 
@@ -115,7 +115,7 @@ health at a given cycle barely changes, but the **dates** move a lot.
 |--------------|-----------|---------|----------|-----------|---------------|
 | recent 7 days | 1.43 | 5280 | 2026-12-14 | 2028-05-21 | 3276 |
 | recent 14 days | 1.64 | 6055 | 2026-12-14 | 2028-03-15 | 3310 |
-| independent gauge snapshots (regression) | 1.383 | 5106 | 2026-12-14 | 2028-06-08 | 3267 |
+| independent gauge snapshots (regression) | 1.39 | 5132 | 2026-12-14 | 2028-06-05 | 3268 |
 | **recent 30 days (primary)** | **1.37** | **5058** | **2026-12-14** | **2028-06-13** | **3264** |
 | recent 60 days | 1.57 | 5796 | 2026-12-14 | 2028-04-05 | 3300 |
 | old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-14 | 2028-04-14 | 3295 |
