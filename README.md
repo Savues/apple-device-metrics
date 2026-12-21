@@ -22,17 +22,17 @@ devices side by side, the charging record, and the app-usage data.
 The documents that reasoned from a transcribed diary or a fitted ageing curve
 are marked deprecated at the top of each file.
 
-### iPhone 17 at a glance (latest gauge read <!--v:base_date-->2026-12-20<!--/-->)
+### iPhone 17 at a glance (latest gauge read <!--v:base_date-->2026-12-17<!--/-->)
 
 | Cycles | NCC | NCC ÷ 3692 | Apple displayed | Voltage target | Usage |
 |:-:|:-:|:-:|:-:|:-:|:-:|
-| **<!--v:base_cycle-->258<!--/-->** | **<!--v:base_ncc-->3580<!--/--> mAh** | **<!--v:base_health_two-->96.97<!--/-->%** | **<!--v:apple-->99<!--/-->%** | **<!--v:vac-->4460<!--/--> mV** | **<!--v:rate-->1.37<!--/--> cycles/day** |
+| **<!--v:base_cycle-->254<!--/-->** | **<!--v:base_ncc-->3580<!--/--> mAh** | **<!--v:base_health_two-->96.97<!--/-->%** | **<!--v:apple-->99<!--/-->%** | **<!--v:vac-->4460<!--/--> mV** | **<!--v:rate-->1.37<!--/--> cycles/day** |
 
 Next node: 250 cycles → 4460 mV, point estimate ~<!--v:date_next-->2026-12-15<!--/-->, i.e.
-<!--v:date_next_lo-->2026-12-14<!--/--> … <!--v:date_next_hi-->2026-12-15<!--/--> across the usage windows present in the data
+<!--v:date_next_lo-->2026-12-14<!--/--> … <!--v:date_next_hi-->2026-12-14<!--/--> across the usage windows present in the data
 (pre-registered in [`docs/predictions.json`](docs/predictions.json)). The 1000-cycle row is
 <!--v:date_kilo-->2028-06-13<!--/--> by the same arithmetic and spreads just as widely,
-<!--v:date_kilo_lo-->2028-03-16<!--/--> … <!--v:date_kilo_hi-->2028-06-13<!--/-->; treat the single date as a point estimate, not a
+<!--v:date_kilo_lo-->2028-03-15<!--/--> … <!--v:date_kilo_hi-->2028-06-13<!--/-->; treat the single date as a point estimate, not a
 promise ([`docs/iphone17-forecast.md`](docs/iphone17-forecast.md)).
 
 <p align="center"><img src="docs/iphone17-forecast.svg" alt="Measured iPhone 17 and iPad mini curves, plus the iPhone 17 forecast" width="760"></p>
