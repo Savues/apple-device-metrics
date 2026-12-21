@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "date": "2026-12-21",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-21-122306.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-21-122306.ips",
+   "start": 1797782753,
+   "end": 1797826986,
+   "span_hours": 12.29,
+   "events": {
+    "installs": 157,
+    "launches": 10
+   }
+  }
+ ],
+ "total_foreground_seconds": 7706,
+ "total_launches": 93,
+ "apps": {
+  "com.alimama.moon": {
+   "launches": 1,
+   "foreground_seconds": 121,
+   "events": 2
+  },
+  "com.alipay.iphoneclient": {
+   "launches": 1,
+   "foreground_seconds": 17,
+   "events": 2
+  },
+  "com.apple.mobilesafari": {
+   "launches": 20,
+   "foreground_seconds": 678,
+   "events": 2
+  },
+  "com.janitor.ai": {
+   "launches": 1,
+   "foreground_seconds": 744,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 49,
+   "foreground_seconds": 2009,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 1,
+   "foreground_seconds": 461,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 2,
+   "foreground_seconds": 10,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 3,
+   "foreground_seconds": 2184,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 1,
+   "foreground_seconds": 518,
+   "events": 2
+  },
+  "xyz.nextalone.nagram": {
+   "launches": 14,
+   "foreground_seconds": 964,
+   "events": 2
+  }
+ },
+ "resources": []
+}
