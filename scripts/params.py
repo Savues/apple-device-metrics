@@ -224,10 +224,28 @@ def derive(device_id=DEFAULT_DEVICE):
                 step_mah = drop
     step_pp = round(step_mah / rated * 100, 2) if step_mah else None
 
+    _bdc_date = bdc_base["date"] if bdc_base else None
+    _ana_date = latest["date"] if latest else None
+    _analytics_leads = bool(_ana_date and (not _bdc_date or _ana_date > _bdc_date))
+    headline = {
+        # What the site's KPI shows: whichever series is fresher. BDC is weekly
+        # and analytics daily, so anchoring the headline to BDC froze the page
+        # for days while newer evidence was already in the repository.
+        "date": _ana_date if _analytics_leads else _bdc_date,
+        "cycle": (latest["cycle_count"] if _analytics_leads
+                  else (bdc_base["cycle"] if bdc_base else None)),
+        "ncc_mah": (latest["nominal_charge_capacity_mah"] if _analytics_leads
+                    else (bdc_base["ncc_mah"] if bdc_base else None)),
+        "health_pct": ((latest["nominal_charge_capacity_mah"] / rated * 100
+                        if latest else None) if _analytics_leads
+                       else (bdc_base["health_pct"] if bdc_base else None)),
+        "source": "analytics" if _analytics_leads else ("bdc" if bdc_base else None),
+    }
     return {
         "rated_mah": rated,
         "device": device_id,
         "bdc": bdc_stats,
+        "headline": headline,
         "label": DEVICES[device_id]["label"],
         "base": {
             # BDC is the primary series: it never expires, it samples twice a

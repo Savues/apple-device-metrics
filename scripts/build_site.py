@@ -47,10 +47,13 @@ for dev in params.DEVICES:
         "id": dev,
         "label": dp["label"],
         "rated": dp["rated_mah"],
-        "date": dp["base"]["date"],
-        "cycle": dp["base"]["cycle"],
-        "ncc": dp["base"]["ncc_mah"],
-        "health": round(dp["base"]["health_pct"], 2),
+        # The KPI follows whichever series is fresher, not the BDC anchor used
+        # by the forecast; see params.derive()["headline"].
+        "date": dp["headline"]["date"],
+        "cycle": dp["headline"]["cycle"],
+        "ncc": dp["headline"]["ncc_mah"],
+        "health": round(dp["headline"]["health_pct"], 2),
+        "source": dp["headline"]["source"],
         "sessions": dp["diary"]["sessions"],
         "span": dp["diary"]["span_days"],
         "rate": dp["diary"]["cycles_per_day"],

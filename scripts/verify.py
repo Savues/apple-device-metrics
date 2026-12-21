@@ -563,6 +563,15 @@ try:
 except (OSError, ValueError, KeyError) as exc:
     check("collector: pull-status.json present and valid", False, f"{type(exc).__name__}: {exc}")
 
+print("\n=== headline follows the fresher series ===")
+import params  # noqa: E402
+for dev in params.DEVICES:
+    dp = params.derive(dev)
+    h, b = dp["headline"], dp["base"]
+    newest = max([x for x in (b["date"], h["date"]) if x])
+    check(f"{dev}: the KPI date is the newest evidence",
+          h["date"] == newest, f'{h["date"]} vs base {b["date"]}')
+
 print("\n=== docs: marked numbers match the data (sync_docs.py) ===")
 # Every .zh.md must still mirror its English original. The check lives in
 # scripts/check_i18n.py and exits non-zero on any drift.

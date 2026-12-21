@@ -3,13 +3,13 @@
   "answers": "current daily usage from the charging diary; all capacities in mAh, not only percentages.",
   "generated_from": "scripts/params.py (derived from published CSV/JSON; no hand-entered constants)",
   "base": {
-    "date": "2026-12-17",
-    "cycle": 254,
+    "date": "2026-12-20",
+    "cycle": 258,
     "node_lockin_mah": 37.7,
     "ncc_mah": 3580,
     "health_pct": 96.966,
     "apple_max_capacity_percent": 99,
-    "source": "bdc",
+    "source": "analytics",
     "analytics_date": "2026-12-20",
     "analytics_cycle": 258
   },
@@ -42,33 +42,33 @@
     {
       "cycle": 300,
       "date": "2027-01-19",
-      "days_from_base": 33.6,
+      "days_from_base": 30.7,
       "vac_voltage_limit_mv": 4440,
-      "ncc_health_pct": 95.992,
-      "ncc_mah": 3544.0,
+      "ncc_health_pct": 96.032,
+      "ncc_mah": 3545.5,
       "node_lockin_mah": 56.5,
-      "chemical_only_pct": 97.522,
-      "chemical_only_mah": 3600.5
+      "chemical_only_pct": 97.562,
+      "chemical_only_mah": 3602.0
     },
     {
       "cycle": 1000,
       "date": "2028-06-13",
-      "days_from_base": 544.5,
+      "days_from_base": 541.6,
       "vac_voltage_limit_mv": 4390,
-      "ncc_health_pct": 88.41,
-      "ncc_mah": 3264.1,
+      "ncc_health_pct": 88.451,
+      "ncc_mah": 3265.6,
       "node_lockin_mah": 75.3,
-      "chemical_only_pct": 90.45,
-      "chemical_only_mah": 3339.4
+      "chemical_only_pct": 90.491,
+      "chemical_only_mah": 3340.9
     }
   ],
   "at_1000_cycles": {
-    "ncc_health_pct": 88.41,
-    "ncc_mah": 3264.1,
+    "ncc_health_pct": 88.451,
+    "ncc_mah": 3265.6,
     "reversible_lockin_mah": 75.3,
-    "chemical_only_pct": 90.45,
-    "chemical_only_mah": 3339.4,
-    "total_wear_mah": 352.6
+    "chemical_only_pct": 90.491,
+    "chemical_only_mah": 3340.9,
+    "total_wear_mah": 351.1
   },
   "sensitivity_to_usage_rate": [
     {
@@ -78,18 +78,18 @@
       "date_250": "2026-12-14",
       "date_300": "2027-01-18",
       "date_1000": "2028-05-21",
-      "health_at_1000_pct": 88.726,
-      "ncc_mah_at_1000": 3275.8
+      "health_at_1000_pct": 88.765,
+      "ncc_mah_at_1000": 3277.2
     },
     {
       "case": "recent 14 days",
       "cycles_per_day": 1.64,
       "mah_per_day": 6055,
-      "date_250": "2026-12-14",
+      "date_250": "2026-12-15",
       "date_300": "2027-01-14",
-      "date_1000": "2028-03-15",
-      "health_at_1000_pct": 89.651,
-      "ncc_mah_at_1000": 3309.9
+      "date_1000": "2028-03-16",
+      "health_at_1000_pct": 89.685,
+      "ncc_mah_at_1000": 3311.2
     },
     {
       "case": "independent gauge snapshots (regression)",
@@ -98,8 +98,8 @@
       "date_250": "2026-12-14",
       "date_300": "2027-01-19",
       "date_1000": "2028-06-05",
-      "health_at_1000_pct": 88.519,
-      "ncc_mah_at_1000": 3268.1
+      "health_at_1000_pct": 88.558,
+      "ncc_mah_at_1000": 3269.6
     },
     {
       "case": "recent 30 days (primary)",
@@ -108,8 +108,8 @@
       "date_250": "2026-12-14",
       "date_300": "2027-01-19",
       "date_1000": "2028-06-13",
-      "health_at_1000_pct": 88.41,
-      "ncc_mah_at_1000": 3264.1
+      "health_at_1000_pct": 88.451,
+      "ncc_mah_at_1000": 3265.6
     },
     {
       "case": "recent 60 days",
@@ -118,18 +118,18 @@
       "date_250": "2026-12-14",
       "date_300": "2027-01-15",
       "date_1000": "2028-04-05",
-      "health_at_1000_pct": 89.37,
-      "ncc_mah_at_1000": 3299.5
+      "health_at_1000_pct": 89.405,
+      "ncc_mah_at_1000": 3300.8
     },
     {
       "case": "57-day export regression (old, biased high)",
       "cycles_per_day": 1.5386,
       "mah_per_day": 5681,
       "date_250": "2026-12-14",
-      "date_300": "2027-01-15",
-      "date_1000": "2028-04-14",
-      "health_at_1000_pct": 89.236,
-      "ncc_mah_at_1000": 3294.6
+      "date_300": "2027-01-16",
+      "date_1000": "2028-04-15",
+      "health_at_1000_pct": 89.272,
+      "ncc_mah_at_1000": 3295.9
     }
   ],
   "uncertainty": "Medium to 500 cycles; LOW beyond 1000 (extrapolated voltage band, no ageing acceleration modelled)."
