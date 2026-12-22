@@ -14,10 +14,10 @@
 |---|---:|---:|
 | 型号 / 系统 | iPhone 17 / iOS 26.4.2 | iPad16,1 / iPadOS 18.7.3 |
 | 设计容量（电量计） | <!--v:iphone-17:rated-->3692<!--/--> mAh | <!--v:ipad-mini-a17pro:rated-->5015<!--/--> mAh |
-| BDC 窗口 | <!--v:iphone-17:bdc_n-->331<!--/--> 条，<!--v:iphone-17:bdc_first-->2026-07-05<!--/--> → <!--v:iphone-17:base_date-->2026-12-17<!--/--> | <!--v:ipad-mini-a17pro:bdc_n-->1528<!--/--> 条，<!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> → <!--v:ipad-mini-a17pro:base_date-->2026-12-17<!--/--> |
-| 当前循环 | <!--v:iphone-17:base_cycle-->254<!--/--> | <!--v:ipad-mini-a17pro:base_cycle-->890<!--/--> |
-| 当前 NCC | <!--v:iphone-17:base_ncc-->3580<!--/--> mAh（<!--v:iphone-17:health_one-->97.0<!--/-->%） | <!--v:ipad-mini-a17pro:base_ncc-->4380<!--/--> mAh（<!--v:ipad-mini-a17pro:health_one-->87.3<!--/-->%） |
-| 窗口内 NCC 区间 | <!--v:iphone-17:ncc_lo-->3580<!--/--> – <!--v:iphone-17:ncc_hi-->3730<!--/--> mAh | <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh |
+| BDC 窗口 | <!--v:iphone-17:bdc_n-->341<!--/--> 条，<!--v:iphone-17:bdc_first-->2026-07-05<!--/--> → <!--v:iphone-17:base_date-->2026-12-22<!--/--> | <!--v:ipad-mini-a17pro:bdc_n-->1528<!--/--> 条，<!--v:ipad-mini-a17pro:bdc_first-->2024-11-13<!--/--> → <!--v:ipad-mini-a17pro:base_date-->2026-12-17<!--/--> |
+| 当前循环 | <!--v:iphone-17:base_cycle-->261<!--/--> | <!--v:ipad-mini-a17pro:base_cycle-->890<!--/--> |
+| 当前 NCC | <!--v:iphone-17:base_ncc-->3579<!--/--> mAh（<!--v:iphone-17:health_one-->96.9<!--/-->%） | <!--v:ipad-mini-a17pro:base_ncc-->4380<!--/--> mAh（<!--v:ipad-mini-a17pro:health_one-->87.3<!--/-->%） |
+| 窗口内 NCC 区间 | <!--v:iphone-17:ncc_lo-->3579<!--/--> – <!--v:iphone-17:ncc_hi-->3730<!--/--> mAh | <!--v:ipad-mini-a17pro:ncc_lo-->4296<!--/--> – <!--v:ipad-mini-a17pro:ncc_hi-->5170<!--/--> mAh |
 | 实测充电电压上限 | <!--v:iphone-17:vac-->4500 → 4480 → 4460<!--/--> mV | <!--v:ipad-mini-a17pro:vac-->4340<!--/--> mV |
 | 充电会话 | <!--v:iphone-17:sessions-->503<!--/--> | <!--v:ipad-mini-a17pro:sessions-->1109<!--/--> |
 | 每日 analytics | <!--v:iphone-17:snap_n-->43<!--/--> 份快照，11-09 → 12-03 | 无 |
@@ -32,9 +32,9 @@ BDC 的充电记录覆盖两台设备，所以下面这些行为数字都是实�
 
 | | iPhone 17 | iPad mini (A17 Pro) |
 |---|---:|---:|
-| 会话 | <!--v:iphone-17:bdc_sessions-->556<!--/--> | <!--v:ipad-mini-a17pro:bdc_sessions-->1151<!--/--> |
-| 累计充电时长 | <!--v:iphone-17:bdc_hours-->204.2<!--/--> 小时 | <!--v:ipad-mini-a17pro:bdc_hours-->668.2<!--/--> 小时 |
-| 平均单次 | <!--v:iphone-17:bdc_avg_min-->22.0<!--/--> 分钟 | <!--v:ipad-mini-a17pro:bdc_avg_min-->34.8<!--/--> 分钟 |
+| 会话 | <!--v:iphone-17:bdc_sessions-->573<!--/--> | <!--v:ipad-mini-a17pro:bdc_sessions-->1151<!--/--> |
+| 累计充电时长 | <!--v:iphone-17:bdc_hours-->212.1<!--/--> 小时 | <!--v:ipad-mini-a17pro:bdc_hours-->668.2<!--/--> 小时 |
+| 平均单次 | <!--v:iphone-17:bdc_avg_min-->22.2<!--/--> 分钟 | <!--v:ipad-mini-a17pro:bdc_avg_min-->34.8<!--/--> 分钟 |
 | 峰值功率 | <!--v:iphone-17:peak_w-->24.74<!--/--> W | <!--v:ipad-mini-a17pro:peak_w-->13.34<!--/--> W |
 | 最热一次 | <!--v:iphone-17:max_temp-->49.29<!--/--> ℃ | <!--v:ipad-mini-a17pro:max_temp-->40.5<!--/--> ℃ |
 

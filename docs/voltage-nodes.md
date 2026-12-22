@@ -159,7 +159,7 @@ Remaining checks:
    (3865 → 3839, `NCC` −20 mAh over four days). See
    [`bdc-findings.md`](bdc-findings.md) §2.
 4. Watch for another ~−0.43 pp / −15.9 mAh health step at 250 and 300
-   (~<!--v:date_after-->2027-01-19<!--/-->), with flat plateaus between. See
+   (~<!--v:date_after-->2027-01-18<!--/-->), with flat plateaus between. See
    [`iphone17-forecast.md`](iphone17-forecast.md) for the rate basis.
 
 ## References

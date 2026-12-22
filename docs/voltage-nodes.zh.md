@@ -119,7 +119,7 @@ python3 scripts/extract_analytics.py /path/to/Analytics-YYYY-MM-DD.ips
 3. ~~**Qmax 假设**~~ **已由 `BDC_Daily` 证实**：`Qmax0` 在循环 139 从 3839 降到 3824，
    `NCC` 随后在六天内走出 15 mAh 的阶梯。更早一次的循环 87 重算行为相同
    （3865 → 3839，`NCC` 四天掉 −20 mAh）。见 [`bdc-findings.md`](bdc-findings.zh.md) §2。
-4. 关注在 250 和 300（约 <!--v:date_after-->2027-01-19<!--/-->）处是否再出现约 −0.43 pp / −15.9 mAh 的健康度阶跃，其间为平坦的平台期。速率依据见
+4. 关注在 250 和 300（约 <!--v:date_after-->2027-01-18<!--/-->）处是否再出现约 −0.43 pp / −15.9 mAh 的健康度阶跃，其间为平坦的平台期。速率依据见
    [`iphone17-forecast.md`](iphone17-forecast.zh.md)。
 
 ## 参考资料

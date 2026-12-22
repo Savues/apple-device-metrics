@@ -3,29 +3,29 @@
   "answers": "current daily usage from the charging diary; all capacities in mAh, not only percentages.",
   "generated_from": "scripts/params.py (derived from published CSV/JSON; no hand-entered constants)",
   "base": {
-    "date": "2026-12-17",
-    "cycle": 254,
+    "date": "2026-12-22",
+    "cycle": 261,
     "node_lockin_mah": 37.7,
-    "ncc_mah": 3580,
-    "health_pct": 96.966,
+    "ncc_mah": 3579,
+    "health_pct": 96.939,
     "apple_max_capacity_percent": 99,
     "source": "bdc",
     "analytics_date": "2026-12-21",
     "analytics_cycle": 260
   },
   "current_usage": {
-    "cycles_per_day": 1.37,
-    "mah_per_day_throughput": 5058,
-    "basis": "gauge slope over the last 30 days = 1.37 cycles/day (5058 mAh/day); the 153-day charging record (14073% of session SOC gains) is kept for behaviour only. Cross-checked by 39 non-stale analytics gauge writes (CycleCount +60 over 42.34 days) = 1.398 cycles/day by regression. Both rely on coulomb counting, so the cross-check is not independent",
+    "cycles_per_day": 1.4,
+    "mah_per_day_throughput": 5169,
+    "basis": "gauge slope over the last 30 days = 1.4 cycles/day (5169 mAh/day); the 153-day charging record (14073% of session SOC gains) is kept for behaviour only. Cross-checked by 39 non-stale analytics gauge writes (CycleCount +60 over 42.34 days) = 1.398 cycles/day by regression. Both rely on coulomb counting, so the cross-check is not independent",
     "gauge_regression_cycles_per_day": 1.398,
     "previous_rate_withdrawn": "1.5386 cycles/day (57-day regression on sparse export rows) was biased high by a heavy 30-day stretch; kept only as a sensitivity case",
-    "plateau_wear_mah_per_day": 0.511,
+    "plateau_wear_mah_per_day": 0.523,
     "lockin_mah_per_20mv_node": 18.8
   },
   "mah_conversion": "ncc_mah = ncc_health_pct / 100 * 3692 (fixed nameplate rated capacity). Same for chemical_only_mah and node_lockin_mah.",
   "assumptions": [
-    "Current 1.37 cycles/day continues (sensitivity table shows other windows)",
-    "Plateau slope 0.01384 pp/day = 0.511 mAh/day stays constant",
+    "Current 1.40 cycles/day continues (sensitivity table shows other windows)",
+    "Plateau slope 0.01416 pp/day = 0.523 mAh/day stays constant",
     "Each future 20mV node costs the same -0.51pp = -18.8 mAh as the observed 200 node",
     ">=1000 band 4390 mV extrapolated from iPhone 13 series (low confidence)",
     "Apple displayed MaximumCapacityPercent NOT modelled: latest value 99 across 43 analytics files"
@@ -41,55 +41,55 @@
   "nodes": [
     {
       "cycle": 300,
-      "date": "2027-01-19",
-      "days_from_base": 33.6,
+      "date": "2027-01-18",
+      "days_from_base": 27.9,
       "vac_voltage_limit_mv": 4440,
-      "ncc_health_pct": 95.992,
-      "ncc_mah": 3544.0,
+      "ncc_health_pct": 96.035,
+      "ncc_mah": 3545.6,
       "node_lockin_mah": 56.5,
-      "chemical_only_pct": 97.522,
-      "chemical_only_mah": 3600.5
+      "chemical_only_pct": 97.565,
+      "chemical_only_mah": 3602.1
     },
     {
       "cycle": 1000,
-      "date": "2028-06-13",
-      "days_from_base": 544.5,
+      "date": "2028-06-01",
+      "days_from_base": 527.9,
       "vac_voltage_limit_mv": 4390,
-      "ncc_health_pct": 88.41,
-      "ncc_mah": 3264.1,
+      "ncc_health_pct": 88.445,
+      "ncc_mah": 3265.4,
       "node_lockin_mah": 75.3,
-      "chemical_only_pct": 90.45,
-      "chemical_only_mah": 3339.4
+      "chemical_only_pct": 90.485,
+      "chemical_only_mah": 3340.7
     }
   ],
   "at_1000_cycles": {
-    "ncc_health_pct": 88.41,
-    "ncc_mah": 3264.1,
+    "ncc_health_pct": 88.445,
+    "ncc_mah": 3265.4,
     "reversible_lockin_mah": 75.3,
-    "chemical_only_pct": 90.45,
-    "chemical_only_mah": 3339.4,
-    "total_wear_mah": 352.6
+    "chemical_only_pct": 90.485,
+    "chemical_only_mah": 3340.7,
+    "total_wear_mah": 351.3
   },
   "sensitivity_to_usage_rate": [
     {
       "case": "recent 7 days",
+      "cycles_per_day": 1.14,
+      "mah_per_day": 4209,
+      "date_250": "2026-12-12",
+      "date_300": "2027-01-25",
+      "date_1000": "2028-09-30",
+      "health_at_1000_pct": 86.74,
+      "ncc_mah_at_1000": 3202.4
+    },
+    {
+      "case": "recent 14 days",
       "cycles_per_day": 1.43,
       "mah_per_day": 5280,
       "date_250": "2026-12-14",
       "date_300": "2027-01-18",
       "date_1000": "2028-05-21",
-      "health_at_1000_pct": 88.726,
-      "ncc_mah_at_1000": 3275.8
-    },
-    {
-      "case": "recent 14 days",
-      "cycles_per_day": 1.64,
-      "mah_per_day": 6055,
-      "date_250": "2026-12-14",
-      "date_300": "2027-01-14",
-      "date_1000": "2028-03-15",
-      "health_at_1000_pct": 89.651,
-      "ncc_mah_at_1000": 3309.9
+      "health_at_1000_pct": 88.602,
+      "ncc_mah_at_1000": 3271.2
     },
     {
       "case": "independent gauge snapshots (regression)",
@@ -98,38 +98,38 @@
       "date_250": "2026-12-14",
       "date_300": "2027-01-18",
       "date_1000": "2028-06-02",
-      "health_at_1000_pct": 88.561,
-      "ncc_mah_at_1000": 3269.7
+      "health_at_1000_pct": 88.434,
+      "ncc_mah_at_1000": 3265.0
     },
     {
       "case": "recent 30 days (primary)",
-      "cycles_per_day": 1.37,
-      "mah_per_day": 5058,
+      "cycles_per_day": 1.4,
+      "mah_per_day": 5169,
       "date_250": "2026-12-14",
-      "date_300": "2027-01-19",
-      "date_1000": "2028-06-13",
-      "health_at_1000_pct": 88.41,
-      "ncc_mah_at_1000": 3264.1
+      "date_300": "2027-01-18",
+      "date_1000": "2028-06-01",
+      "health_at_1000_pct": 88.445,
+      "ncc_mah_at_1000": 3265.4
     },
     {
       "case": "recent 60 days",
-      "cycles_per_day": 1.57,
-      "mah_per_day": 5796,
+      "cycles_per_day": 1.53,
+      "mah_per_day": 5649,
       "date_250": "2026-12-14",
-      "date_300": "2027-01-15",
-      "date_1000": "2028-04-05",
-      "health_at_1000_pct": 89.37,
-      "ncc_mah_at_1000": 3299.5
+      "date_300": "2027-01-16",
+      "date_1000": "2028-04-18",
+      "health_at_1000_pct": 89.08,
+      "ncc_mah_at_1000": 3288.8
     },
     {
       "case": "57-day export regression (old, biased high)",
       "cycles_per_day": 1.5386,
       "mah_per_day": 5681,
       "date_250": "2026-12-14",
-      "date_300": "2027-01-15",
-      "date_1000": "2028-04-14",
-      "health_at_1000_pct": 89.236,
-      "ncc_mah_at_1000": 3294.6
+      "date_300": "2027-01-16",
+      "date_1000": "2028-04-15",
+      "health_at_1000_pct": 89.118,
+      "ncc_mah_at_1000": 3290.2
     }
   ],
   "uncertainty": "Medium to 500 cycles; LOW beyond 1000 (extrapolated voltage band, no ageing acceleration modelled)."
