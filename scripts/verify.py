@@ -805,14 +805,62 @@ check("usage: catalog date sits inside the digest range",
 check("usage: foreground stays below a full day on every date",
       all(u["total_foreground_seconds"] < 86400 for u in usage.values()))
 
+def _monthly_temperature(dev_id):
+    """Mean pack temperature per YYYY-MM, from the five-minute telemetry."""
+    import collections
+    acc = collections.defaultdict(list)
+    path = os.path.join(ROOT, "devices", dev_id, "bdc", "sbc-5min.csv")
+    if not os.path.exists(path):
+        return {}
+    for row in csv.DictReader(open(path, encoding="utf-8")):
+        t = row.get("Temperature")
+        if not t:
+            continue
+        try:
+            acc[row["TimeStamp"][:7]].append(float(t) / 100)
+        except ValueError:
+            continue
+    return {k: sum(v) / len(v) for k, v in acc.items() if v}
+
+
+def _score_ra_seasonal(p):
+    """Score the Ra-vs-temperature prediction once a warm month exists."""
+    warm = []
+    for dev in ("iphone-17", "ipad-mini-a17pro"):
+        temps = _monthly_temperature(dev)
+        hot_months = {m for m, t in temps.items() if t >= 30}
+        if not hot_months:
+            continue
+        # Only months at or after registration: before that the answer is
+        # already in the record and scoring it would just replay history.
+        reg = p.get("registered", "0000-00-00")[:7]
+        rows = [r for r in csv.DictReader(open(
+            os.path.join(ROOT, "devices", dev, "bdc", "bdc-daily.csv"), encoding="utf-8"))
+            if r["TimeStamp"][:7] in hot_months and r["TimeStamp"][:7] >= reg]
+        if not rows:
+            continue
+        # Median, not minimum: single-day Ra readings have outliers in both
+        # directions and a minimum would score the noise.
+        vals = sorted(int(r["WeightedRa"]) for r in rows)
+        med = vals[len(vals) // 2]
+        lo, hi = p.get("expected_range_" + ("iphone" if dev == "iphone-17" else "ipad"))
+        hit = lo <= med <= hi
+        warm.append(f"{dev} median {med} vs {lo}-{hi} {'HIT' if hit else 'MISS'}")
+    if not warm:
+        return "PENDING (no month at 30 C or above yet)"
+    return " | ".join(warm)
+
+
 print("\n=== pre-registered predictions ===")
 pr = json.load(open(os.path.join(ROOT, "docs/predictions.json"),
                     encoding="utf-8"))["predictions"]
 check("predictions: ids unique",
       len({p["id"] for p in pr}) == len(pr))
-# Ex-ante: every prediction must be registered at a cycle below its node.
-check("predictions: registered before the 250 node",
-      all(p["registered_at_cycle"] < 250 for p in pr))
+# Ex-ante: a node prediction must be registered before its node. Predictions
+# that are not about a cycle node (the seasonal Ra one) are registered whenever
+# the pattern is noticed, and carry their own check_by date instead.
+check("predictions: node predictions registered before the 250 node",
+      all(p["registered_at_cycle"] < 250 for p in pr if p["id"].startswith("node-")))
 # Score against the deduplicated series: a stale re-report repeats the previous
 # gauge write, so it must not become the "last snapshot before the node".
 uniq = [s for i, s in enumerate(snaps)
@@ -838,6 +886,8 @@ for p in pr:
         lo, hi = p["expected_range"]
         outcome = ("HIT" if lo <= first["date"] <= hi else "MISS") + \
             f" ({first['date']})"
+    elif p["id"] == "ra-seasonal-swing":
+        outcome = _score_ra_seasonal(p)
     else:
         outcome = "UNSCORED (no scorer for this id)"
     print(f"  NOTE  {p['id']}: {outcome}")

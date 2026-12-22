@@ -26,7 +26,10 @@
       "registered_at_cycle": 209,
       "claim": "The 250-cycle node is reached between the fastest and slowest measured usage windows (recent 30 days 1.53/day, recent 7 days 0.99/day). Point estimate at 1.30/day: 2026-12-17.",
       "metric": "date of the first snapshot with cycle_count >= 250",
-      "expected_range": ["2026-12-12", "2026-12-28"],
+      "expected_range": [
+        "2026-12-12",
+        "2026-12-28"
+      ],
       "note": "Snapshot dates lag the gauge write by up to one day."
     },
     {
@@ -36,6 +39,23 @@
       "claim": "No prediction. Recorded so the outcome is noted either way: MaximumCapacityPercent stayed 101 across the 200 node.",
       "metric": "maximum_capacity_percent_reported of the first snapshot with cycle_count >= 250",
       "observe_only": true
+    },
+    {
+      "id": "ra-seasonal-swing",
+      "registered": "2026-12-22",
+      "registered_at_cycle": 261,
+      "claim": "WeightedRa is dominated by pack temperature, not wear. Dec 2026: iPhone Ra 80 with a daily minimum of 12 C, iPad 104 at a 23 C monthly mean. Summer baseline (Jul-Sep, 33-34 C) was iPhone 70-72 and iPad 70-78. When the pack is back at 30 C or more for a month, Ra should return to the summer baseline; whatever does not fall back is genuine ageing.",
+      "metric": "minimum WeightedRa over a 30-day window whose mean pack temperature is at least 30 C, per device",
+      "expected_range_ipad": [
+        68,
+        82
+      ],
+      "check_by": "2026-06-30",
+      "evidence": "temperature vs Ra on iphone-17, 18 consecutive days in Dec 2026: r = -0.73. iPad added 44 cycles between Nov and Dec yet Ra rose 80 -> 104 while the monthly mean temperature fell 31.2 -> 23.3 C.",
+      "expected_range_iphone": [
+        69,
+        74
+      ]
     }
   ]
 }
