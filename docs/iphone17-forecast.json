@@ -8,16 +8,16 @@
     "node_lockin_mah": 37.7,
     "ncc_mah": 3579,
     "health_pct": 96.939,
-    "apple_max_capacity_percent": 99,
+    "apple_max_capacity_percent": 98,
     "source": "bdc",
-    "analytics_date": "2026-12-21",
-    "analytics_cycle": 260
+    "analytics_date": "2026-12-22",
+    "analytics_cycle": 261
   },
   "current_usage": {
     "cycles_per_day": 1.4,
     "mah_per_day_throughput": 5169,
-    "basis": "gauge slope over the last 30 days = 1.4 cycles/day (5169 mAh/day); the 153-day charging record (14073% of session SOC gains) is kept for behaviour only. Cross-checked by 39 non-stale analytics gauge writes (CycleCount +60 over 42.34 days) = 1.398 cycles/day by regression. Both rely on coulomb counting, so the cross-check is not independent",
-    "gauge_regression_cycles_per_day": 1.398,
+    "basis": "gauge slope over the last 30 days = 1.4 cycles/day (5169 mAh/day); the 153-day charging record (14073% of session SOC gains) is kept for behaviour only. Cross-checked by 40 non-stale analytics gauge writes (CycleCount +61 over 43.43 days) = 1.403 cycles/day by regression. Both rely on coulomb counting, so the cross-check is not independent",
+    "gauge_regression_cycles_per_day": 1.403,
     "previous_rate_withdrawn": "1.5386 cycles/day (57-day regression on sparse export rows) was biased high by a heavy 30-day stretch; kept only as a sensitivity case",
     "plateau_wear_mah_per_day": 0.523,
     "lockin_mah_per_20mv_node": 18.8
@@ -28,7 +28,7 @@
     "Plateau slope 0.01416 pp/day = 0.523 mAh/day stays constant",
     "Each future 20mV node costs the same -0.51pp = -18.8 mAh as the observed 200 node",
     ">=1000 band 4390 mV extrapolated from iPhone 13 series (low confidence)",
-    "Apple displayed MaximumCapacityPercent NOT modelled: latest value 99 across 43 analytics files"
+    "Apple displayed MaximumCapacityPercent NOT modelled: latest value 98 across 44 analytics files"
   ],
   "not_used": [
     "reference-01 (1420/73%)",
@@ -93,13 +93,13 @@
     },
     {
       "case": "independent gauge snapshots (regression)",
-      "cycles_per_day": 1.398,
-      "mah_per_day": 5161,
+      "cycles_per_day": 1.403,
+      "mah_per_day": 5180,
       "date_250": "2026-12-14",
       "date_300": "2027-01-18",
-      "date_1000": "2028-06-02",
-      "health_at_1000_pct": 88.434,
-      "ncc_mah_at_1000": 3265.0
+      "date_1000": "2028-05-31",
+      "health_at_1000_pct": 88.461,
+      "ncc_mah_at_1000": 3266.0
     },
     {
       "case": "recent 30 days (primary)",

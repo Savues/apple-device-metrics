@@ -199,7 +199,7 @@ gives dramatically more cycles).
 **Bottom line: the observed behaviour is protective, not deteriorating.**
 The step-down costs a few percent of runtime per charge and buys a flatter
 ageing curve; most of the *displayed* health loss is reversible lock-in, not
-wear. At <!--v:base_cycle-->261<!--/--> cycles / <!--v:base_health_two-->96.94<!--/-->% (NCC ratio) / <!--v:apple-->99<!--/--> (Apple health), the battery
+wear. At <!--v:base_cycle-->261<!--/--> cycles / <!--v:base_health_two-->96.94<!--/-->% (NCC ratio) / <!--v:apple-->98<!--/--> (Apple health), the battery
 is in excellent condition and is not the limiting factor for the device's
 useful life. The official 1000-cycle / 80% number should be read as a
 displayed-value commitment, not a prediction of when the cell is worn out.
