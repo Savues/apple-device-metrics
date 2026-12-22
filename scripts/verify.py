@@ -233,11 +233,11 @@ if snaps:
     # Threshold, not a data-derived bound: DailyMaxSoc semantics are uncertain
     # (see docs/corrections.md §13), so this only guards against a big jump.
     check("no calibration full charge: all DailyMaxSoc < 85%",
-          all(s["daily_max_soc_pct"] < 85 for s in snaps),
-          str(max(s["daily_max_soc_pct"] for s in snaps)))
+          all(s["gauge_max_soc_pct"] < 85 for s in snaps),
+          str(max(s["gauge_max_soc_pct"] for s in snaps)))
     check("export/analytics overlap: DailyMinSoc agrees",
           overlap is not None and
-          overlap["daily_min_soc_pct"] == int(export_last["min_soc_pct"]))
+          overlap["gauge_min_soc_pct"] == int(export_last["min_soc_pct"]))
     check("analytics archive extends past the export",
           snaps[-1]["date"] > export_last["date"] and
           snaps[-1]["cycle_count"] > int(export_last["cycle_count"]))

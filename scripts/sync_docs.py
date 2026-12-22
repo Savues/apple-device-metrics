@@ -161,8 +161,8 @@ def values():
         "raw_range": str(raw_range),
         "raw_range_pp": f"{raw_range / RATED * 100:.3f}",
         "raw_ratio": str(raw_range),          # vs the 1 mAh NCC jitter step
-        "maxsoc_list": "`" + ", ".join(str(s["daily_max_soc_pct"]) for s in snaps) + "`",
-        "maxsoc_max": str(max(s["daily_max_soc_pct"] for s in snaps)),
+        "maxsoc_list": "`" + ", ".join(str(s["gauge_max_soc_pct"]) for s in snaps) + "`",
+        "maxsoc_max": str(max(s["gauge_max_soc_pct"] for s in snaps)),
         "gauge_last_local": last_gauge.astimezone(LOCAL_TZ).strftime("%Y-%m-%d %H:%M"),
         "gauge_n": str(len(ns)),
         "gauge_rate": f"{gauge}",
@@ -402,7 +402,7 @@ def blocks(P, fc):
             band = r["node_band"].replace("-", "–") + (" ✓" if r["voltage_matches_band"] == "True" else " ✗")
             rows.append(f"| {r['date']} | {gcell} | {cyc} | {mv} mV ({mv / 1000:.2f}V) | {band} | "
                         f"{r['apple_raw_max_capacity_mah']} | {r['nominal_charge_capacity_mah']} | "
-                        f"{float(r['nominal_health_pct']):.3f}% | {r['daily_min_soc_pct']} |")
+                        f"{float(r['nominal_health_pct']):.3f}% | {r['gauge_min_soc_pct']} |")
         out[f"timeline_{lang}"] = "\n".join(rows)
     return out
 

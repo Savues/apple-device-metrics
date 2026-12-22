@@ -45,8 +45,13 @@ FIELDS = {
     "cycle_count": "CycleCount",
     "apple_raw_max_capacity_mah": "AppleRawMaxCapacity",
     "nominal_charge_capacity_mah": "NominalChargeCapacity",
-    "daily_min_soc_pct": "DailyMinSoc",
-    "daily_max_soc_pct": "DailyMaxSoc",
+    # Apple names these DailyMinSoc/DailyMaxSoc, but they are gauge registers
+    # (last_value_*), not the calendar day's range: the window follows the
+    # gauge's own write cycle. Measured against the 5-minute telemetry they can
+    # be both narrower (2026-12-03: 52-56 vs 16-74) and wider (2026-12-01: 83
+    # vs 74), so they must never be read as a per-day SOC envelope.
+    "gauge_min_soc_pct": "DailyMinSoc",
+    "gauge_max_soc_pct": "DailyMaxSoc",
     "maximum_capacity_percent_reported": "MaximumCapacityPercent",
     "maximum_pack_voltage_mv": "MaximumPackVoltage",
     "minimum_pack_voltage_mv": "MinimumPackVoltage",
@@ -69,7 +74,7 @@ TIMELINE_COLS = ["date", "cycle_count", "vac_voltage_limit_mv",
                  "expected_voltage_mv", "node_band", "voltage_matches_band",
                  "nominal_charge_capacity_mah", "apple_raw_max_capacity_mah",
                  "nominal_health_pct", "maximum_capacity_percent_reported",
-                 "daily_min_soc_pct", "daily_max_soc_pct",
+                 "gauge_min_soc_pct", "gauge_max_soc_pct",
                  "cycle_count_last_qmax", "qmax_cell0_mah",
                  "gauge_update_time_utc", "ios_version"]
 
@@ -185,8 +190,8 @@ def build_timeline(records):
                 "apple_raw_max_capacity_mah": r.get("apple_raw_max_capacity_mah"),
                 "nominal_health_pct": r.get("nominal_health_pct"),
                 "maximum_capacity_percent_reported": r.get("maximum_capacity_percent_reported", ""),
-                "daily_min_soc_pct": r.get("daily_min_soc_pct"),
-                "daily_max_soc_pct": r.get("daily_max_soc_pct"),
+                "gauge_min_soc_pct": r.get("gauge_min_soc_pct"),
+                "gauge_max_soc_pct": r.get("gauge_max_soc_pct"),
                 "cycle_count_last_qmax": r.get("cycle_count_last_qmax"),
                 "qmax_cell0_mah": r.get("qmax_cell0_mah"),
                 "gauge_update_time_utc": r.get("gauge_update_time_utc", ""),

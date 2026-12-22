@@ -117,7 +117,8 @@ analytics 快照。没有任何一项是从宣传材料或二手电压表推断�
 
 有两个确实带行为信息的字段是公开的，与其不提，不如点名：每份 analytics 快照里的
 `gauge_update_time_utc`（精确到秒；它正是用来区分"过期的重复上报"和"新的一次电量
-计写入"），以及每日的 `daily_min_soc_pct` / `daily_max_soc_pct` 区间。健康导出表保留
+计写入"），以及电量计自身的 SOC 上下限寄存器（`gauge_min_soc_pct` /
+`gauge_max_soc_pct`——这是电量计的统计窗口，不是自然日；见 `docs/methodology.md`）。健康导出表保留
 日期，<!--v:export_zh-->六<!--/-->行，不含行为细节。序列号、UDID、具体机型变体和 analytics 文件名都不发布。
 机型系列（`iPhone 17`）发布，具体变体不发布。
 

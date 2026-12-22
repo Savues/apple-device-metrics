@@ -97,7 +97,7 @@ This file confirms the exact source of each health-table column:
 | `Cycl.` | `CycleCount` |
 | `Raw Capacity` | `AppleRawMaxCapacity` |
 | `Nominal Capacity` | `NominalChargeCapacity` |
-| `Min Soc` | `DailyMinSoc` |
+| `Min Soc` | `DailyMinSoc` (gauge register, window ≠ calendar day) |
 | `Nominal Health` | derived `NCC / 3692` |
 | `iOS` | header `os_version` |
 | `Hrs Soc` | no matching field found |

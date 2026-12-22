@@ -139,7 +139,9 @@ time.
 
 Two published fields do carry behaviour, so both are named here: `gauge_update_time_utc` in each analytics snapshot
 (second resolution; it is what separates a stale re-report from a new gauge
-write) and the daily `daily_min_soc_pct` / `daily_max_soc_pct` envelope.
+write) and the gauge's own min/max SOC registers (`gauge_min_soc_pct` /
+`gauge_max_soc_pct` — a gauge window, not the calendar day; see
+`docs/methodology.md`).
 Health-export rows keep their dates, <!--v:export_word-->six<!--/--> of them, with no behavioural detail.
 Serial numbers, UDIDs, the exact model variant and the analytics file names are
 excluded. The model family (`iPhone 17`) is published; the variant is not.

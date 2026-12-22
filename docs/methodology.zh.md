@@ -84,7 +84,7 @@ analytics 那 7 天保留期限制：起点是刷机日（2026-07-05），每次
 | `Cycl.` | `CycleCount` |
 | `Raw Capacity` | `AppleRawMaxCapacity` |
 | `Nominal Capacity` | `NominalChargeCapacity` |
-| `Min Soc` | `DailyMinSoc` |
+| `Min Soc` | `DailyMinSoc`（电量计寄存器，窗口 ≠ 自然日） |
 | `Nominal Health` | 推导值 `NCC / 3692` |
 | `iOS` | 文件头 `os_version` |
 | `Hrs Soc` | 未找到对应字段 |
