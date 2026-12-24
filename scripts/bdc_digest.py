@@ -33,6 +33,7 @@ Notes carried into the data rather than fixed here:
 import csv
 import datetime as dt
 import glob
+import json
 import os
 import sys
 
@@ -144,6 +145,37 @@ def charging_sessions(rows):
     return out
 
 
+def refresh_latest(out_dir, row):
+    """Keep device.json's "latest" pin on the newest row of the table.
+
+    verify.py rejects a pin that trails the table by more than five cycles.
+    A weekly BDC capture moves the iPad table eight to ten cycles at a time,
+    so a hand-edited pin breaks the run that finally lands the data (it did,
+    2026-12-24: lag 8). Refresh it here instead. Devices whose device.json
+    carries no "latest" block are left untouched.
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(out_dir)), "device.json")
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    if "latest" not in doc:
+        return False
+    want = {
+        "timestamp": row["TimeStamp"],
+        "cycle_count": int(row["CycleCount"]),
+        "nominal_charge_capacity_mah": int(row["NominalChargeCapacity"]),
+        "max_capacity_percent": int(row["MaxCapacityPercent"]),
+        "qmax0_mah": int(row["Qmax0"]),
+    }
+    if doc["latest"] == want:
+        return False
+    doc["latest"] = want
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(doc, ensure_ascii=False, indent=2))
+    return True
+
+
 def main():
     if len(sys.argv) != 3:
         print(__doc__)
@@ -191,6 +223,8 @@ def main():
         no = write_csv(os.path.join(out, "vac-voltage-limit.csv"), OBC_COLS, obc)
 
     first, last = min(daily), max(daily)
+    if refresh_latest(out, daily[last]):
+        print("device.json latest refreshed")
     print("daily {} rows ({} -> {})".format(nd, first, last))
     print("sbc {} rows from {} files".format(ns, len(sbc_files)))
     print("charging {} sessions".format(nc))
