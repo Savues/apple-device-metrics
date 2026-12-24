@@ -9,9 +9,9 @@
   "gauge_design_capacity_mah": 5015,
   "gauge_design_source": "BDC_Once, device-reported DesignCapacity",
   "latest": {
-    "timestamp": "2026-12-17 03:30:39",
-    "cycle_count": 890,
-    "nominal_charge_capacity_mah": 4380,
+    "timestamp": "2026-12-24 15:30:39",
+    "cycle_count": 898,
+    "nominal_charge_capacity_mah": 4330,
     "max_capacity_percent": 86,
     "qmax0_mah": 4747
   },

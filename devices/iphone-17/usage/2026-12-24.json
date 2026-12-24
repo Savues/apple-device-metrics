@@ -1,0 +1,134 @@
+{
+ "schema": 1,
+ "date": "2026-12-24",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-24-001625.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-24-001625.ips",
+   "start": 1797999773,
+   "end": 1798042585,
+   "span_hours": 11.89,
+   "events": {
+    "launches": 22
+   }
+  }
+ ],
+ "total_foreground_seconds": 26792,
+ "total_launches": 336,
+ "apps": {
+  "com.apple.AppStore": {
+   "launches": 3,
+   "foreground_seconds": 37,
+   "events": 1
+  },
+  "com.apple.calculator": {
+   "launches": 1,
+   "foreground_seconds": 4,
+   "events": 1
+  },
+  "com.apple.camera": {
+   "launches": 8,
+   "foreground_seconds": 109,
+   "events": 1
+  },
+  "com.apple.mobilenotes": {
+   "launches": 9,
+   "foreground_seconds": 90,
+   "events": 1
+  },
+  "com.apple.mobilesafari": {
+   "launches": 12,
+   "foreground_seconds": 495,
+   "events": 1
+  },
+  "com.bilibili.inter": {
+   "launches": 12,
+   "foreground_seconds": 1653,
+   "events": 1
+  },
+  "com.gamersky.gamersky": {
+   "launches": 8,
+   "foreground_seconds": 1817,
+   "events": 1
+  },
+  "com.hammerandchisel.discord": {
+   "launches": 13,
+   "foreground_seconds": 990,
+   "events": 1
+  },
+  "com.huami.watch": {
+   "launches": 1,
+   "foreground_seconds": 5,
+   "events": 1
+  },
+  "com.openai.chat": {
+   "launches": 14,
+   "foreground_seconds": 551,
+   "events": 1
+  },
+  "com.openminis.app": {
+   "launches": 108,
+   "foreground_seconds": 11394,
+   "events": 1
+  },
+  "com.ruanmei.ithome": {
+   "launches": 20,
+   "foreground_seconds": 1036,
+   "events": 1
+  },
+  "com.smzdm.client.ios": {
+   "launches": 1,
+   "foreground_seconds": 11,
+   "events": 1
+  },
+  "com.taobao.fleamarket": {
+   "launches": 18,
+   "foreground_seconds": 1237,
+   "events": 1
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 3,
+   "foreground_seconds": 198,
+   "events": 1
+  },
+  "com.tencent.tim": {
+   "launches": 39,
+   "foreground_seconds": 1654,
+   "events": 1
+  },
+  "com.tencent.xin": {
+   "launches": 30,
+   "foreground_seconds": 3777,
+   "events": 1
+  },
+  "com.xiaomi.mihome": {
+   "launches": 2,
+   "foreground_seconds": 197,
+   "events": 1
+  },
+  "com.xingin.discover": {
+   "launches": 5,
+   "foreground_seconds": 241,
+   "events": 1
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 9,
+   "foreground_seconds": 690,
+   "events": 1
+  },
+  "org.localsend.localsendApp": {
+   "launches": 3,
+   "foreground_seconds": 131,
+   "events": 1
+  },
+  "xyz.nextalone.nagram": {
+   "launches": 17,
+   "foreground_seconds": 475,
+   "events": 1
+  }
+ },
+ "resources": []
+}
