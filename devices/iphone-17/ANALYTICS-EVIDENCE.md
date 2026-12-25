@@ -45,7 +45,7 @@ conclusion:
 | Current software target | 4480 mV | cannot produce a 4496 mV pack voltage |
 
 `MaximumPackVoltage` is a lifetime maximum (paired with
-`MinimumPackVoltage = 2765`), constant across all <!--v:snap_word-->forty-six<!--/--> archived snapshots.
+`MinimumPackVoltage = 2765`), constant across all <!--v:snap_word-->forty-seven<!--/--> archived snapshots.
 A pack cannot reach 4496 mV while the charge target is 4480 mV, so the peak
 was necessarily recorded **before** the step, under the ~4.50 V target.
 
@@ -116,7 +116,7 @@ There are **two** percentages in this dataset. conflating them is wrong.
 | Source | third-party export tool | Apple's own gauge field (`last_value_MaximumCapacityPercent`) |
 | Formula | `NominalChargeCapacity / 3692 × 100` (verified ≤0.005 pp over 6 rows) | Apple internal algorithm, uses its own design-capacity / calibration baseline — **not** a simple division by 3692 |
 | <!--v:base_md-->12-24<!--/--> value | **<!--v:base_health_two-->96.91<!--/-->%** | **<!--v:apple-->98<!--/-->** (integer) |
-| <!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-24<!--/--> | 99.079 → <!--v:base_health-->96.912<!--/--> (and 99.54 → 99.11 across the 6-row export) | **101 on all <!--v:snap_word-->forty-six<!--/--> days, unchanged** |
+| <!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-24<!--/--> | 99.079 → <!--v:base_health-->96.912<!--/--> (and 99.54 → 99.11 across the 6-row export) | **101 on all <!--v:snap_word-->forty-seven<!--/--> days, unchanged** |
 | Granularity | 0.01 pp, derived from mAh | coarse integer, only moves on recalibration |
 | What it is | a ratio of two published numbers | the value Apple's battery-health feature uses (per multiple iOS analytics references) |
 
@@ -190,8 +190,8 @@ So the two cliffs plausibly have **different** causes:
 | 09-23 → 10-13 | 126→152, contains **138** | −0.41 pp | Qmax / gauge recalibration |
 | 11-05 → 11-09 | 194→200, ends at the **200** node | −0.43 pp | `VacVoltageLimit` 4500→4480 |
 
-This is a hypothesis, not yet proven: the <!--v:snap_word-->forty-six<!--/--> analytics files available all
-sit at <!--v:cycle_range-->200–265<!--/--> cycles, i.e. at or after the step. An analytics snapshot from
+This is a hypothesis, not yet proven: the <!--v:snap_word-->forty-seven<!--/--> analytics files available all
+sit at <!--v:cycle_range-->200–267<!--/--> cycles, i.e. at or after the step. An analytics snapshot from
 **before 200 cycles** (and ideally one from around 138) would show whether
 `VacVoltageLimit` was 4500 mV and
 whether the Qmax update coincides with the first drop.
@@ -230,7 +230,7 @@ The parser reads the first header line plus two named records
 aggregated files are fine as long as those records are present. The header
 timestamp determines the archive filename — no manual naming needed.
 
-**Retention limit**: iOS keeps only about 7 days of analytics. The <!--v:snap_word-->forty-six<!--/-->
+**Retention limit**: iOS keeps only about 7 days of analytics. The <!--v:snap_word-->forty-seven<!--/-->
 files archived here (<!--v:first_md-->11-09<!--/--> … <!--v:base_md-->12-24<!--/-->) are the complete obtainable *analytics*
 window. No pre-200 analytics snapshot exists, and none near cycle 138 either;
 both gaps are covered by the BatteryBDC archive instead (`BDC_OBC` for the
@@ -304,7 +304,8 @@ python3 scripts/verify.py
 | 2026-12-21 | 12-20 17:23:17 | 260 | 4460 mV (4.46V) | 250–299 ✓ | 3611 | 3579 | 96.939% | 26 |
 | 2026-12-22 | 12-21 19:24:38 | 261 | 4460 mV (4.46V) | 250–299 ✓ | 3612 | 3579 | 96.939% | 10 |
 | 2026-12-23 | 12-22 04:43:17 | 261 | 4460 mV (4.46V) | 250–299 ✓ | 3591 | 3579 | 96.939% | 10 |
-| 2026-12-24 | 12-23 18:27:01 | **265** | 4460 mV (4.46V) | 250–299 ✓ | 3576 | 3578 | 96.912% | 22 |
+| 2026-12-24 | 12-23 18:27:01 | 265 | 4460 mV (4.46V) | 250–299 ✓ | 3576 | 3578 | 96.912% | 22 |
+| 2026-12-25 | 12-24 20:20:09 | **267** | 4460 mV (4.46V) | 250–299 ✓ | 3625 | 3578 | 96.912% | 14 |
 
 <!--/b-->
 
@@ -329,7 +330,7 @@ Combined with the 11-05 export (cycle 194, NCC 3675, 99.54%):
   `UpdateTime = 2026-11-08T09:08:37Z` = **2026-11-08 17:08 local (+0800)**,
   and `CycleCount`, `TotalOperatingTime`, SOC range and Raw all differ from
   11-10. So the step is bounded to **no later than 2026-11-08 17:08 local**.
-- <!--v:snap_word_cap-->Forty-six<!--/--> consecutive snapshots (<!--v:cycle_list-->200/202/203/203/205/207/208/209/212/212/213/215/216/217/219/220/220/222/223/224/225/226/227/228/229/230/233/235/236/239/241/243/245/247/248/248/250/252/253/255/256/258/260/261/261/265<!--/-->) all show NCC
+- <!--v:snap_word_cap-->Forty-seven<!--/--> consecutive snapshots (<!--v:cycle_list-->200/202/203/203/205/207/208/209/212/212/213/215/216/217/219/220/220/222/223/224/225/226/227/228/229/230/233/235/236/239/241/243/245/247/248/248/250/252/253/255/256/258/260/261/261/265/267<!--/-->) all show NCC
   <!--v:ncc_range-->3578–3662<!--/--> and 4480 mV: a stable post-step state, not a transient.
 - Note 11-09 was a light-use day: `DailyMinSoc = 33`, `DailyMaxSoc = 42`
   (only a 9-point SOC band), consistent with the cycle counter sitting at
@@ -351,9 +352,9 @@ actually written rather than when the file was generated.
   ~7–8 days of analytics. `BDC_OBC` covers that window directly and puts the
   switch at 2026-11-06 19:42.
 
-**Noise scale.** Over the <!--v:snap_word-->forty-six<!--/--> archived files NCC varies by only **1 mAh =
+**Noise scale.** Over the <!--v:snap_word-->forty-seven<!--/--> archived files NCC varies by only **1 mAh =
 0.027 pp** (including a +1 mAh rebound), while `AppleRawMaxCapacity` swings
-**<!--v:raw_list-->3707 → 3708 → 3678 → 3678 → 3690 → 3683 → 3692 → 3708 → 3681 → 3681 → 3692 → 3667 → 3688 → 3700 → 3705 → 3679 → 3679 → 3693 → 3687 → 3698 → 3695 → 3700 → 3684 → 3714 → 3697 → 3704 → 3710 → 3710 → 3716 → 3662 → 3697 → 3698 → 3712 → 3706 → 3683 → 3683 → 3587 → 3588 → 3562 → 3594 → 3585 → 3590 → 3611 → 3612 → 3591 → 3576<!--/--> mAh = <!--v:raw_range-->154<!--/--> mAh = <!--v:raw_range_pp-->4.171<!--/--> pp**.
+**<!--v:raw_list-->3707 → 3708 → 3678 → 3678 → 3690 → 3683 → 3692 → 3708 → 3681 → 3681 → 3692 → 3667 → 3688 → 3700 → 3705 → 3679 → 3679 → 3693 → 3687 → 3698 → 3695 → 3700 → 3684 → 3714 → 3697 → 3704 → 3710 → 3710 → 3716 → 3662 → 3697 → 3698 → 3712 → 3706 → 3683 → 3683 → 3587 → 3588 → 3562 → 3594 → 3585 → 3590 → 3611 → 3612 → 3591 → 3576 → 3625<!--/--> mAh = <!--v:raw_range-->154<!--/--> mAh = <!--v:raw_range_pp-->4.171<!--/--> pp**.
 The raw estimate is ~**<!--v:raw_ratio-->154<!--/-->× noisier** than the nominal capacity, which is
 exactly why it is not used for the health figure. The −0.43 pp cliff is ~16×
 the daily NCC noise, so it is a real step, not sampling jitter.

@@ -10,14 +10,14 @@
     "health_pct": 96.912,
     "apple_max_capacity_percent": 98,
     "source": "bdc",
-    "analytics_date": "2026-12-24",
-    "analytics_cycle": 265
+    "analytics_date": "2026-12-25",
+    "analytics_cycle": 267
   },
   "current_usage": {
     "cycles_per_day": 1.5,
     "mah_per_day_throughput": 5538,
-    "basis": "gauge slope over the last 30 days = 1.5 cycles/day (5538 mAh/day); the 153-day charging record (14073% of session SOC gains) is kept for behaviour only. Cross-checked by 42 non-stale analytics gauge writes (CycleCount +65 over 45.39 days) = 1.413 cycles/day by regression. Both rely on coulomb counting, so the cross-check is not independent",
-    "gauge_regression_cycles_per_day": 1.413,
+    "basis": "gauge slope over the last 30 days = 1.5 cycles/day (5538 mAh/day); the 153-day charging record (14073% of session SOC gains) is kept for behaviour only. Cross-checked by 43 non-stale analytics gauge writes (CycleCount +67 over 46.47 days) = 1.421 cycles/day by regression. Both rely on coulomb counting, so the cross-check is not independent",
+    "gauge_regression_cycles_per_day": 1.421,
     "previous_rate_withdrawn": "1.5386 cycles/day (57-day regression on sparse export rows) was biased high by a heavy 30-day stretch; kept only as a sensitivity case",
     "plateau_wear_mah_per_day": 0.529,
     "lockin_mah_per_20mv_node": 18.8
@@ -28,7 +28,7 @@
     "Plateau slope 0.01434 pp/day = 0.529 mAh/day stays constant",
     "Each future 20mV node costs the same -0.51pp = -18.8 mAh as the observed 200 node",
     ">=1000 band 4390 mV extrapolated from iPhone 13 series (low confidence)",
-    "Apple displayed MaximumCapacityPercent NOT modelled: latest value 98 across 46 analytics files"
+    "Apple displayed MaximumCapacityPercent NOT modelled: latest value 98 across 47 analytics files"
   ],
   "not_used": [
     "reference-01 (1420/73%)",
@@ -93,13 +93,13 @@
     },
     {
       "case": "independent gauge snapshots (regression)",
-      "cycles_per_day": 1.413,
-      "mah_per_day": 5217,
+      "cycles_per_day": 1.421,
+      "mah_per_day": 5246,
       "date_250": "2026-12-12",
-      "date_300": "2027-01-17",
-      "date_1000": "2028-05-26",
-      "health_at_1000_pct": 88.443,
-      "ncc_mah_at_1000": 3265.3
+      "date_300": "2027-01-16",
+      "date_1000": "2028-05-23",
+      "health_at_1000_pct": 88.485,
+      "ncc_mah_at_1000": 3266.9
     },
     {
       "case": "recent 30 days (primary)",
