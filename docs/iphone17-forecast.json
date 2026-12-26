@@ -10,7 +10,7 @@
     "health_pct": 96.912,
     "apple_max_capacity_percent": 98,
     "source": "bdc",
-    "analytics_date": "2026-12-25",
+    "analytics_date": "2026-12-26",
     "analytics_cycle": 267
   },
   "current_usage": {
@@ -28,7 +28,7 @@
     "Plateau slope 0.01434 pp/day = 0.529 mAh/day stays constant",
     "Each future 20mV node costs the same -0.51pp = -18.8 mAh as the observed 200 node",
     ">=1000 band 4390 mV extrapolated from iPhone 13 series (low confidence)",
-    "Apple displayed MaximumCapacityPercent NOT modelled: latest value 98 across 47 analytics files"
+    "Apple displayed MaximumCapacityPercent NOT modelled: latest value 98 across 48 analytics files"
   ],
   "not_used": [
     "reference-01 (1420/73%)",

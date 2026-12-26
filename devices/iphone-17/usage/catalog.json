@@ -298,17 +298,18 @@
     "12.12.56 (12.12.56.6000)",
     "12.12.60 (12.12.60.6000)",
     "12.12.62 (12.12.62.6000)",
-    "12.12.66 (12.12.66.6000)"
+    "12.12.66 (12.12.66.6000)",
+    "12.12.68 (12.12.68.6000)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
     "prior": 16,
-    "update": 2
+    "update": 3
    },
-   "installs": 18,
+   "installs": 19,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.anthropic.claude": {
    "bundle_id": "com.anthropic.claude",
@@ -363,7 +364,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.apple.Bridge": {
    "bundle_id": "com.apple.Bridge",
@@ -475,7 +476,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-26"
   },
   "com.apple.Music": {
    "bundle_id": "com.apple.Music",
@@ -603,7 +604,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.apple.camera": {
    "bundle_id": "com.apple.camera",
@@ -619,7 +620,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.apple.compass": {
    "bundle_id": "com.apple.compass",
@@ -731,7 +732,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-26"
   },
   "com.apple.mobilenotes": {
    "bundle_id": "com.apple.mobilenotes",
@@ -763,7 +764,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.apple.mobileslideshow": {
    "bundle_id": "com.apple.mobileslideshow",
@@ -779,7 +780,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.apple.mobiletimer": {
    "bundle_id": "com.apple.mobiletimer",
@@ -963,7 +964,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.boc.BOCMBCI": {
    "bundle_id": "com.boc.BOCMBCI",
@@ -1045,17 +1046,18 @@
    "storefront": 143441,
    "versions": [
     "8.0.6 (958)",
-    "8.0.8 (990)"
+    "8.0.8 (990)",
+    "8.0.10 (1005)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
     "prior": 16,
-    "update": 1
+    "update": 2
    },
-   "installs": 17,
+   "installs": 18,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-26"
   },
   "com.citic.mobile": {
    "bundle_id": "com.citic.mobile",
@@ -1521,7 +1523,7 @@
    },
    "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-26"
   },
   "com.hxb.mobile.client": {
    "bundle_id": "com.hxb.mobile.client",
@@ -1563,17 +1565,18 @@
    "storefront": 143441,
    "versions": [
     "2.8.5 (227)",
-    "2.8.6 (230)"
+    "2.8.6 (230)",
+    "2.8.8 (233)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
     "prior": 16,
-    "update": 1
+    "update": 2
    },
-   "installs": 17,
+   "installs": 18,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-26"
   },
   "com.jingdong.jxj": {
    "bundle_id": "com.jingdong.jxj",
@@ -1853,7 +1856,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.oray.sunlogin.controlclient": {
    "bundle_id": "com.oray.sunlogin.controlclient",
@@ -1978,7 +1981,7 @@
    },
    "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.ruikq.decar": {
    "bundle_id": "com.ruikq.decar",
@@ -2182,7 +2185,7 @@
    },
    "installs": 18,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.taobao.live": {
    "bundle_id": "com.taobao.live",
@@ -2211,17 +2214,18 @@
    "versions": [
     "10.66.41 (60277929)",
     "10.66.45 (60449459)",
-    "10.66.47 (61013639)"
+    "10.66.47 (61013639)",
+    "10.66.49 (61331786)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
     "prior": 16,
-    "update": 1
+    "update": 2
    },
-   "installs": 17,
+   "installs": 18,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-26"
   },
   "com.taobao.taobao4iphone": {
    "bundle_id": "com.taobao.taobao4iphone",
@@ -2276,7 +2280,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.tencent.xin": {
    "bundle_id": "com.tencent.xin",
@@ -2293,7 +2297,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.tuya.smart": {
    "bundle_id": "com.tuya.smart",
@@ -2321,16 +2325,18 @@
    "storefront": 143441,
    "versions": [
     "10.3.8 (2179)",
-    "10.3.9 (2203)"
+    "10.3.9 (2203)",
+    "10.4.1 (2222)"
    ],
    "is_system": null,
    "is_beta": null,
    "install_types": {
-    "prior": 16
+    "prior": 16,
+    "update": 1
    },
-   "installs": 16,
+   "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-26"
   },
   "com.uvov.Lenna": {
    "bundle_id": "com.uvov.Lenna",
@@ -2434,7 +2440,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.xiaomi.miwifi": {
    "bundle_id": "com.xiaomi.miwifi",
@@ -2473,7 +2479,7 @@
    },
    "installs": 19,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.xunmeng.ddjinbao": {
    "bundle_id": "com.xunmeng.ddjinbao",
@@ -2511,7 +2517,7 @@
    },
    "installs": 18,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "com.yoroin.globalrefresh.store": {
    "bundle_id": "com.yoroin.globalrefresh.store",
@@ -2641,7 +2647,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   },
   "net.neuro9.lmmini": {
    "bundle_id": "net.neuro9.lmmini",
@@ -2704,6 +2710,22 @@
    "first_seen": "2026-11-27",
    "last_seen": "2026-12-21"
   },
+  "org.fantasy.joy": {
+   "bundle_id": "org.fantasy.joy",
+   "item_id": "6754980046",
+   "storefront": 143441,
+   "versions": [
+    "2.0 (2528)"
+   ],
+   "is_system": null,
+   "is_beta": null,
+   "install_types": {
+    "buy": 1
+   },
+   "installs": 1,
+   "first_seen": "2026-12-26",
+   "last_seen": "2026-12-26"
+  },
   "org.localsend.localsendApp": {
    "bundle_id": "org.localsend.localsendApp",
    "item_id": "1661733229",
@@ -2720,7 +2742,7 @@
    },
    "installs": 17,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-26"
   },
   "ph.telegra.Telegraph": {
    "bundle_id": "ph.telegra.Telegraph",
@@ -2782,7 +2804,8 @@
    "storefront": 143442,
    "versions": [
     "26.11.2 (317)",
-    "26.12.2 (320)"
+    "26.12.2 (320)",
+    "26.12.4 (324)"
    ],
    "is_system": null,
    "is_beta": null,
@@ -2791,7 +2814,7 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-26"
   },
   "xyz.nextalone.nagram": {
    "bundle_id": "xyz.nextalone.nagram",
@@ -2812,8 +2835,8 @@
    },
    "installs": 16,
    "first_seen": "2026-11-27",
-   "last_seen": "2026-12-25"
+   "last_seen": "2026-12-26"
   }
  },
- "updated": "2026-12-25"
+ "updated": "2026-12-26"
 }

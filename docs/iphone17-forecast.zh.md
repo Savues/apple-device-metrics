@@ -27,7 +27,7 @@
 |-----------|-------|------------------------|
 | 基点日期 / 循环 | <!--v:base_date-->2026-12-24<!--/--> / <!--v:base_cycle-->266<!--/--> | 最新 BDC 采样（当日 analytics 快照为 <!--v:analytics_cycle-->267<!--/-->) |
 | 基点 NCC / 健康度 | <!--v:base_ncc-->3578<!--/--> mAh / **<!--v:base_health-->96.912<!--/-->%** | <!--v:base_md-->12-24<!--/--> analytics，`NCC/3692` |
-| Apple `MaximumCapacityPercent` | **101** | 全部 <!--v:snap_n-->47<!--/--> 个 analytics 文件 |
+| Apple `MaximumCapacityPercent` | **101** | 全部 <!--v:snap_n-->48<!--/--> 个 analytics 文件 |
 | 循环速率（当前） | **<!--v:rate-->1.50<!--/--> /day = <!--v:mah_day-->5538<!--/--> mAh/day** | 最近 30 天的电量计斜率，记录在 BDC 里。交叉核对：<!--v:gauge_n-->43<!--/--> 次非旧快照的 analytics 电量计写入（<!--v:gauge_span-->46.47<!--/--> 天内 CycleCount <!--v:gauge_cycles-->200→267<!--/-->）回归得到 <!--v:gauge_rate-->1.421<!--/-->/day。<!--v:span_days-->153<!--/--> 天的充电记录（会话 SOC 增量合计 <!--v:charged_sum-->14073<!--/-->%）是行为日志，不用于吞吐量 |
 | 平台期斜率 | **0.014 pp/day = 0.517 mAh/day** | 对 305 条 BDC 日采样做 Theil-Sen 中位斜率，把电量计重算当作离群点 |
 | 每个 20 mV 节点的阶跃 | **−0.51 pp = −18.8 mAh** | BDC 中的 200 节点阶跃（3676→3657 mAh） |
@@ -65,7 +65,7 @@ mAh  = pct / 100 × 3692                     (fixed nameplate)
 SVG 的**右轴单位是 mAh**，因此两条曲线都可以按真实容量读取。
 
 `MaximumCapacityPercent`（Apple 显示的健康度）**未建模**：
-本设备在全部<!--v:snap_zh-->四十七<!--/-->个 analytics 文件中始终显示 101，包括跨越 200 循环阶跃时。没有观测到任何变化可用于拟合曲线。不要假设它会沿蓝线变化。
+本设备在全部<!--v:snap_zh-->四十八<!--/-->个 analytics 文件中始终显示 101，包括跨越 200 循环阶跃时。没有观测到任何变化可用于拟合曲线。不要假设它会沿蓝线变化。
 
 ## 3. 结果 —— 以真实 mAh 表示的未来曲线
 

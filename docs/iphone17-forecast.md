@@ -29,7 +29,7 @@ Reproduce: `python3 scripts/forecast.py` →
 |-----------|-------|------------------------|
 | Base date / cycle | <!--v:base_date-->2026-12-24<!--/--> / <!--v:base_cycle-->266<!--/--> | latest BDC sample (analytics snapshot that day at <!--v:analytics_cycle-->267<!--/-->) |
 | Base NCC / health | <!--v:base_ncc-->3578<!--/--> mAh / **<!--v:base_health-->96.912<!--/-->%** | <!--v:base_md-->12-24<!--/--> analytics, `NCC/3692` |
-| Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->47<!--/--> analytics files |
+| Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->48<!--/--> analytics files |
 | Cycle rate (current) | **<!--v:rate-->1.50<!--/--> /day = <!--v:mah_day-->5538<!--/--> mAh/day** | Gauge slope over the last 30 days, recorded in BDC. Cross-check: <!--v:gauge_n-->43<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→267<!--/--> over <!--v:gauge_span-->46.47<!--/--> days) = <!--v:gauge_rate-->1.421<!--/-->/day by regression. The <!--v:span_days-->153<!--/-->-day charging record (<!--v:charged_sum-->14073<!--/-->% of session SOC gains) is a behaviour log and is not used for throughput |
 | Plateau slope | **0.014 pp/day = 0.517 mAh/day** | Theil-Sen median slope over the 305 daily BDC samples, which treats the gauge recalibrations as outliers |
 | Step per 20 mV node | **−0.51 pp = −18.8 mAh** | the 200-node step in BDC (3676→3657 mAh) |
@@ -78,7 +78,7 @@ Two curves are drawn:
 The SVG's **right axis is mAh**, so both curves can be read as real capacity.
 
 `MaximumCapacityPercent` (Apple's displayed health) is **not modelled**:
-this device has shown a constant 101 across all <!--v:snap_word-->forty-seven<!--/--> analytics files,
+this device has shown a constant 101 across all <!--v:snap_word-->forty-eight<!--/--> analytics files,
 including across the 200-cycle step. There is no observed change from which
 to fit a curve. Do not assume it follows the blue line.
 
