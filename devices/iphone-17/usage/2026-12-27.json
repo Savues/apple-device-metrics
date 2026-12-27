@@ -1,0 +1,140 @@
+{
+ "schema": 1,
+ "date": "2026-12-27",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-27-000804.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-27-000804.ips",
+   "start": 1798259241,
+   "end": 1798301283,
+   "span_hours": 11.68,
+   "events": {
+    "launches": 23,
+    "uninstalls": 2
+   }
+  }
+ ],
+ "total_foreground_seconds": 21535,
+ "total_launches": 234,
+ "apps": {
+  "ai.offgridmobile": {
+   "launches": 2,
+   "foreground_seconds": 77,
+   "events": 2
+  },
+  "com.apple.AppStore": {
+   "launches": 1,
+   "foreground_seconds": 65,
+   "events": 1
+  },
+  "com.apple.TestFlight": {
+   "launches": 2,
+   "foreground_seconds": 12,
+   "events": 1
+  },
+  "com.apple.camera": {
+   "launches": 10,
+   "foreground_seconds": 146,
+   "events": 1
+  },
+  "com.apple.mobilemail": {
+   "launches": 2,
+   "foreground_seconds": 80,
+   "events": 1
+  },
+  "com.apple.mobilesafari": {
+   "launches": 23,
+   "foreground_seconds": 940,
+   "events": 1
+  },
+  "com.bilibili.inter": {
+   "launches": 10,
+   "foreground_seconds": 3668,
+   "events": 1
+  },
+  "com.freeidphoto.apps": {
+   "launches": 1,
+   "foreground_seconds": 21,
+   "events": 1
+  },
+  "com.huami.watch": {
+   "launches": 1,
+   "foreground_seconds": 6,
+   "events": 1
+  },
+  "com.max.xiaoheihe": {
+   "launches": 2,
+   "foreground_seconds": 97,
+   "events": 1
+  },
+  "com.openai.chat": {
+   "launches": 2,
+   "foreground_seconds": 10,
+   "events": 1
+  },
+  "com.openminis.app": {
+   "launches": 35,
+   "foreground_seconds": 4493,
+   "events": 1
+  },
+  "com.taobao.fleamarket": {
+   "launches": 4,
+   "foreground_seconds": 56,
+   "events": 1
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 1,
+   "foreground_seconds": 75,
+   "events": 1
+  },
+  "com.tencent.tim": {
+   "launches": 39,
+   "foreground_seconds": 2578,
+   "events": 1
+  },
+  "com.tencent.xin": {
+   "launches": 53,
+   "foreground_seconds": 7596,
+   "events": 1
+  },
+  "com.valvesoftware.Steam": {
+   "launches": 3,
+   "foreground_seconds": 14,
+   "events": 1
+  },
+  "com.xingin.discover": {
+   "launches": 9,
+   "foreground_seconds": 897,
+   "events": 1
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 17,
+   "foreground_seconds": 342,
+   "events": 1
+  },
+  "net.appraven.app": {
+   "launches": 1,
+   "foreground_seconds": 30,
+   "events": 1
+  },
+  "org.fantasy.joy": {
+   "launches": 1,
+   "foreground_seconds": 5,
+   "events": 1
+  },
+  "org.localsend.localsendApp": {
+   "launches": 1,
+   "foreground_seconds": 100,
+   "events": 1
+  },
+  "xyz.nextalone.nagram": {
+   "launches": 14,
+   "foreground_seconds": 227,
+   "events": 1
+  }
+ },
+ "resources": []
+}
