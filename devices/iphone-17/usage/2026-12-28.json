@@ -1,0 +1,100 @@
+{
+ "schema": 1,
+ "date": "2026-12-28",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-28-121249.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-28-121249.ips",
+   "start": 1798387722,
+   "end": 1798431168,
+   "span_hours": 12.07,
+   "events": {
+    "installs": 156,
+    "launches": 15
+   }
+  }
+ ],
+ "total_foreground_seconds": 11672,
+ "total_launches": 122,
+ "apps": {
+  "com.alimama.moon": {
+   "launches": 1,
+   "foreground_seconds": 11,
+   "events": 2
+  },
+  "com.apple.AppStore": {
+   "launches": 1,
+   "foreground_seconds": 10,
+   "events": 2
+  },
+  "com.apple.mobilemail": {
+   "launches": 9,
+   "foreground_seconds": 51,
+   "events": 2
+  },
+  "com.apple.mobilesafari": {
+   "launches": 28,
+   "foreground_seconds": 977,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 17,
+   "foreground_seconds": 1237,
+   "events": 2
+  },
+  "com.dataoke.union": {
+   "launches": 1,
+   "foreground_seconds": 165,
+   "events": 2
+  },
+  "com.openai.chat": {
+   "launches": 17,
+   "foreground_seconds": 2595,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 20,
+   "foreground_seconds": 2379,
+   "events": 2
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 5,
+   "foreground_seconds": 412,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 1,
+   "foreground_seconds": 3,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 6,
+   "foreground_seconds": 708,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 7,
+   "foreground_seconds": 1079,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 5,
+   "foreground_seconds": 1859,
+   "events": 2
+  },
+  "org.localsend.localsendApp": {
+   "launches": 2,
+   "foreground_seconds": 17,
+   "events": 2
+  },
+  "xyz.nextalone.nagram": {
+   "launches": 2,
+   "foreground_seconds": 169,
+   "events": 2
+  }
+ },
+ "resources": []
+}
