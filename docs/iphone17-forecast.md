@@ -27,10 +27,10 @@ Reproduce: `python3 scripts/forecast.py` →
 
 | Parameter | Value | Source on `iphone-17` |
 |-----------|-------|------------------------|
-| Base date / cycle | <!--v:base_date-->2026-12-24<!--/--> / <!--v:base_cycle-->266<!--/--> | latest BDC sample (analytics snapshot that day at <!--v:analytics_cycle-->273<!--/-->) |
+| Base date / cycle | <!--v:base_date-->2026-12-24<!--/--> / <!--v:base_cycle-->266<!--/--> | latest BDC sample (analytics snapshot that day at <!--v:analytics_cycle-->276<!--/-->) |
 | Base NCC / health | <!--v:base_ncc-->3578<!--/--> mAh / **<!--v:base_health-->96.912<!--/-->%** | <!--v:base_md-->12-24<!--/--> analytics, `NCC/3692` |
-| Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->51<!--/--> analytics files |
-| Cycle rate (current) | **<!--v:rate-->1.50<!--/--> /day = <!--v:mah_day-->5538<!--/--> mAh/day** | Gauge slope over the last 30 days, recorded in BDC. Cross-check: <!--v:gauge_n-->46<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→273<!--/--> over <!--v:gauge_span-->50.12<!--/--> days) = <!--v:gauge_rate-->1.44<!--/-->/day by regression. The <!--v:span_days-->153<!--/-->-day charging record (<!--v:charged_sum-->14073<!--/-->% of session SOC gains) is a behaviour log and is not used for throughput |
+| Apple `MaximumCapacityPercent` | **101** | all <!--v:snap_n-->52<!--/--> analytics files |
+| Cycle rate (current) | **<!--v:rate-->1.50<!--/--> /day = <!--v:mah_day-->5538<!--/--> mAh/day** | Gauge slope over the last 30 days, recorded in BDC. Cross-check: <!--v:gauge_n-->47<!--/--> non-stale analytics gauge writes (CycleCount <!--v:gauge_cycles-->200→276<!--/--> over <!--v:gauge_span-->51.24<!--/--> days) = <!--v:gauge_rate-->1.45<!--/-->/day by regression. The <!--v:span_days-->153<!--/-->-day charging record (<!--v:charged_sum-->14073<!--/-->% of session SOC gains) is a behaviour log and is not used for throughput |
 | Plateau slope | **0.014 pp/day = 0.517 mAh/day** | Theil-Sen median slope over the 305 daily BDC samples, which treats the gauge recalibrations as outliers |
 | Step per 20 mV node | **−0.51 pp = −18.8 mAh** | the 200-node step in BDC (3676→3657 mAh) |
 | Voltage nodes | 250 / 300 / ≥1000 → 4460 / 4440 / 4390 mV | third-party table (≥1000 extrapolated) |
@@ -43,7 +43,7 @@ every forecast figure up by ~1 mAh / 0.027 pp; see §4 confidence.
 **Rate correction**: an earlier version used **1.5386 cycles/day** from a
 57-day regression on sparse export rows. That is *not* current usage — it
 was pulled up by a heavy 30-day stretch. Measured current usage is
-~<!--v:rate_low-->1.44<!--/-->–<!--v:rate-->1.50<!--/--> cycles/day across the windows in §3.1, cross-checked two
+~<!--v:rate_low-->1.45<!--/-->–<!--v:rate-->1.50<!--/--> cycles/day across the windows in §3.1, cross-checked two
 ways on this device. The old rate
 is kept only as a sensitivity case in §3.1.
 
@@ -78,7 +78,7 @@ Two curves are drawn:
 The SVG's **right axis is mAh**, so both curves can be read as real capacity.
 
 `MaximumCapacityPercent` (Apple's displayed health) is **not modelled**:
-this device has shown a constant 101 across all <!--v:snap_word-->fifty-one<!--/--> analytics files,
+this device has shown a constant 101 across all <!--v:snap_word-->fifty-two<!--/--> analytics files,
 including across the 200-cycle step. There is no observed change from which
 to fit a curve. Do not assume it follows the blue line.
 
@@ -115,7 +115,7 @@ health at a given cycle barely changes, but the **dates** move a lot.
 |--------------|-----------|---------|----------|-----------|---------------|
 | recent 7 days | 1.57 | 5796 | 2026-12-13 | 2028-04-04 | 3293 |
 | recent 14 days | 1.57 | 5796 | 2026-12-13 | 2028-04-04 | 3293 |
-| independent gauge snapshots (regression) | 1.44 | 5316 | 2026-12-12 | 2028-05-16 | 3271 |
+| independent gauge snapshots (regression) | 1.45 | 5353 | 2026-12-12 | 2028-05-13 | 3272 |
 | **recent 30 days (primary)** | **1.50** | **5538** | **2026-12-13** | **2028-04-26** | **3281** |
 | recent 60 days | 1.52 | 5612 | 2026-12-13 | 2028-04-19 | 3285 |
 | old 57-day regression (withdrawn) | 1.5386 | 5681 | 2026-12-13 | 2028-04-14 | 3288 |

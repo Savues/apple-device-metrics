@@ -1,0 +1,126 @@
+{
+ "schema": 1,
+ "date": "2026-12-30",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2026-12-30-002423.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2026-12-30-002423.ips",
+   "start": 1798473915,
+   "end": 1798561458,
+   "span_hours": 24.32,
+   "events": {
+    "installs": 155,
+    "launches": 20,
+    "uninstalls": 1
+   }
+  }
+ ],
+ "total_foreground_seconds": 35009,
+ "total_launches": 409,
+ "apps": {
+  "com.apple.DocumentsApp": {
+   "launches": 4,
+   "foreground_seconds": 88,
+   "events": 2
+  },
+  "com.apple.Passwords": {
+   "launches": 1,
+   "foreground_seconds": 13,
+   "events": 2
+  },
+  "com.apple.camera": {
+   "launches": 8,
+   "foreground_seconds": 390,
+   "events": 2
+  },
+  "com.apple.mobilemail": {
+   "launches": 20,
+   "foreground_seconds": 158,
+   "events": 2
+  },
+  "com.apple.mobilesafari": {
+   "launches": 45,
+   "foreground_seconds": 1803,
+   "events": 2
+  },
+  "com.apple.mobileslideshow": {
+   "launches": 1,
+   "foreground_seconds": 6,
+   "events": 2
+  },
+  "com.bilibili.inter": {
+   "launches": 7,
+   "foreground_seconds": 839,
+   "events": 2
+  },
+  "com.citic.mobile": {
+   "launches": 1,
+   "foreground_seconds": 40,
+   "events": 2
+  },
+  "com.gamersky.gamersky": {
+   "launches": 11,
+   "foreground_seconds": 1998,
+   "events": 3
+  },
+  "com.meituan.imeituan": {
+   "launches": 2,
+   "foreground_seconds": 40,
+   "events": 2
+  },
+  "com.openminis.app": {
+   "launches": 170,
+   "foreground_seconds": 21437,
+   "events": 2
+  },
+  "com.ruanmei.ithome": {
+   "launches": 3,
+   "foreground_seconds": 183,
+   "events": 2
+  },
+  "com.taobao.fleamarket": {
+   "launches": 14,
+   "foreground_seconds": 876,
+   "events": 2
+  },
+  "com.tencent.tim": {
+   "launches": 43,
+   "foreground_seconds": 1396,
+   "events": 2
+  },
+  "com.tencent.xin": {
+   "launches": 46,
+   "foreground_seconds": 2571,
+   "events": 2
+  },
+  "com.xiaomi.mihome": {
+   "launches": 6,
+   "foreground_seconds": 151,
+   "events": 2
+  },
+  "com.xingin.discover": {
+   "launches": 14,
+   "foreground_seconds": 2276,
+   "events": 2
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 3,
+   "foreground_seconds": 338,
+   "events": 2
+  },
+  "org.localsend.localsendApp": {
+   "launches": 1,
+   "foreground_seconds": 3,
+   "events": 2
+  },
+  "xyz.nextalone.nagram": {
+   "launches": 9,
+   "foreground_seconds": 403,
+   "events": 2
+  }
+ },
+ "resources": []
+}
