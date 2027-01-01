@@ -4,7 +4,7 @@
   "source": "android collector",
   "devices": {
     "iphone-17": {
-      "analytics": "2026-12-31",
+      "analytics": "2027-01-01",
       "bdc": "2027-01-01"
     },
     "ipad-mini-a17pro": {
