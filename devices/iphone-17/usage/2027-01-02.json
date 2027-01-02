@@ -1,0 +1,180 @@
+{
+ "schema": 1,
+ "date": "2027-01-02",
+ "os_version": "iPhone OS 26.4.2 (23E261)",
+ "sources": [
+  "xp_amp_app_usage_dnu-2027-01-02-122925.ips"
+ ],
+ "windows": [
+  {
+   "source": "xp_amp_app_usage_dnu-2027-01-02-122925.ips",
+   "start": 1798776376,
+   "end": 1798864164,
+   "span_hours": 24.39,
+   "events": {
+    "installs": 3,
+    "launches": 31
+   }
+  }
+ ],
+ "total_foreground_seconds": 38052,
+ "total_launches": 350,
+ "apps": {
+  "CtClient": {
+   "launches": 6,
+   "foreground_seconds": 166,
+   "events": 1
+  },
+  "com.alimama.moon": {
+   "launches": 6,
+   "foreground_seconds": 99,
+   "events": 1
+  },
+  "com.alipay.iphoneclient": {
+   "launches": 6,
+   "foreground_seconds": 254,
+   "events": 1
+  },
+  "com.apple.AppStore": {
+   "launches": 7,
+   "foreground_seconds": 66,
+   "events": 1
+  },
+  "com.apple.MobileSMS": {
+   "launches": 1,
+   "foreground_seconds": 6,
+   "events": 1
+  },
+  "com.apple.Passbook": {
+   "launches": 1,
+   "foreground_seconds": 35,
+   "events": 1
+  },
+  "com.apple.camera": {
+   "launches": 7,
+   "foreground_seconds": 45,
+   "events": 1
+  },
+  "com.apple.mobilemail": {
+   "launches": 1,
+   "foreground_seconds": 14,
+   "events": 1
+  },
+  "com.apple.mobilesafari": {
+   "launches": 34,
+   "foreground_seconds": 1862,
+   "events": 1
+  },
+  "com.apple.mobileslideshow": {
+   "launches": 2,
+   "foreground_seconds": 17,
+   "events": 1
+  },
+  "com.bilibili.inter": {
+   "launches": 8,
+   "foreground_seconds": 1725,
+   "events": 1
+  },
+  "com.dataoke.union": {
+   "launches": 1,
+   "foreground_seconds": 393,
+   "events": 1
+  },
+  "com.jiuyu.sptcc.phonegap": {
+   "launches": 1,
+   "foreground_seconds": 29,
+   "events": 2
+  },
+  "com.laifen.smart": {
+   "launches": 4,
+   "foreground_seconds": 143,
+   "events": 1
+  },
+  "com.meituan.imeituan": {
+   "launches": 1,
+   "foreground_seconds": 174,
+   "events": 1
+  },
+  "com.openai.chat": {
+   "launches": 2,
+   "foreground_seconds": 66,
+   "events": 1
+  },
+  "com.openminis.app": {
+   "launches": 116,
+   "foreground_seconds": 23205,
+   "events": 1
+  },
+  "com.ruanmei.ithome": {
+   "launches": 9,
+   "foreground_seconds": 387,
+   "events": 1
+  },
+  "com.taobao.etaocoupon": {
+   "launches": 1,
+   "foreground_seconds": 121,
+   "events": 1
+  },
+  "com.taobao.fleamarket": {
+   "launches": 5,
+   "foreground_seconds": 303,
+   "events": 1
+  },
+  "com.taobao.live": {
+   "launches": 1,
+   "foreground_seconds": 78,
+   "events": 1
+  },
+  "com.taobao.taobao4iphone": {
+   "launches": 12,
+   "foreground_seconds": 291,
+   "events": 1
+  },
+  "com.tencent.tim": {
+   "launches": 31,
+   "foreground_seconds": 795,
+   "events": 1
+  },
+  "com.tencent.xin": {
+   "launches": 53,
+   "foreground_seconds": 4156,
+   "events": 1
+  },
+  "com.wsgw.zsdl95598": {
+   "launches": 3,
+   "foreground_seconds": 152,
+   "events": 2
+  },
+  "com.xiaomi.mihome": {
+   "launches": 1,
+   "foreground_seconds": 1,
+   "events": 1
+  },
+  "com.xiaomi.miwifi": {
+   "launches": 2,
+   "foreground_seconds": 39,
+   "events": 1
+  },
+  "com.xingin.discover": {
+   "launches": 10,
+   "foreground_seconds": 986,
+   "events": 1
+  },
+  "com.xunmeng.pinduoduo": {
+   "launches": 15,
+   "foreground_seconds": 2242,
+   "events": 1
+  },
+  "org.localsend.localsendApp": {
+   "launches": 1,
+   "foreground_seconds": 43,
+   "events": 1
+  },
+  "xyz.nextalone.nagram": {
+   "launches": 2,
+   "foreground_seconds": 159,
+   "events": 1
+  }
+ },
+ "resources": []
+}

@@ -1,10 +1,10 @@
 {
-  "last_success": "2027-01-01",
+  "last_success": "2027-01-02",
   "ok": true,
   "source": "android collector",
   "devices": {
     "iphone-17": {
-      "analytics": "2027-01-01",
+      "analytics": "2027-01-02",
       "bdc": "2027-01-01"
     },
     "ipad-mini-a17pro": {
